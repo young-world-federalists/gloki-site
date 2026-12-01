@@ -149,9 +149,9 @@
                   <fieldset class="form__entry entry_mcq doors">
                     <legend>How do you want to take part? Pick any.</legend>
                     <div class="ways">
-                      <label class="way"><input type="checkbox" name="INTEREST[]" value="Solve global issues" data-value="Solve global issues"><svg class="dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Solve global issues</label>
-                      <label class="way"><input type="checkbox" name="INTEREST[]" value="Build digital democracy" data-value="Build digital democracy"><svg class="dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Build digital democracy</label>
-                      <label class="way"><input type="checkbox" name="INTEREST[]" value="Contribute a node" data-value="Contribute a node"><svg class="dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Carry the network</label>
+                      <label class="way way--member"><input type="checkbox" name="INTEREST[]" value="Solve global issues" data-value="Solve global issues"><svg class="dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Solve global issues</label>
+                      <label class="way way--builder"><input type="checkbox" name="INTEREST[]" value="Build digital democracy" data-value="Build digital democracy"><svg class="dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Build digital democracy</label>
+                      <label class="way way--carrier"><input type="checkbox" name="INTEREST[]" value="Contribute a node" data-value="Contribute a node"><svg class="dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Carry the network</label>
                     </div>
                     <label class="entry__error entry__error--primary"></label>
                   </fieldset>
@@ -310,19 +310,19 @@
         <h2 id="ways">Three ways to take part</h2>
         <ul class="waylist">
           <li>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
+            <div class="way-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><svg class="kind kind--member" viewBox="0 0 68 40" aria-hidden="true"><use href="#person" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/></svg></div>
             <h3>Solve global issues</h3>
             <p>For world federalists, academics and anyone who wants a say in problems no single country can solve.</p>
             <a class="more" href="#join" data-way="Solve global issues">Join as a member</a>
           </li>
           <li>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg>
+            <div class="way-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg><svg class="kind kind--builder" viewBox="0 0 68 40" aria-hidden="true"><use href="#person" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/></svg></div>
             <h3>Build digital democracy</h3>
             <p>For civic tech teams, people building democracy apps and researchers who run assemblies.</p>
             <a class="more" href="build.html">How it works and what is open</a>
           </li>
           <li>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg>
+            <div class="way-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg><svg class="kind kind--carrier" viewBox="0 0 68 40" aria-hidden="true"><use href="#person" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/></svg></div>
             <h3>Carry the network</h3>
             <p>For people with a server, a spare computer or a Raspberry Pi. We are not asking members to host yet, so we record your interest.</p>
             <a class="more" href="#join" data-way="Contribute a node">Register interest</a>
@@ -346,6 +346,21 @@
           </li>
         </ul>
         <p>We are two volunteers who lead this together, and for now the two of us make the decisions. Builders who join are welcome in that discussion.</p>
+        <h3 class="tier" id="advisors">Advisors</h3>
+        <ul class="people people--advisors" aria-labelledby="advisors">
+          <li class="person">
+            <svg viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>
+            <div><h4>Gery Colombo</h4><p>GloCo. With GDI since it began in 2021, and a co-author of <a href="assets/papers/gloki-white-paper-2024.pdf">the 2024 white paper</a>.</p></div>
+          </li>
+          <li class="person">
+            <svg viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>
+            <div><h4>Lars Lünenburger</h4><p>GloCo. A co-author of the 2024 white paper.</p></div>
+          </li>
+          <li class="person">
+            <svg viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>
+            <div><h4>Lucy Koechlin</h4><p>GloCo. Advises on strategy and on partners in Switzerland.</p></div>
+          </li>
+        </ul>
         <p>GDI is a project of <a href="https://www.ywf.world/">Young World Federalists, Inc.</a>, a nonprofit registered in the United States. It is GDI's legal and financial home.</p>
         <p><a class="button" href="#join">Join the waitlist</a></p>
       </div>
