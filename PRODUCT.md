@@ -46,8 +46,9 @@ as current members (their names stay off the page).
 
 Exception (Eston, 1 Dec 2026): three people are credited as advisors under "Who we are": Gery Colombo
 and Lars Lünenburger (GloCo, co-authors of the 2024 white paper; Gery was GloCo's contact in the 2021
-concept) and Lucy Koechlin (GloCo address; advisor on strategy and Swiss partners in the Feb 2026
-Mercator sketch). GloCo appears only as their affiliation, never as a partner or member of GDI.
+concept) and Lucy Koechlin. Their lines are shortened from the bios they wrote for the 2025 Gloki
+Business Plan (Drive). They agreed to be named. GloCo appears only as their affiliation, never as a
+partner or member of GDI.
 
 Sources added 26 Oct 2026: the old GDI homepage (gdi-site.webflow.io: motto "Assume global
 responsibility", values Global Democracy / Global Citizenship / Open Source Innovation) and the 2024
