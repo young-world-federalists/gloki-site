@@ -407,12 +407,22 @@
         }).observe(panel, { attributes: true, attributeFilter: ['class'] });
       });
     }
+    // When Brevo marks the email as wrong, say so to screen readers too. (The red border follows the same class.)
+    (function () {
+      var email = document.getElementById('EMAIL'), entry = email && email.closest('.form__entry');
+      if (!entry || !('MutationObserver' in window)) return;
+      new MutationObserver(function () {
+        if (entry.classList.contains('entry_errored')) email.setAttribute('aria-invalid', 'true');
+        else email.removeAttribute('aria-invalid');
+      }).observe(entry, { attributes: true, attributeFilter: ['class'] });
+    })();
   </script>
 
   <!-- Brevo form script and Cloudflare Turnstile, as Brevo's embed code sets them up. -->
   <script>
-    // Turnstile's full widget needs 300px; on narrow phones that pushes the form past the edge.
-    if (window.matchMedia('(max-width: 400px)').matches) {
+    // Turnstile's full widget needs 300px. The form has that from a 332px screen up (332 less two 16px gutters),
+    // so only narrower phones get the compact widget, which is taller (about 140px against 65px).
+    if (window.matchMedia('(max-width: 331px)').matches) {
       document.getElementById('sib-captcha').setAttribute('data-size', 'compact');
     }
     function handleCaptchaResponse() {
@@ -438,7 +448,63 @@
     };
     var AUTOHIDE = Boolean(1);
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+  <script>
+    // Submit guard. Until Brevo's script has taken over the form, pressing Join would post the form straight to
+    // Brevo with no spam-check token and take the visitor off the page. So hold that press, keep what was typed,
+    // and say what to do. Once Brevo's script is in and the page has finished loading, this does nothing, except
+    // when the browser says it is offline.
+    (function () {
+      var form = document.getElementById('sib-form');
+      if (!form) return;
+      var HELLO = 'hello@globaldemocracyinitiative.org';
+      var state = 'loading', note; // loading, loaded or failed: the state of Brevo's script
+      function settled() { return state === 'loaded' && document.readyState === 'complete'; }
+      function say() {
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'form-note';
+          note.setAttribute('role', 'status');
+          var send = form.querySelector('.send');
+          if (send) send.parentNode.insertBefore(note, send.nextSibling); else form.appendChild(note);
+        }
+        note.hidden = false;
+        if (navigator.onLine === false) note.textContent = 'You are offline. Your email is still here. Connect, then try again.';
+        else if (settled()) note.textContent = 'Ready now. Press the button again.';
+        else if (state !== 'failed') note.textContent = 'The form is still loading. Wait a moment, then try again.';
+        else {
+          // Brevo's script was blocked or did not arrive: offer a reload, and an email that carries what was typed.
+          var email = (form.elements.EMAIL || {}).value || '', ways = [];
+          form.querySelectorAll('input[name="INTEREST[]"]:checked').forEach(function (box) { ways.push(box.value); });
+          var body = 'Please add me to the waitlist.' + (email ? '\nMy email: ' + email : '') + (ways.length ? '\nI want to: ' + ways.join(', ') : '');
+          note.textContent = 'The form did not load. Reload the page and try again, or write to ';
+          var a = document.createElement('a');
+          a.href = 'mailto:' + HELLO + '?subject=' + encodeURIComponent('Join the waitlist') + '&body=' + encodeURIComponent(body);
+          a.textContent = HELLO;
+          note.appendChild(a);
+          note.appendChild(document.createTextNode('.'));
+        }
+      }
+      function hold(e) { e.preventDefault(); say(); }
+      function refresh() { if (note && !note.hidden) say(); }
+      // Called by the load and error events of Brevo's script tag below.
+      window.gdiFormScript = function (ok) { state = ok ? 'loaded' : 'failed'; refresh(); };
+      // First in line: no script, or no network, so nothing may leave.
+      window.addEventListener('submit', function (e) {
+        if (e.target !== form) return;
+        if (state !== 'loaded' || navigator.onLine === false) { e.stopImmediatePropagation(); hold(e); }
+        else if (note) note.hidden = true;
+      }, true);
+      // Last in line, and only while the page is still loading: Brevo's script is here but may not have attached
+      // to the form yet. If nothing took the press, the browser is about to post the form itself. Hold it.
+      window.addEventListener('submit', function (e) {
+        if (e.target === form && !e.defaultPrevented && !settled()) hold(e);
+      });
+      window.addEventListener('load', refresh);
+      window.addEventListener('online', refresh);
+      window.addEventListener('offline', refresh);
+    })();
+  </script>
+  <script defer src="https://sibforms.com/forms/end-form/build/main.js" onload="gdiFormScript(true)" onerror="gdiFormScript(false)"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
