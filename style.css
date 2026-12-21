@@ -35,7 +35,7 @@
   --ochre: #b97a08;          /* people who carry the network: figures only (3.6:1 on white) */
   --fake: #7c848e;           /* fake accounts in the count, nowhere else (3.8:1) */
   --placeholder: #5b636d;    /* placeholder text in a field (6.1:1) */
-  --edge: #737b85;           /* the border of a control at rest, where the hairline is too faint (4.3:1) */
+  --edge: #7a828c;           /* the border of a control at rest, where the hairline is too faint (3.9:1) */
   --action: var(--ink);      /* ink buttons and the skip link */
   --action-hover: #2a3038;
   --action-pressed: var(--ink-soft);
@@ -70,7 +70,7 @@ body {
   font: 400 1.0625rem/1.6 var(--text);
   font-kerning: normal;
 }
-::selection { background: var(--blue-text); color: #fff; }
+::selection { background: var(--blue-text); color: var(--on-blue-text); }
 
 img, svg { display: block; max-width: 100%; }
 a { color: var(--blue-text); text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -87,7 +87,7 @@ h3 { font-size: 1.2rem; font-weight: 500; line-height: 1.25; margin-bottom: .4re
 .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
 @media (min-width: 40rem) { :root { --gutter: 1.5rem; } }
 
-.skip { position: absolute; left: -999px; top: .5rem; z-index: 10; background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: var(--radius); }
+.skip { position: absolute; left: -999px; top: .5rem; z-index: 10; background: var(--action); color: var(--on-action); padding: .6rem 1rem; border-radius: var(--radius); }
 .skip:focus { left: .5rem; }
 
 /* ---- Header -------------------------------------------------------------- */
@@ -103,9 +103,8 @@ h3 { font-size: 1.2rem; font-weight: 500; line-height: 1.25; margin-bottom: .4re
 .nav a:hover { background: var(--field); }
 .nav a:active { background: var(--rule); }
 .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-.nav .nav--join { background: var(--ink); color: #fff; margin-left: .25rem; }
-.nav .nav--join:hover { background: #2a3038; }
-.nav .nav--join:active { background: var(--ink-soft); }
+.nav .nav--join { background: var(--action); color: var(--on-action); margin-left: .25rem; }
+.nav .nav--join:hover { background: var(--action-hover); }
 .nav .short { display: none; }
 /* Phones: short names, three links. "Where it stands" and "Who we are" are in the footer on every size. */
 @media (max-width: 39.99rem) {
@@ -158,7 +157,7 @@ symbol#person { overflow: visible; }
 .p-blue { fill: var(--blue); }
 .link-old { stroke: var(--ink); stroke-width: 1.4; } /* a link that was there before: the builder page's "before" picture */
 .link-new { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; }
-.p-fake { fill: #7c848e; } /* copies: a form no status-board state uses */
+.p-fake { fill: var(--fake); } /* copies: a form no status-board state uses */
 
 @media (prefers-reduced-motion: no-preference) {
   .newcomer { animation: arrive .7s var(--ease) .25s both; }
@@ -201,7 +200,7 @@ symbol#person { overflow: visible; }
 .sib-form-message-panel--active { display: block; }
 .sib-form-message-panel:focus { outline: none; } /* focus is moved here by script; the panel keeps its own border */
 .sib-form-message-panel__text { margin: 0; }
-#error-message { border-color: var(--verm-text); background: #fff5f3; }
+#error-message { border-color: var(--verm-text); background: var(--verm-wash); }
 .sib-form-block__button { gap: .5rem; min-width: 11.6rem; } /* the width with the loader showing, so the button does not grow */
 .sib-form-block__button .progress-indicator__icon { flex: none; animation: spin .9s linear infinite; }
 .sib-form-block__button .sib-hide-loader-icon { display: none; }
@@ -213,13 +212,12 @@ symbol#person { overflow: visible; }
   font: inherit; color: var(--ink); background: var(--paper);
   border: 2px solid var(--ink); border-radius: var(--radius);
 }
-.signup input[type="email"]::placeholder { color: #5b636d; }
-.signup .entry_errored input[type="email"] { border-color: var(--verm-text); background: #fff5f3; }
+.signup input[type="email"]::placeholder { color: var(--placeholder); }
 .signup fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .signup legend { font-weight: 700; padding: 0; margin-bottom: .35rem; }
 .ways { display: flex; flex-wrap: wrap; gap: .4rem; }
 /* The border is a mid grey that passes 3:1 on white, so an empty choice still reads as a control. */
-.way { position: relative; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .8rem .35rem .6rem; border: 1px solid #7a828c; border-radius: 999px; cursor: pointer; background: var(--paper); }
+.way { position: relative; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .8rem .35rem .6rem; border: 1px solid var(--edge); border-radius: 999px; cursor: pointer; background: var(--paper); }
 .way input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .way .dot { width: 14px; height: 28px; flex: none; overflow: visible; }
 /* Three kinds of people, one hue each: members blue, builders green, carriers ochre. */
@@ -236,11 +234,10 @@ symbol#person { overflow: visible; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem;
-  font: 600 1.05rem/1 var(--display); color: #fff; background: var(--ink);
+  font: 600 1.05rem/1 var(--display); color: var(--on-action); background: var(--action);
   border: 0; border-radius: var(--radius); cursor: pointer; text-decoration: none;
 }
-.button:hover { background: #2a3038; }
-.button:active { background: var(--ink-soft); }
+.button:hover { background: var(--action-hover); }
 .fine { color: var(--ink-soft); font-size: .95rem; margin: 0; }
 /* Phone: the three choices stand side by side as small tiles (figure above its words), one row instead of three,
    so Join ends inside the first screen. With large text they wrap to one per row. */
@@ -294,11 +291,11 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 /* ---- The aim: one ink band, then the path --------------------------------- */
 /* The band is the page's one loud moment: an ink ground, paper type, paper people. One per site, home page only.
    No text in blue here and no links: Word Blue does not pass on ink. */
-.band { background: var(--ink); color: #fff; padding-top: var(--section); overflow: clip; }
+.band { background: var(--ink); color: var(--paper); padding-top: var(--section); overflow: clip; }
 .aim { scroll-margin-top: 0; }
-.band h2 { color: #fff; font-size: clamp(2.1rem, 1.1rem + 4.6vw, 5rem); line-height: 1.02; letter-spacing: -.018em; margin-bottom: 1.25rem; max-width: 62rem; overflow-wrap: break-word; }
+.band h2 { color: var(--paper); font-size: clamp(2.1rem, 1.1rem + 4.6vw, 5rem); line-height: 1.02; letter-spacing: -.018em; margin-bottom: 1.25rem; max-width: 62rem; overflow-wrap: break-word; }
 .band .lead { max-width: 34rem; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.5; margin: 0; }
-.band ::selection { background: #fff; color: var(--ink); }
+.band ::selection { background: var(--paper); color: var(--ink); }
 /* The crowd runs off both sides and off the bottom. It has no unit: it is everyone, not a count. */
 .everyone { display: block; width: 100%; max-width: none; height: 157px; margin-top: clamp(1.75rem, 4vw, 3rem); }
 .everyone .cover { fill: var(--ink); }
@@ -410,7 +407,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .facts--who li, .facts--who li:last-child { border-bottom: 0; padding: .8rem 0 0; }
   .facts--who li strong { display: block; }
 }
-.warn { max-width: var(--measure); padding: 1rem 1.1rem; border-left: 1px solid var(--verm); background: #fff5f3; }
+.warn { max-width: var(--measure); padding: 1rem 1.1rem; border-left: 1px solid var(--verm); background: var(--verm-wash); }
 .warn strong { color: var(--verm-text); }
 
 /* Where this comes from: GDI's three dated entries in a row, then the research as its own entry */
