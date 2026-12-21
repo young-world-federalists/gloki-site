@@ -10,8 +10,9 @@ You are continuing work on the Global Democracy Initiative site, repo
 https://globaldemocracyinitiative.org, so **merging is publishing**: never merge without Eston's yes
 in the session.
 
-**Nothing below is live.** It is on the branch `claude/project-thread-9m9y8h`, which was local only
-when this note was written: not pushed, no pull request. `main` is still the site of 1 December.
+**Nothing below is live.** It is on the branch `claude/project-thread-9m9y8h`. When this note was
+written none of this work was pushed and there was no pull request: the branch's copy on GitHub
+was the same as `main`, which is still the site of 1 December.
 
 ## What happened
 
