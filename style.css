@@ -374,7 +374,7 @@ details.history .inner { padding-top: 1rem; }
 .spec .repos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .spec--long { margin-top: 0; border-top: 1px solid var(--rule); }
 @media (max-width: 39.99rem) { .spec--long > div, .spec > .spec-stack { grid-template-columns: 1fr; } }
-@media (min-width: 40rem) { .spec--long > div { grid-template-columns: 9.5rem minmax(0, 1fr); } }
+@media (min-width: 40rem) { .spec--long > div { grid-template-columns: 11rem minmax(0, 1fr); } }
 
 /* Contents */
 .toc { margin: 1.5rem 0 0; }
@@ -398,6 +398,7 @@ details.history .inner { padding-top: 1rem; }
 .doc code { font-size: .9em; padding: .08em .3em; border-radius: 3px; background: var(--field); overflow-wrap: anywhere; }
 .doc pre.code { max-width: 46rem; margin: 0 0 1rem; padding: .8rem 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.7; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: var(--radius); }
 .doc pre.code code { font-size: inherit; padding: 0; border-radius: 0; background: none; overflow-wrap: normal; white-space: pre; }
+.doc .note { color: var(--ink-soft); font-size: .95rem; }
 
 /* Links to the node's documents */
 .links { list-style: none; padding: 0 !important; margin-top: 1.5rem; max-width: 46rem !important; display: grid; border-top: 1px solid var(--rule); }
