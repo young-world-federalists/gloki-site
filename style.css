@@ -579,6 +579,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .diagram .link-new { stroke: Highlight; }
   .diagram text, .diagram .t-h { fill: CanvasText; }
   .doc pre.code { border-color: CanvasText; }
+}
 
 /* ---- System: states, access, print --------------------------------------- */
 /* Kept last, and written against class names the form and the figures already have, plus element selectors,
