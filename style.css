@@ -590,6 +590,110 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .doc pre.code { border-color: CanvasText; }
 }
 
+/* ---- Vision page */
+/* vision.html: the long document behind the home page's ink band. White, ruled, no band of its own.
+   Each part opens under a 2px ink rule. From 64rem its heading stands in the margin and the text keeps the
+   reading measure, so the page scans by its headings like a ruled sheet. */
+.doc--vision { padding-top: clamp(1.5rem, .9rem + 2.6vw, 3.25rem); }
+.doc--vision h1 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 3.75rem); margin-bottom: 1.25rem; }
+.v-head .lead { max-width: var(--measure); margin: 0; }
+.v-sec { margin-top: clamp(2.5rem, 2rem + 2.5vw, 4rem); padding-top: 1rem; border-top: 2px solid var(--ink); }
+.doc--vision h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); line-height: 1.15; margin: 0 0 .9rem; }
+.v-body > :where(p, ol, ul, dl) { max-width: var(--measure); }
+.v-body > :last-child { margin-bottom: 0; }
+.doc--vision li { margin: 0; }
+/* The aim, said once in the display voice. One sentence; everything after it is set for reading. */
+.v-say { font: 500 clamp(1.45rem, 1.1rem + 1.6vw, 2.1rem)/1.2 var(--display); letter-spacing: -.008em; text-wrap: balance; margin-bottom: 1.25rem; }
+.v-body > .v-say { max-width: 40rem; }
+@media (min-width: 64rem) {
+  .v-head, .v-sec { display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .v-head h1 { grid-column: 1 / -1; }
+  .v-head .lead { grid-column: 2; }
+  .doc--vision .v-sec > h2 { margin-bottom: 0; }
+}
+
+/* Follow one question: one frame for the label, the line that says it cannot be done today, and the four beats.
+   The frame is the only thing on the page that takes the full width. */
+.v-sec--wide { display: block; }
+.doc--vision .v-sec--wide > h2 { font-size: clamp(1.55rem, 1.15rem + 1.7vw, 2.35rem); line-height: 1.12; margin-bottom: 1rem; }
+.follow { border: 2px solid var(--ink); border-radius: var(--radius); }
+.follow-top { display: grid; gap: .2rem 1.5rem; padding: .8rem 1rem .9rem; border-bottom: 2px solid var(--ink); }
+.follow-top p { margin: 0; }
+.aim-label { font: 600 1.3rem/1.2 var(--display); }
+.follow-line { font-size: 1.125rem; }
+.beats { list-style: none; display: grid; gap: 1.75rem; margin: 0; padding: 1.25rem 1rem 1.25rem; }
+/* Each picture stands on a line, like the crowds of the home page's path. One figure is 20 by 40 at every width. */
+.beat-scene { margin-bottom: .8rem; padding-bottom: 2px; border-bottom: 1px solid var(--ink); }
+.beat-scene svg { height: auto; overflow: visible; }
+.beat-scene .thing { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.beats h3 { margin-bottom: .3rem; }
+.beats p { margin: 0; }
+@media (min-width: 40rem) {
+  .follow-top { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; padding: 1rem 1.5rem 1.1rem; }
+  .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; padding: 1.5rem 1.5rem 1.6rem; }
+}
+@media (min-width: 64rem) {
+  .beats { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 2rem; }
+  .beats li { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+}
+
+/* The road: four numbered steps under ink rules. A status line repeats the board's figure and word (steps 1, 2
+   and the network); a step the board does not cover says "The aim" and has no figure. */
+.road { margin-bottom: 1.5rem; }
+.road-steps { list-style: none; display: grid; gap: 1.5rem; margin: 0; padding: 0; }
+.road-steps li { padding-top: .8rem; border-top: 1px solid var(--ink); }
+.road-steps li:first-child { padding-top: 0; border-top: 0; }
+.road h3 { margin-bottom: .3rem; }
+.road .state { gap: .4rem; }
+.road :where(li, .road-beside) > p:last-child { margin: 0; max-width: var(--measure); }
+/* "We are here": the one fixed point on the road. */
+.here { padding: .22rem .5rem .26rem; border-radius: var(--radius); background: var(--ink); color: #fff; font: 600 .95rem/1 var(--display); }
+/* Beside every step, not one of them: set apart on the field tint. From 64rem it stands beside all four. */
+.road-beside { margin-top: 1.75rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: var(--field); }
+.road-beside h3 { display: flex; align-items: flex-start; gap: .6rem; }
+.road-beside .ico { width: 24px; height: 24px; margin-top: .05rem; }
+@media (min-width: 64rem) {
+  .road { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); column-gap: 2.5rem; }
+  .road-beside { margin-top: 0; padding: 1.1rem 1.25rem 1.25rem; }
+}
+
+/* What we have not solved: a plain ruled list (.rows), the name of each problem beside what is true about it. */
+.doc--vision .rows { margin-bottom: 1.25rem; }
+.doc--vision .rows > div { padding: .8rem 0; }
+.doc--vision .rows > div:first-child { padding-top: 0; border-top: 0; }
+.doc--vision .rows dt { font-size: 1.15rem; line-height: 1.3; }
+@media (min-width: 40rem) { .doc--vision .rows > div { grid-template-columns: 12.5rem minmax(0, 1fr); } }
+
+/* What you can do now: the builder page's .next, two across. Action links speak in Jost, as on the short pages,
+   so this page never loads the bold text face. */
+.doc--vision .next { margin-top: 0; }
+.doc--vision .next li { border-top-width: 1px; }
+.doc--vision .next li:first-child { padding-top: 0; border-top: 0; }
+@media (min-width: 40rem) {
+  .doc--vision .next { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+  .doc--vision .next li:nth-child(2) { padding-top: 0; border-top: 0; }
+}
+.doc--vision .next .more { font-family: var(--display); font-weight: 600; }
+
+/* A source number in the text: a small boxed numeral that leads to the list at the end. Its tap area is 44px. */
+.ref { position: relative; display: inline-block; min-width: 1.3rem; margin-left: .2em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px; font: 600 .8rem/1.45 var(--display); text-align: center; text-decoration: none; vertical-align: .12em; }
+.ref::after { content: ""; position: absolute; inset: -.8rem -.75rem; }
+.ref:hover { background: var(--field); }
+/* Sources: the fact, then where it comes from. Smaller, as the footer of the document. */
+.sources { display: grid; gap: .25rem; margin: 0; padding-left: 1.4rem; font-size: .95rem; color: var(--ink-soft); }
+.sources li { padding-left: .2rem; }
+.sources a { display: block; padding: .6rem 0 .7rem; }
+.sources li:target { color: var(--ink); background: var(--field); border-radius: 3px; }
+
+@media (forced-colors: active) {
+  .here { border: 1px solid CanvasText; }
+  .road-beside { border: 1px solid CanvasText; }
+}
+@media print {
+  .follow, .road-steps li, .road-beside, .rows > div { break-inside: avoid; }
+  .ref { border: 0; }
+}
+
 /* ---- System: states, access, print --------------------------------------- */
 /* Kept last, and written against class names the form and the figures already have, plus element selectors,
    so it still holds when the header, the hero and the builder page change shape. */
