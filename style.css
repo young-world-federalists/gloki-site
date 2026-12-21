@@ -96,9 +96,8 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
 .top { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 3.25rem; }
 @media (min-width: 40rem) { .top { min-height: 3.75rem; } }
 .top::after { content: ""; position: absolute; inset: auto var(--gutter) 0; border-bottom: 1px solid var(--rule); }
-.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; min-height: 44px; }
-.brand img { width: 32px; height: 32px; }
-.brand .short { display: none; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; line-height: 1.15; min-height: 44px; }
+.brand img { width: 32px; height: 32px; flex: none; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
 .nav a { display: inline-flex; flex: none; align-items: center; min-height: 44px; padding: 0 .7rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 500; border-radius: var(--radius); }
 .nav a:hover { background: var(--field); }
@@ -107,13 +106,20 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
 .nav .nav--join { background: var(--action); color: var(--on-action); margin-left: .25rem; }
 .nav .nav--join:hover { background: var(--action-hover); }
 .nav .short { display: none; }
-/* Phones: short names, three links. "Where it stands" and "Who we are" are in the footer on every size. */
+/* Phones: the full name stays, as a two-line lockup beside the mark, so the first screen says who is asking.
+   Beside it stand the links that fit: "The aim" and Join from 320px, "Builders" from 25.5rem (a 412px phone). Every link is in
+   the footer on every page and every size. */
 @media (max-width: 39.99rem) {
-  .brand .long, .nav .long { display: none; }
-  .brand .short, .nav .short { display: inline; }
+  .brand { font-size: .85rem; gap: .5rem; }
+  .brand .name span { display: block; }
+  .nav .long { display: none; }
+  .nav .short { display: inline; }
+  .nav a { padding: 0 .5rem; }
+  .top { gap: 0 .5rem; }
 }
-@media (max-width: 22.49rem) { .nav a { padding: 0 .5rem; } .nav { gap: 0; } .top { gap: 0 .5rem; } }
-.nav .optional { display: none; }
+@media (max-width: 22.49rem) { .nav { gap: 0; } }
+.nav .optional, .nav .roomy { display: none; }
+@media (min-width: 25.5rem) { .nav .roomy { display: inline-flex; } }
 @media (min-width: 58rem) { .nav .optional { display: inline-flex; } }
 
 /* ---- Hero ---------------------------------------------------------------- */
@@ -175,11 +181,6 @@ symbol#person { overflow: visible; }
    drawn in currentColor, so a figure takes the colour of the words beside it: ink on paper, paper on ink.
    Markup: <svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg> */
 .glyph { width: 20px; height: 40px; flex: none; }
-/* Old markup (a bare #person inside .glyph.g-…): kept only until every page uses the symbols above. */
-.glyph.g-solid use { fill: var(--ink); }
-.glyph.g-out use, .glyph.g-half use.o { fill: none; stroke: var(--ink); stroke-width: 2; }
-.glyph.g-half use.f { fill: var(--ink); }
-.glyph.g-dot use { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 2.4 3.2; }
 
 /* Object icons: things, drawn in the figure's line. People stay figures. */
 .ico { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
@@ -470,6 +471,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
 .foot a { color: var(--ink-soft); min-height: 44px; display: inline-flex; align-items: center; }
 .foot-links { display: inline-flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.foot a[aria-current="page"] { color: var(--ink); text-decoration-thickness: 2px; }
 
 /* Phone: keep the email, the choices and the button in the first screen. */
 @media (max-width: 55.99rem) {
@@ -557,7 +559,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .hosts svg { width: 100%; max-width: 318px; height: auto; overflow: visible; }
 .hosts figcaption { margin-top: .5rem; }
 .h-solid { fill: var(--ochre); }
-.h-out { fill: none; stroke: var(--ochre); stroke-width: 2; }
+.h-out { color: var(--ochre); } /* a planned host: the outline figure (#s-planned) in the hosts' hue */
 
 /* The ending: three ways forward */
 .next { list-style: none; padding: 0 !important; margin: 1.5rem 0 0; max-width: 46rem !important; display: grid; gap: 1.5rem; }
@@ -571,7 +573,8 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 @media (forced-colors: active) {
   .diagram .p-ink, .h-solid { fill: CanvasText; }
   .diagram .p-blue { fill: Highlight; }
-  .diagram .link-old, .diagram .wire, .diagram .ico-u, .diagram .zone, .diagram .stub, .hosts .ico-u, .h-out { stroke: CanvasText; }
+  .h-out { color: CanvasText; }
+  .diagram .link-old, .diagram .wire, .diagram .ico-u, .diagram .zone, .diagram .stub, .hosts .ico-u { stroke: CanvasText; }
   .diagram .link-new { stroke: Highlight; }
   .diagram text, .diagram .t-h { fill: CanvasText; }
   .doc pre.code { border-color: CanvasText; }
@@ -671,10 +674,10 @@ a:active { text-decoration-thickness: 2px; }
     --blue: Highlight; --green: Highlight; --ochre: Highlight; --verm: CanvasText; --fake: GrayText;
   }
   /* The same, by name, for shapes whose colour is written out rather than taken from a name. */
-  .p-ink, .glyph.g-solid use, .glyph.g-half use.f { fill: CanvasText; }
+  .p-ink { fill: CanvasText; }
   .p-blue, .person svg use, .kind use { fill: Highlight; }
   .p-fake { fill: GrayText; }
-  .ico, .glyph.g-out use, .glyph.g-half use.o, .glyph.g-dot use, .link-old, .diagram .ico-u, .diagram .wire, .scene .out, details.history .toggle path { stroke: CanvasText; }
+  .ico, .link-old, .diagram .ico-u, .diagram .wire, .scene .out { stroke: CanvasText; }
   .link-new { stroke: Highlight; }
   .diagram text { fill: CanvasText; }
   .scene .gap { fill: Canvas; }

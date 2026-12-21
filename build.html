@@ -26,13 +26,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- The sprite, the header and the footer are copied from index.html by docs/tools/sync-shared.py. Change them there. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="person" viewBox="0 0 20 40">
-        <circle cx="10" cy="5.2" r="4.6"/>
-        <path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/>
+        <circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/>
       </symbol>
-      <clipPath id="lower-half"><rect x="0" y="21" width="20" height="20"/></clipPath>
+      <!-- Status figures: one definition each, used wherever a status is shown. They take the colour of the text
+           around them (currentColor). The outline is drawn inside the silhouette, so every state has the same shape. -->
+      <clipPath id="person-in"><circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/></clipPath>
+      <clipPath id="left-half"><rect x="-1" y="-1" width="11" height="42"/></clipPath>
+      <symbol id="s-live" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="currentColor"/></symbol>
+      <symbol id="s-test" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/><use href="#person" width="20" height="40" fill="currentColor" clip-path="url(#left-half)"/></symbol>
+      <symbol id="s-planned" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/></symbol>
+      <symbol id="s-research" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1.6 1.9" clip-path="url(#person-in)"/></symbol>
+      <!-- Crowds for the path: five figures in one state. -->
+      <symbol id="five-planned" viewBox="0 0 120 48"><use href="#s-planned" x="2" y="6" width="20" height="40"/><use href="#s-planned" x="26" y="6" width="20" height="40"/><use href="#s-planned" x="50" y="6" width="20" height="40"/><use href="#s-planned" x="74" y="6" width="20" height="40"/><use href="#s-planned" x="98" y="6" width="20" height="40"/></symbol>
+      <symbol id="five-aim" viewBox="0 0 120 48"><use href="#s-research" x="2" y="6" width="20" height="40"/><use href="#s-research" x="26" y="6" width="20" height="40"/><use href="#s-research" x="50" y="6" width="20" height="40"/><use href="#s-research" x="74" y="6" width="20" height="40"/><use href="#s-research" x="98" y="6" width="20" height="40"/></symbol>
+      <!-- Rows of people: thirteen for the hero, eight for the ways to take part. -->
+      <g id="row13"><use href="#person" class="p-ink" x="2" width="20" height="40"/><use href="#person" class="p-ink" x="26" width="20" height="40"/><use href="#person" class="p-ink" x="50" width="20" height="40"/><use href="#person" class="p-ink" x="74" width="20" height="40"/><use href="#person" class="p-ink" x="98" width="20" height="40"/><use href="#person" class="p-ink" x="122" width="20" height="40"/><use href="#person" class="p-ink" x="146" width="20" height="40"/><use href="#person" class="p-ink" x="170" width="20" height="40"/><use href="#person" class="p-ink" x="194" width="20" height="40"/><use href="#person" class="p-ink" x="218" width="20" height="40"/><use href="#person" class="p-ink" x="242" width="20" height="40"/><use href="#person" class="p-ink" x="266" width="20" height="40"/><use href="#person" class="p-ink" x="290" width="20" height="40"/></g>
+      <g id="row8"><use href="#person" x="0" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/><use href="#person" x="72" width="20" height="40"/><use href="#person" x="96" width="20" height="40"/><use href="#person" x="120" width="20" height="40"/><use href="#person" x="144" width="20" height="40"/><use href="#person" x="168" width="20" height="40"/></g>
       <!-- Object icons: 24 unit box, 2 unit ink stroke, no fill. Figures are people; these are things. -->
       <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.7 13.3 20 4M16.5 7.5l3 3M13.5 10.5l2.5 2.5"/></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="3"/><circle cx="18.5" cy="12" r="3"/><path d="M8.5 12h7"/></symbol>
@@ -58,10 +71,13 @@
   <header class="wrap top">
     <a class="brand" href="./" aria-label="Global Democracy Initiative, home">
       <img src="assets/gdi-icon-32.svg" alt="" width="32" height="32">
-      <span class="long">Global Democracy Initiative</span><span class="short">GDI</span>
+      <span class="name">Global Democracy <span>Initiative</span></span>
     </a>
     <nav class="nav" aria-label="Site">
+      <a href="./#aim">The aim</a>
       <a class="optional" href="./#works">Where it stands</a>
+      <a class="optional" href="./#who">Who we are</a>
+      <a class="roomy" href="build.html" aria-current="page"><span class="long">For builders</span><span class="short">Builders</span></a>
       <a class="nav--join" href="./#join">Join</a>
     </nav>
   </header>
@@ -208,11 +224,11 @@ go build -o ibc ./cmd/ibc
 
         <h2 id="plan">The protections we plan</h2>
         <p>None of these is finished. Each group says how far it is.</p>
-        <h3 class="plan-h" id="plan-test"><svg class="glyph g-half" viewBox="0 0 20 40" aria-hidden="true"><use class="o" href="#person"/><g clip-path="url(#lower-half)"><use class="f" href="#person"/></g></svg>In test</h3>
+        <h3 class="plan-h" id="plan-test"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg>In test</h3>
         <ul class="plan" role="list" aria-labelledby="plan-test">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><strong>Your phone signs what you do.</strong><span class="how">A passkey made on your device, which the node never holds.</span></li>
         </ul>
-        <h3 class="plan-h" id="plan-planned"><svg class="glyph g-out" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Planned</h3>
+        <h3 class="plan-h" id="plan-planned"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Planned</h3>
         <ul class="plan" role="list" aria-labelledby="plan-planned">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><strong>Lose your phone, and people you trust can let you back in.</strong><span class="how">They confirm you again, after a waiting period.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-record"/></svg><strong>Nobody can change records quietly.</strong><span class="how">Signed records copied across the nodes of everyone in a contract.</span></li>
@@ -221,7 +237,7 @@ go build -o ibc ./cmd/ibc
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ballot"/></svg><strong>Votes counted while still locked.</strong><span class="how">ElectionGuard threshold keys.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><strong>Check that the app you run is the code we published.</strong><span class="how">Signed releases, CSP and SRI.</span></li>
         </ul>
-        <h3 class="plan-h" id="plan-research"><svg class="glyph g-dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Research</h3>
+        <h3 class="plan-h" id="plan-research"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg>Research</h3>
         <ul class="plan" role="list" aria-labelledby="plan-research">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg><strong>Nodes can hide where they are.</strong><span class="how">Tor onion services.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-radio"/></svg><strong>Reaching places without internet.</strong><span class="how">Reticulum over LoRa radio.</span></li>
@@ -229,14 +245,14 @@ go build -o ibc ./cmd/ibc
         </ul>
 
         <h2 id="host">Host a node</h2>
-        <p class="state-line"><svg class="glyph g-out" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg><span><strong>Planned.</strong> We are not asking members to host yet. This section says what hosting asks today, so you can decide whether to register interest.</span></p>
+        <p class="state-line"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><span><strong>Planned.</strong> We are not asking members to host yet. This section says what hosting asks today, so you can decide whether to register interest.</span></p>
         <div class="hosts">
           <figure>
             <svg viewBox="0 0 318 40" role="img" aria-labelledby="host-now-t"><title id="host-now-t">One host beside one node.</title><g aria-hidden="true"><use href="#person" class="h-solid" x="0" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="26" y="10" width="28" height="28"/></g></svg>
             <figcaption><strong>Today.</strong> One public node. We host it ourselves, on a rented server in Germany.</figcaption>
           </figure>
           <figure>
-            <svg viewBox="0 0 318 92" role="img" aria-labelledby="host-aim-t"><title id="host-aim-t">Ten hosts, drawn in outline, each beside a node of their own.</title><g aria-hidden="true"><use href="#person" class="h-out" x="0" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="26" y="10" width="28" height="28"/><use href="#person" class="h-out" x="66" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="92" y="10" width="28" height="28"/><use href="#person" class="h-out" x="132" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="158" y="10" width="28" height="28"/><use href="#person" class="h-out" x="198" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="224" y="10" width="28" height="28"/><use href="#person" class="h-out" x="264" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="290" y="10" width="28" height="28"/><use href="#person" class="h-out" x="0" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="26" y="62" width="28" height="28"/><use href="#person" class="h-out" x="66" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="92" y="62" width="28" height="28"/><use href="#person" class="h-out" x="132" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="158" y="62" width="28" height="28"/><use href="#person" class="h-out" x="198" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="224" y="62" width="28" height="28"/><use href="#person" class="h-out" x="264" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="290" y="62" width="28" height="28"/></g></svg>
+            <svg viewBox="0 0 318 92" role="img" aria-labelledby="host-aim-t"><title id="host-aim-t">Ten hosts, drawn in outline, each beside a node of their own.</title><g aria-hidden="true"><use href="#s-planned" class="h-out" x="0" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="26" y="10" width="28" height="28"/><use href="#s-planned" class="h-out" x="66" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="92" y="10" width="28" height="28"/><use href="#s-planned" class="h-out" x="132" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="158" y="10" width="28" height="28"/><use href="#s-planned" class="h-out" x="198" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="224" y="10" width="28" height="28"/><use href="#s-planned" class="h-out" x="264" y="0" width="20" height="40"/><use href="#i-node" class="ico-u" x="290" y="10" width="28" height="28"/><use href="#s-planned" class="h-out" x="0" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="26" y="62" width="28" height="28"/><use href="#s-planned" class="h-out" x="66" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="92" y="62" width="28" height="28"/><use href="#s-planned" class="h-out" x="132" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="158" y="62" width="28" height="28"/><use href="#s-planned" class="h-out" x="198" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="224" y="62" width="28" height="28"/><use href="#s-planned" class="h-out" x="264" y="52" width="20" height="40"/><use href="#i-node" class="ico-u" x="290" y="62" width="28" height="28"/></g></svg>
             <figcaption><strong>The aim.</strong> Many nodes, each hosted by a member. Planned.</figcaption>
           </figure>
         </div>
@@ -318,8 +334,8 @@ go build -o ibc ./cmd/ibc
 
   <footer class="foot">
     <div class="wrap">
-      <p>Gloki is built on Ouri Poupko's open-source node. GDI is a project of Young World Federalists, Inc.</p>
-      <div class="foot-row"><span>© 2026 Young World Federalists, Inc.</span><span class="foot-links"><a href="./">Home</a> <a href="imprint.html">Imprint</a> <a href="privacy.html">Privacy</a></span></div>
+      <p>No analytics or ad trackers on this site. The waitlist runs on Brevo. Gloki is built on Ouri Poupko's open-source node. GDI is a project of Young World Federalists, Inc.</p>
+      <div class="foot-row"><span>© 2026 Young World Federalists, Inc.</span><span class="foot-links"><a href="./">Home</a> <a href="./#aim">The aim</a> <a href="vision.html">The aim in full</a> <a href="./#works">Where it stands</a> <a href="./#who">Who we are</a> <a href="build.html" aria-current="page">For builders</a> <a href="imprint.html">Imprint</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/young-world-federalists/gloki-engage">GitHub</a></span></div>
     </div>
   </footer>
 </body>
