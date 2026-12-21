@@ -12,7 +12,8 @@ What changes on the way:
 - 404.html gets root-absolute addresses, because GitHub Pages serves it at any depth;
 - confirmed.html has no Join button: its reader has just joined.
 
-A page that is not there is skipped. Nothing else in a page is touched.
+A page that is not there is skipped. Nothing else in a page is touched. If a page uses a symbol that
+only its own old sprite had, the script stops and names it: add that symbol to index.html first.
 """
 import re
 import sys
@@ -74,6 +75,12 @@ def main():
             if len(pattern.findall(page)) != 1:
                 sys.exit(f"{name}: expected one {what}")
             page = pattern.sub(lambda m: adapt(block, name, opts), page, count=1)
+        # A page may not point at a symbol that only its old sprite had: add the symbol to index.html first.
+        ids = set(re.findall(r'\bid="([^"]+)"', page))
+        lost = sorted({ref for ref in re.findall(r'href="#([^"]+)"', page) if ref not in ids})
+        if lost:
+            sys.exit(f"{name}: not written. These are used but not defined after the copy: {', '.join(lost)}. "
+                     "Put the missing symbols in index.html's sprite, then run again.")
         if page != before:
             path.write_text(page, encoding="utf-8")
         print(f"{name}: {'updated' if page != before else 'already in step'}")
