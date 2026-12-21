@@ -1,0 +1,9 @@
+# Everything on the site may be read. The folders and files below are the project's working notes, not pages.
+User-agent: *
+Disallow: /docs/
+Disallow: /.impeccable/
+Disallow: /DESIGN.md
+Disallow: /PRODUCT.md
+Disallow: /README.md
+
+Sitemap: https://globaldemocracyinitiative.org/sitemap.xml
