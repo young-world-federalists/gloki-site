@@ -127,7 +127,6 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
    so Join ends inside the first screen. */
 .hero { padding-block: .5rem 2rem; overflow: clip; }
 .hero-grid { display: grid; gap: .6rem; }
-@media (max-width: 39.99rem) { main .hero { padding-top: .25rem; } .hero .hero-grid { gap: .5rem; } }
 .hero .promise { font-size: 1.0625rem; line-height: 1.4; color: var(--ink-soft); max-width: var(--measure); margin: 0; }
 .hero .promise strong { color: var(--ink); }
 .crowd { margin: 0; display: grid; grid-template-columns: clamp(121px, 37%, 260px) minmax(0, 1fr); gap: .9rem; align-items: center; }
@@ -138,6 +137,16 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
 .today { display: flex; gap: .45rem; align-items: flex-start; margin: 0; font-size: .95rem; line-height: 1.4; color: var(--ink-soft); }
 .today strong { color: var(--ink); }
 .today .glyph { width: 10px; height: 20px; margin-top: .1rem; color: var(--ink); }
+@media (max-width: 39.99rem) {
+  main .hero { padding-top: .25rem; }
+  .hero .hero-grid { gap: .5rem; }
+  /* Phone: a small figure block with its caption beside it, then the status line across the full width.
+     The caption is two sentences, so this keeps Join inside a 360 by 640 screen. */
+  .hero .crowd { display: flow-root; }
+  .hero .crowd > svg { float: left; width: clamp(5.5rem, 24vw, 9rem); margin: .1rem .9rem 0 0; }
+  .crowd .cap { overflow: hidden; margin: 0; }
+  .today { clear: left; padding-top: .35rem; }
+}
 @media (min-width: 40rem) and (max-width: 55.99rem) {
   main .hero { padding-top: 1.75rem; }
   .hero .hero-grid { gap: 1.25rem; }
@@ -317,21 +326,24 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .rung-crowd { display: flex; flex-wrap: wrap; align-content: flex-end; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 .rung-crowd svg { width: 25%; height: auto; overflow: visible; }
 .rung-crowd .link-arc { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; }
-.rung-text { padding-top: .8rem; }
-.path h3 { margin-bottom: .25rem; }
+.path h3 { margin: .8rem 0 .25rem; }
 .path .rung-text p:last-child { margin: 0; max-width: var(--measure); }
 /* A status line: the small figure, then its word. Used on the path and under "What we're building". */
 .state { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .95rem; margin-bottom: .5rem; }
 .state span { display: inline-flex; align-items: center; gap: .4rem; }
 .path .state { gap: .4rem; }
+/* "We are here": one small ink tag, on the one step of the path that is in test today. */
+.here { margin-left: .35rem; padding: .25rem .5rem; border-radius: 3px; background: var(--ink); color: var(--paper); font: 600 .95rem/1 var(--display); }
 .state .glyph { width: 12px; height: 24px; color: var(--ink); }
-.path-note { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+.path-note { color: var(--ink-soft); font-size: .95rem; margin: 0 0 .25rem; }
 @media (min-width: 40rem) and (max-width: 55.99rem) { .rung-crowd { max-width: 30rem; } }
 @media (min-width: 56rem) {
   /* The heading stands in the open space above the first three steps, beside the tallest crowd. */
   .path-wrap > h2, .path-wrap > .lead { width: 72%; }
-  .path { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 2rem; margin-top: -6rem; }
-  .path li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  /* Four rows shared by the four steps (crowd, title, status, text), so titles and status words line up. */
+  .path { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 2rem; margin-top: -6rem; }
+  .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .rung-text { display: contents; }
   .rung-crowd svg { width: 50%; }
 }
 
@@ -480,9 +492,6 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .signup .form { gap: .6rem; }
   .signup-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-
-/* Small phones (360 wide, 740 tall): a slightly smaller figure block keeps Join on the first screen. */
-@media (max-width: 24rem) { .crowd svg { width: 80%; } }
 
 /* ---- Builder page: additions --------------------------------------------- */
 /* The page opens like a project page: facts, contents, run steps. One column on phones;

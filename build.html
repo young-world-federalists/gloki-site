@@ -220,7 +220,7 @@ go build -o ibc ./cmd/ibc
           <figcaption>Before and after a newcomer joins. Each member keeps exactly four links. The thin lines go to other members, who are not shown.</figcaption>
         </figure>
         <p>Ouri's design picks two existing links in the trust graph at random, which gives four members. All four must approve the newcomer, and the newcomer takes a place between them, so every member keeps exactly four links. Random choice matters: people making fake accounts cannot pick each other. The design comes from <a href="https://ieeexplore.ieee.org/document/9446607">Poupko, Shahaf, Shapiro and Talmon, "Building a Sybil-Resilient Digital Community Utilizing Trust-Graph Connectivity", IEEE/ACM Transactions on Networking, 2021</a> (<a href="https://arxiv.org/abs/1901.00752">free version on arXiv</a>).</p>
-        <p>The Gloki beta tests a different version: four people who know you vouch for you. The network does not enforce either version yet. Until we settle on one rule, we make no claim about keeping out fake accounts.</p>
+        <p>The Gloki beta tests a different version. Today one verified member confirms you are a real person. The aim is four people who know you. The network does not enforce either version yet. Until we settle on one rule, we make no claim about keeping out fake accounts.</p>
 
         <h2 id="plan">The protections we plan</h2>
         <p>None of these is finished. Each group says how far it is.</p>
