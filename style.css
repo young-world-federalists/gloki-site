@@ -357,7 +357,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .steps span { color: var(--ink-soft); }
 /* Wide: the warning stands beside the facts, so it is seen sooner. */
 @media (min-width: 64rem) {
-  .beta-grid { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .beta-grid { display: grid; grid-template-columns: minmax(0, 38rem) minmax(18rem, 1fr); column-gap: 3rem; align-items: start; } /* the warning keeps 18rem at any text size */
   .beta-grid .warn { margin: 0; }
 }
 
