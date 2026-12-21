@@ -329,12 +329,14 @@ details.history .inner { padding-top: 1rem; }
 .toc { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 .5rem; padding: .25rem 0; border-block: 1px solid var(--rule); max-width: 46rem; }
 .toc a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 500; }
 .plan .how { color: var(--ink-soft); font-size: .95rem; }
-.diagram { max-width: 30rem; margin: 1.25rem 0 1.5rem; }
-.diagram--node { max-width: 38rem; }
-.diagram .ico-u { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diagram { max-width: 24rem; margin: 1.25rem 0 1.5rem; }
+.diagram--node { max-width: 25rem; }
+.diagram svg { width: 100%; height: auto; }
+.diagram .ico-u, .hosts .ico-u { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .diagram .wire { fill: none; stroke: var(--ink); stroke-width: 1.4; }
-.diagram text { font: 400 9px var(--text); fill: var(--ink-soft); text-anchor: middle; }
-.diagram figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .4rem; }
+/* Labels are 14 units in drawings about 320 units wide, so they stay above 12px on a 320px phone. */
+.diagram text { font: 400 14px var(--text); fill: var(--ink-soft); text-anchor: middle; }
+.diagram figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
 
 /* ---- Footer -------------------------------------------------------------- */
 .foot { border-top: 1px solid var(--ink); padding-block: 1.5rem 2.5rem; color: var(--ink-soft); font-size: .95rem; }
@@ -353,3 +355,97 @@ details.history .inner { padding-top: 1rem; }
 
 /* Small phones (360 wide, 740 tall): a slightly smaller figure block keeps Join on the first screen. */
 @media (max-width: 24rem) { .crowd svg { width: 80%; } }
+
+/* ---- Builder page: additions --------------------------------------------- */
+/* The page opens like a project page: facts, contents, run steps. One column on phones;
+   from 70rem the contents move to a second column and stay in view. */
+.bp-head > p, .bp-body > :where(p, ul, ol, dl) { max-width: var(--measure); }
+.bp-body > h2 { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--ink); } /* chart-sheet rule */
+.bp-body h3 { font-weight: 600; margin-top: 1.75rem; }
+.doc [id] { scroll-margin-top: 1rem; }
+.doc a, .bp { overflow-wrap: anywhere; } /* the email address must not push the page sideways */
+
+/* Facts sheet: label and value rows. */
+.spec { margin: 1.5rem 0 0; max-width: 46rem !important; border-top: 2px solid var(--ink); }
+.spec > div { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.spec dt { font-family: var(--display); font-weight: 600; }
+.spec dd { margin: 0; }
+.spec .repos { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-block: -.55rem; }
+.spec .repos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.spec--long { margin-top: 0; border-top: 1px solid var(--rule); }
+@media (max-width: 39.99rem) { .spec--long > div, .spec > .spec-stack { grid-template-columns: 1fr; } }
+@media (min-width: 40rem) { .spec--long > div { grid-template-columns: 9.5rem minmax(0, 1fr); } }
+
+/* Contents */
+.toc { margin: 1.5rem 0 0; }
+.toc-h { display: none; }
+/* Below 70rem the contents row closes the opening, so its lower rule is the first section's ink rule. */
+@media (max-width: 69.99rem) {
+  .bp > .toc { margin-top: 0; border-top: 0; border-bottom-color: var(--ink); }
+  .bp-body > h2:first-child { margin-top: 1.75rem; padding-top: 0; border-top: 0; }
+}
+.toc a:active, .links a:active { background: var(--field); }
+@media (min-width: 70rem) {
+  .bp { display: grid; grid-template-columns: minmax(0, 46rem) 13rem; justify-content: space-between; align-items: start; }
+  .bp-head { grid-column: 1; grid-row: 1; }
+  .bp-body { grid-column: 1; grid-row: 2; }
+  .bp > .toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; flex-direction: column; flex-wrap: nowrap; margin: .6rem 0 0; padding: .6rem 0 0; border: 0; border-top: 2px solid var(--ink); }
+  .toc-h { display: block; font-family: var(--display); font-weight: 600; margin-bottom: .2rem; }
+}
+
+/* Code: the device's own monospace font, flat, no syntax colours. A block scrolls sideways inside its box. */
+.doc code, .doc pre { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; }
+.doc code { font-size: .9em; padding: .08em .3em; border-radius: 3px; background: var(--field); overflow-wrap: anywhere; }
+.doc pre.code { max-width: 46rem; margin: 0 0 1rem; padding: .8rem 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.7; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: var(--radius); }
+.doc pre.code code { font-size: inherit; padding: 0; border-radius: 0; background: none; overflow-wrap: normal; white-space: pre; }
+
+/* Links to the node's documents */
+.links { list-style: none; padding: 0 !important; margin-top: 1.5rem; max-width: 46rem !important; display: grid; border-top: 1px solid var(--rule); }
+@media (min-width: 40rem) { .links { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+.links li { margin: 0; padding: 0 0 .6rem; border-bottom: 1px solid var(--rule); }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.links span { display: block; margin-top: -.35rem; color: var(--ink-soft); font-size: .95rem; }
+
+/* Diagrams on this page are still pictures. The hero's end state (.link-old at opacity 0) must not reach them. */
+.diagram .p-ink { fill: var(--ink); }
+.diagram .p-blue { fill: var(--blue); }
+.diagram .link-old { stroke: var(--ink); stroke-width: 2; opacity: 1; animation: none; }
+.diagram .link-new { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-dasharray: none; animation: none; }
+.diagram .stub { fill: none; stroke: var(--ink); stroke-width: 1; }
+.diagram .zone { fill: none; stroke: var(--ink); stroke-width: 1; }
+.diagram .t-h { font-weight: 700; fill: var(--ink); text-anchor: start; }
+.diagram .t-e { text-anchor: end; }
+
+/* The plan, grouped by status figure */
+.plan-h { display: flex; align-items: center; gap: .55rem; font-size: 1.15rem; margin: 1.75rem 0 0; padding-top: .8rem; border-top: 2px solid var(--ink); max-width: 46rem; }
+.plan-h .glyph { width: 14px; height: 28px; }
+.plan-h + .plan li:first-child { border-top: 0; }
+.plan { max-width: 46rem !important; }
+.state-line { display: grid; grid-template-columns: 14px 1fr; gap: .7rem; align-items: start; }
+.state-line .glyph { width: 14px; height: 28px; margin-top: .1rem; }
+
+/* Hosts: one figure is one host, beside the node they run. Ochre is the hue of people who carry the network. */
+.hosts { display: grid; gap: 1.25rem; margin: 1.5rem 0; max-width: 46rem; }
+.hosts figure { margin: 0; }
+.hosts svg { width: 100%; max-width: 318px; height: auto; overflow: visible; }
+.hosts figcaption { margin-top: .5rem; }
+.h-solid { fill: var(--ochre); }
+.h-out { fill: none; stroke: var(--ochre); stroke-width: 2; }
+
+/* The ending: three ways forward */
+.next { list-style: none; padding: 0 !important; margin: 1.5rem 0 0; max-width: 46rem !important; display: grid; gap: 1.5rem; }
+@media (min-width: 40rem) { .next { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+.next li { margin: 0; padding-top: .9rem; border-top: 2px solid var(--ink); }
+.next h3 { margin-top: 0; }
+.next p { margin-bottom: .75rem; }
+.next .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* Windows high contrast: browsers do not recolour SVG, so the diagrams name system colours themselves. */
+@media (forced-colors: active) {
+  .diagram .p-ink, .h-solid { fill: CanvasText; }
+  .diagram .p-blue { fill: Highlight; }
+  .diagram .link-old, .diagram .wire, .diagram .ico-u, .diagram .zone, .diagram .stub, .hosts .ico-u, .h-out { stroke: CanvasText; }
+  .diagram .link-new { stroke: Highlight; }
+  .diagram text, .diagram .t-h { fill: CanvasText; }
+  .doc pre.code { border-color: CanvasText; }
+}
