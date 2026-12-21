@@ -3,14 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>You're confirmed · Global Democracy Initiative</title>
-  <meta name="description" content="Your place on the Global Democracy Initiative waitlist is confirmed.">
+  <title>You're on the waitlist · Global Democracy Initiative</title>
+  <meta name="description" content="Your place on the Global Democracy Initiative waitlist is confirmed. What happens next, and what you can do while you wait.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/gdi-icon-16.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Jost-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/AtkinsonHyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="short-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="person" viewBox="0 0 20 40"><circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/></symbol></defs></svg>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="wrap top">
@@ -20,12 +27,40 @@
     </a>
   </header>
 
-  <main id="main" tabindex="-1" class="wrap doc">
-    <h1>You're confirmed.</h1>
-    <p>Thanks. Watch your inbox for a short welcome note. We'll write when the Gloki beta opens and when there's real news.</p>
-    <p><a class="button" href="./">Back to the homepage</a></p>
+  <main id="main" tabindex="-1" class="wrap doc doc--welcome">
+    <h1>You're on the waitlist.</h1>
+    <p class="lead">Your email is confirmed. Thank you for joining.</p>
+
+    <h2 id="next">What happens next</h2>
+    <dl class="rows">
+      <div><dt>Now</dt><dd>A short welcome note is on its way to your inbox.</dd></div>
+      <div><dt>Before it opens</dt><dd>The beta is in test and not open yet. It opens after the project's two leads have tested it on their own node.</dd></div>
+      <div><dt>When it opens</dt><dd>We will write to you. We also write when there is real news, and for nothing else.</dd></div>
+    </dl>
+
+    <h2 id="vouch">Who could vouch for you?</h2>
+    <div class="vouch">
+      <figure class="scene">
+        <svg viewBox="-2 -1 96 104" role="img" aria-labelledby="vouch-t"><title id="vouch-t">Picture: you, in blue, with four people drawn in outline around you.</title><g aria-hidden="true"><use href="#person" class="out" x="8" y="1" width="20" height="40"/><use href="#person" class="out" x="64" y="1" width="20" height="40"/><use href="#person" class="p-blue" x="36" y="31" width="20" height="40"/><use href="#person" class="out" x="8" y="61" width="20" height="40"/><use href="#person" class="out" x="64" y="61" width="20" height="40"/></g></svg>
+      </figure>
+      <div>
+        <p>The aim is that you get in when four people who know you vouch for you: they confirm you are a real person. In the test version today, you ask someone who is already verified.</p>
+        <p>Think of four people who know you. You can send them this address now.</p>
+      </div>
+    </div>
+    <p class="copyline"><a href="https://globaldemocracyinitiative.org/">globaldemocracyinitiative.org</a></p>
+    <p class="sharelinks"><a href="mailto:?subject=Global%20Democracy%20Initiative&amp;body=I%20joined%20the%20waitlist%20for%20Gloki%2C%20from%20the%20Global%20Democracy%20Initiative.%20Have%20a%20look%3A%20https%3A%2F%2Fglobaldemocracyinitiative.org%2F">Send it by email</a> <a href="https://wa.me/?text=I%20joined%20the%20waitlist%20for%20Gloki%2C%20from%20the%20Global%20Democracy%20Initiative.%20Have%20a%20look%3A%20https%3A%2F%2Fglobaldemocracyinitiative.org%2F" rel="noopener">Send it on WhatsApp</a></p>
+
+    <h2 id="read">While you wait</h2>
+    <ul class="onward">
+      <li><a href="./#works">See where it stands today</a></li>
+      <li><a href="build.html">Read how it works, for builders</a></li>
+    </ul>
+
+    <p class="aim-line" data-placeholder>There will be no global democracy without technology.</p>
   </main>
 
+  <div class="crowd-band" aria-hidden="true"></div>
   <footer class="foot">
     <div class="wrap">
       <p>© 2026 Young World Federalists, Inc. The Global Democracy Initiative is a project of the Young World Federalists.</p>

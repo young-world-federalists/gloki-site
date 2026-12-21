@@ -7,6 +7,19 @@
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/AtkinsonHyperlegible-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/AtkinsonHyperlegible-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
+/* Fallback faces: a system font resized to each web font, so words keep their place when the web font arrives.
+   size-adjust is the ratio of average letter width over the site's own text; ascent and descent are the web font's.
+   Arial covers Windows, Apple devices and (as Liberation Sans) Linux; Roboto covers Android. Where neither name
+   resolves, the face is skipped and the system sans is used, as before. */
+@font-face { font-family: "Jost Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 500; size-adjust: 99.8%; ascent-override: 107.2%; descent-override: 37.6%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600; size-adjust: 95.4%; ascent-override: 112.2%; descent-override: 39.3%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Fallback Android"; src: local("Roboto Medium"), local("Roboto-Medium"); font-weight: 500; size-adjust: 99.6%; ascent-override: 107.4%; descent-override: 37.7%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Fallback Android"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 600; size-adjust: 101.7%; ascent-override: 105.2%; descent-override: 36.9%; line-gap-override: 0%; }
+@font-face { font-family: "Atkinson Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 400; size-adjust: 98.9%; ascent-override: 96.1%; descent-override: 29.3%; line-gap-override: 0%; }
+@font-face { font-family: "Atkinson Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 700; size-adjust: 100%; ascent-override: 95%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Atkinson Fallback Android"; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); font-weight: 400; size-adjust: 99.4%; ascent-override: 95.5%; descent-override: 29.2%; line-gap-override: 0%; }
+@font-face { font-family: "Atkinson Fallback Android"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 700; size-adjust: 106.5%; ascent-override: 89.2%; descent-override: 27.2%; line-gap-override: 0%; }
+
 :root {
   --paper: #ffffff;
   --field: #f1f5fb;          /* the chart-sheet field behind the status board */
@@ -16,13 +29,23 @@
   --blue: #3b82f6;           /* figures and graphics only (3.7:1 on white) */
   --blue-text: #1d4ed8;      /* links and blue words (6.7:1) */
   --verm: #e0412b;           /* "not yet": graphics */
-  --verm-text: #b42318;      /* "not yet": words */
+  --verm-text: #b42318;      /* "not yet": words, and form errors */
+  --verm-wash: #fff5f3;      /* ground of the warning note and of a form error */
   --green: #17995f;          /* people who build: figures only (3.7:1 on white) */
   --ochre: #b97a08;          /* people who carry the network: figures only (3.6:1 on white) */
+  --fake: #7c848e;           /* fake accounts in the count, nowhere else (3.8:1) */
+  --placeholder: #5b636d;    /* placeholder text in a field (6.1:1) */
+  --edge: #737b85;           /* the border of a control at rest, where the hairline is too faint (4.3:1) */
+  --action: var(--ink);      /* ink buttons and the skip link */
+  --action-hover: #2a3038;
+  --action-pressed: var(--ink-soft);
+  --on-action: #ffffff;      /* the label on an ink button */
+  --on-blue-text: #ffffff;   /* selected text, on word blue */
   --todo: #fff1a8;
 
-  --display: "Jost", "Futura", "Century Gothic", "Trebuchet MS", sans-serif;
-  --text: "Atkinson Hyperlegible", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* Each stack: the web font, its two resized fallbacks (see the @font-face rules above), then the system sans. */
+  --display: "Jost", "Jost Fallback", "Jost Fallback Android", sans-serif;
+  --text: "Atkinson Hyperlegible", "Atkinson Fallback", "Atkinson Fallback Android", sans-serif;
 
   --gutter: 1rem;
   --measure: 38rem;
@@ -30,7 +53,8 @@
   --radius: 6px;
   --ease: cubic-bezier(.16, 1, .3, 1);
 
-  color-scheme: light;
+  /* "only light": no dark theme this round, and a browser that forces one would erase the ink figures. */
+  color-scheme: only light;
   accent-color: var(--blue-text);
   caret-color: var(--blue-text);
 }
@@ -555,4 +579,133 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .diagram .link-new { stroke: Highlight; }
   .diagram text, .diagram .t-h { fill: CanvasText; }
   .doc pre.code { border-color: CanvasText; }
+
+/* ---- System: states, access, print --------------------------------------- */
+/* Kept last, and written against class names the form and the figures already have, plus element selectors,
+   so it still holds when the header, the hero and the builder page change shape. */
+
+/* Long words and the email address may break, so wide text or tight spacing never pushes the page sideways.
+   A break inside a word happens only where the word cannot fit on a line of its own. "anywhere" also lets such a
+   word shrink a grid or flex track, which "break-word" (kept for older Safari) does not. */
+body { overflow-wrap: break-word; overflow-wrap: anywhere; }
+/* At 200% text the header takes a second row instead of running off the screen. */
+.top { flex-wrap: wrap; row-gap: 0; }
+.nav { flex-wrap: wrap; }
+/* A link wider than the whole row ("Join the waitlist" at 200% text and wide spacing) may take two lines. */
+.nav a { flex-shrink: 1; }
+/* A heading reached by a link keeps some air above it. */
+[id] { scroll-margin-top: 1rem; }
+
+/* Pressed: every control answers a tap at once, which a slow phone needs. */
+.button:active, .nav .nav--join:active { background: var(--action-pressed); }
+.nav a:active, .way:active, .way:has(input:checked):active { background: var(--rule); }
+.more:active, .toc a:active, .foot a:active, summary:active { background: var(--field); }
+a:active { text-decoration-thickness: 2px; }
+
+/* Form states. Brevo's script sets entry_errored and fills the error label; the page's own guard (index.html)
+   adds .form-note. A wrong email turns the field's border and ground, and the message under it is bold. */
+.signup .entry_errored input[type="email"], .signup input[type="email"][aria-invalid="true"] { border-color: var(--verm-text); background: var(--verm-wash); }
+.signup .entry_errored .entry__error { display: block; font-weight: 700; }
+.signup .entry_errored .entry__error:empty { display: none; }
+/* The two result panels take focus by script; their own 2px border marks them, so no field-like ring. */
+.sib-form-message-panel:focus, .sib-form-message-panel:focus-visible { outline: none; }
+/* Loading: the spinner stands in the button's own side room, so the button keeps its width and the label its place. */
+.sib-form-block__button-with-loader { padding-inline: calc(1.4rem + 13px); }
+.sib-form-block__button-with-loader .progress-indicator__icon { margin-left: calc(-18px - .5rem); }
+/* The note the submit guard shows when the form cannot send yet. */
+.form-note { margin: 0; padding: .6rem .8rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--field); }
+.form-note a { font-weight: 700; }
+
+/* Short pages (confirmed, not found, imprint): the footer stands at the bottom of the screen. */
+.short-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.short-page > main { flex: 1 0 auto; }
+
+/* Rows: a ruled list of facts, the label beside its answer from 40rem (confirmed and legal pages). */
+.doc .rows { margin: 0 0 1.5rem; }
+.rows > div { display: grid; gap: .1rem 1.5rem; padding: .65rem 0; border-top: 1px solid var(--rule); }
+.rows > div:last-child { border-bottom: 1px solid var(--rule); }
+.rows dt { font-family: var(--display); font-weight: 600; }
+.rows dd { margin: 0; }
+@media (min-width: 40rem) { .rows > div { grid-template-columns: 10rem minmax(0, 1fr); } }
+/* Onward: the two or three places to go next, each a full-width 48px target. */
+.doc .onward { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.doc .onward li { margin: 0; border-top: 1px solid var(--rule); }
+.doc .onward li:last-child { border-bottom: 1px solid var(--rule); }
+.doc .onward a { display: flex; align-items: center; min-height: 48px; padding: .4rem 0; font-family: var(--display); font-weight: 500; }
+.doc .onward a:active { background: var(--field); }
+
+/* A small scene of figures (confirmed, not found). */
+.scene { margin: 1.5rem 0; max-width: 30rem; }
+.scene svg { width: 100%; height: auto; overflow: visible; }
+.scene .out { fill: none; stroke: var(--ink); stroke-width: 2; }
+.scene .gap { fill: var(--paper); }
+.scene figcaption { font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.3; margin-top: .6rem; }
+/* The vouching scene: the figures beside the words from 30rem, above them on a phone. */
+.vouch { display: grid; gap: 1rem 2rem; max-width: var(--measure); margin: 0 0 1.5rem; }
+.vouch .scene { margin: 0; width: 9rem; }
+.vouch p:last-child { margin-bottom: 0; }
+@media (min-width: 30rem) { .vouch { grid-template-columns: 9rem minmax(0, 1fr); align-items: center; } }
+/* The address to pass on, shown whole so it can be copied by hand. */
+.copyline { display: inline-block; max-width: 100%; margin: 0 0 .75rem; padding: .55rem .8rem; border: 2px solid var(--ink); border-radius: var(--radius); font-family: var(--display); font-weight: 600; }
+.copyline a { color: var(--ink); text-decoration: none; }
+.sharelinks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 1.5rem; }
+.sharelinks a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 500; }
+/* One line of the aim, in the display voice, before the crowd. */
+.aim-line { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); line-height: 1.25; max-width: var(--measure); margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ink); }
+
+/* Legal and confirmed pages read as documents, not landing pages: smaller headings, each under an ink rule. */
+.doc--legal h2, .doc--welcome h2 { line-height: 1.2; letter-spacing: 0; max-width: var(--measure); margin: 2.25rem 0 .75rem; padding-top: .9rem; border-top: 1px solid var(--ink); }
+.doc--legal h2 { font-size: 1.3rem; }
+.doc--welcome h2 { font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem); }
+.doc--legal .updated { margin-top: -.5rem; font-size: .95rem; }
+.doc--legal .onward { margin-top: 2.5rem; }
+.doc h2 + .rows > div:first-child { border-top: 0; padding-top: 0; }
+.doc h2 + .onward li:first-child { border-top: 0; }
+.nowrap { white-space: nowrap; }
+
+/* Windows high contrast (forced colours). The browser recolours text, borders and grounds, but not SVG fills and
+   strokes, so the ink figures vanished on a dark theme. Inside every svg, point the colour names at system colours:
+   each shape drawn with them follows. Ink becomes the text colour; the people hues become the highlight colour.
+   (Only inside svg: on an HTML ground a system colour would not be recoloured and could match its own text.) */
+@media (forced-colors: active) {
+  :root { color-scheme: light dark; } /* here the colours are the reader's own, so "only light" steps aside */
+  svg {
+    --ink: CanvasText; --ink-soft: CanvasText; --rule: CanvasText; --edge: CanvasText;
+    --blue: Highlight; --green: Highlight; --ochre: Highlight; --verm: CanvasText; --fake: GrayText;
+  }
+  /* The same, by name, for shapes whose colour is written out rather than taken from a name. */
+  .p-ink, .glyph.g-solid use, .glyph.g-half use.f { fill: CanvasText; }
+  .p-blue, .person svg use, .kind use { fill: Highlight; }
+  .p-fake { fill: GrayText; }
+  .ico, .glyph.g-out use, .glyph.g-half use.o, .glyph.g-dot use, .link-old, .diagram .ico-u, .diagram .wire, .scene .out, details.history .toggle path { stroke: CanvasText; }
+  .link-new { stroke: Highlight; }
+  .diagram text { fill: CanvasText; }
+  .scene .gap { fill: Canvas; }
+  /* Buttons lose their ink ground, so they get an edge. */
+  .button, .nav .nav--join { border: 2px solid ButtonBorder; }
+  /* A chosen pill: the filled figure, plus a second line inside the border. */
+  .way .dot use { stroke: CanvasText; }
+  .way:has(input:checked) .dot use { fill: Highlight; stroke: Highlight; }
+  .way:has(input:checked) { outline: 2px solid Highlight; outline-offset: -4px; }
+  .way:has(input:focus-visible) { outline: 3px solid CanvasText; outline-offset: 2px; }
+}
+/* The mark and the two dithered pictures are ink on nothing. On a dark high-contrast theme, turn them over. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .brand img, .globe, .crowd-band { filter: invert(1) hue-rotate(180deg); }
+}
+
+/* Print: the words and the figures, without the controls. */
+@media print {
+  .skip, .nav, .signup, .button, .crowd-band, .globe, .toc, .sharelinks, .onward { display: none; }
+  body { font-size: 10.5pt; }
+  .short-page { display: block; min-height: 0; }
+  .hero-grid { display: block; }
+  .crowd, .scene { max-width: 60%; }
+  .hero, .section, .doc { padding-block: 1rem; }
+  .board { background: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  li, figure, .rule-box, .warn { break-inside: avoid; }
+  a { color: inherit; }
+  svg, .warn { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; font-weight: 400; overflow-wrap: anywhere; }
 }
