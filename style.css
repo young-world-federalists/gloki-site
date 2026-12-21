@@ -334,6 +334,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .path .state { gap: .4rem; }
 /* "We are here": one small ink tag, on the one step of the path that is in test today. */
 .here { margin-left: .35rem; padding: .25rem .5rem; border-radius: 3px; background: var(--ink); color: var(--paper); font: 600 .95rem/1 var(--display); }
+@media (forced-colors: active) { .here { border: 1px solid CanvasText; } }
 .state .glyph { width: 12px; height: 24px; color: var(--ink); }
 .path-note { color: var(--ink-soft); font-size: .95rem; margin: 0 0 .25rem; }
 @media (min-width: 40rem) and (max-width: 55.99rem) { .rung-crowd { max-width: 30rem; } }
