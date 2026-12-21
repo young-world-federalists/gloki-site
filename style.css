@@ -67,53 +67,74 @@ h3 { font-size: 1.2rem; font-weight: 500; line-height: 1.25; margin-bottom: .4re
 .skip:focus { left: .5rem; }
 
 /* ---- Header -------------------------------------------------------------- */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; border-bottom: 1px solid var(--rule); }
+/* The row may wrap (large text, narrow screens); the hairline stops at the gutters. */
+.top { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 3.25rem; }
+@media (min-width: 40rem) { .top { min-height: 3.75rem; } }
+.top::after { content: ""; position: absolute; inset: auto var(--gutter) 0; border-bottom: 1px solid var(--rule); }
 .brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; min-height: 44px; }
 .brand img { width: 32px; height: 32px; }
 .brand .short { display: none; }
-@media (max-width: 30rem) { .brand .long { display: none; } .brand .short { display: inline; } }
-.nav { display: flex; align-items: center; gap: .25rem; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 500; border-radius: var(--radius); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.nav a { display: inline-flex; flex: none; align-items: center; min-height: 44px; padding: 0 .7rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 500; border-radius: var(--radius); }
 .nav a:hover { background: var(--field); }
-.nav .nav--join { background: var(--ink); color: #fff; }
+.nav a:active { background: var(--rule); }
+.nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.nav .nav--join { background: var(--ink); color: #fff; margin-left: .25rem; }
 .nav .nav--join:hover { background: #2a3038; }
+.nav .nav--join:active { background: var(--ink-soft); }
 .nav .short { display: none; }
-@media (max-width: 30rem) { .nav .long { display: none; } .nav .short { display: inline; } }
+/* Phones: short names, three links. "Where it stands" and "Who we are" are in the footer on every size. */
+@media (max-width: 39.99rem) {
+  .brand .long, .nav .long { display: none; }
+  .brand .short, .nav .short { display: inline; }
+}
+@media (max-width: 22.49rem) { .nav a { padding: 0 .5rem; } .nav { gap: 0; } .top { gap: 0 .5rem; } }
 .nav .optional { display: none; }
-@media (min-width: 44rem) { .nav .optional { display: inline-flex; } }
+@media (min-width: 58rem) { .nav .optional { display: inline-flex; } }
 
 /* ---- Hero ---------------------------------------------------------------- */
-.hero { padding-block: .9rem 2.5rem; }
-.hero-grid { display: grid; gap: .9rem; }
-/* Phone order: h1, the figures, the form, then the promise, so Sign up fits the first screen. */
-.hero-grid > h1 { order: 1; }
-.crowd { order: 2; }
-.signup { order: 3; }
-.hero .promise { order: 4; font-size: 1.125rem; color: var(--ink-soft); max-width: var(--measure); margin: .5rem 0 0; }
-.hero .promise p { margin: 0 0 .6rem; }
-.hero .promise p:last-child { margin-bottom: 0; }
+/* Phone order is source order: h1, who is asking, the figures beside their caption, then the form,
+   so Join ends inside the first screen. */
+.hero { padding-block: .5rem 2rem; overflow: clip; }
+.hero-grid { display: grid; gap: .6rem; }
+@media (max-width: 39.99rem) { main .hero { padding-top: .25rem; } .hero .hero-grid { gap: .5rem; } }
+.hero .promise { font-size: 1.0625rem; line-height: 1.4; color: var(--ink-soft); max-width: var(--measure); margin: 0; }
 .hero .promise strong { color: var(--ink); }
-.crowd { margin: 0; }
-.crowd svg { width: 100%; height: auto; }
-.crowd figcaption { font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.3; margin-top: .35rem; }
+.crowd { margin: 0; display: grid; grid-template-columns: clamp(121px, 37%, 260px) minmax(0, 1fr); gap: .9rem; align-items: center; }
+/* Seven whole figures of each row show on a phone: the picture is cut at the sides, never scaled down further. */
+.hero .crowd > svg { width: 100%; height: auto; aspect-ratio: 164 / 152; }
+.crowd .cap { font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.3; margin: 0 0 .35rem; text-wrap: balance; }
+/* One quiet line of status beside the promise: the half figure, as on the board. */
+.today { display: flex; gap: .45rem; align-items: flex-start; margin: 0; font-size: .95rem; line-height: 1.4; color: var(--ink-soft); }
+.today strong { color: var(--ink); }
+.today .glyph { width: 10px; height: 20px; margin-top: .1rem; color: var(--ink); }
+@media (min-width: 40rem) and (max-width: 55.99rem) {
+  main .hero { padding-top: 1.75rem; }
+  .hero .hero-grid { gap: 1.25rem; }
+  .crowd { gap: 1.5rem; }
+  .crowd .cap { font-size: 1.3rem; }
+}
 @media (min-width: 56rem) {
-  .hero { padding-block: 3.5rem 4.5rem; }
-  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "h1 crowd" "promise crowd" "form crowd"; column-gap: 3.5rem; row-gap: 1.25rem; align-items: start; }
-  .hero-grid > h1 { grid-area: h1; }
-  .hero .promise { grid-area: promise; margin: 0; }
-  .crowd { grid-area: crowd; align-self: center; }
+  .hero { padding-block: 2.5rem 4rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "h1 h1" "promise crowd" "form crowd"; grid-template-rows: auto auto 1fr; column-gap: 3.5rem; row-gap: 1.1rem; align-items: start; }
+  /* The claim spans the sheet; the figures start level with the promise and run off the right edge. */
+  .hero-grid > h1 { grid-area: h1; font-size: clamp(3.25rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.018em; margin-bottom: .75rem; }
+  .hero .promise { grid-area: promise; font-size: 1.25rem; }
+  .crowd { grid-area: crowd; display: block; padding-top: .4rem; }
+  .hero .crowd > svg { aspect-ratio: auto; overflow: visible; }
+  .crowd .cap { font-size: 1.5rem; margin: .9rem 0 .5rem; }
+  .today { font-size: 1.0625rem; }
+  .today .glyph { width: 12px; height: 24px; }
   .signup { grid-area: form; }
-  .crowd figcaption { font-size: 1.3rem; }
 }
 
 /* The figures */
-symbol#person { overflow: visible; } /* outlined figures: the stroke runs 0.4 past the 20x40 box at head and feet */
+symbol#person { overflow: visible; }
 .p-ink { fill: var(--ink); }
 .p-blue { fill: var(--blue); }
 .link-old { stroke: var(--ink); stroke-width: 1.4; opacity: 0; } /* end state: the old links are gone */
 .link-new { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; }
 .p-fake { fill: #7c848e; } /* copies: a form no status-board state uses */
-.count { width: 100%; max-width: 30rem; height: auto; margin: -.25rem 0 1.25rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .newcomer { animation: arrive .7s var(--ease) .25s both; }
@@ -128,27 +149,38 @@ symbol#person { overflow: visible; } /* outlined figures: the stroke runs 0.4 pa
 @keyframes to-blue-fill { from { fill: var(--ink); } to { fill: var(--blue); } }
 @keyframes to-blue { from { fill: var(--verm); } to { fill: var(--blue); } }
 
+/* Status figures. Each state is one symbol in the page sprite (#s-live, #s-test, #s-planned, #s-research),
+   drawn in currentColor, so a figure takes the colour of the words beside it: ink on paper, paper on ink.
+   Markup: <svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg> */
+.glyph { width: 20px; height: 40px; flex: none; }
+/* Old markup (a bare #person inside .glyph.g-…): kept only until every page uses the symbols above. */
+.glyph.g-solid use { fill: var(--ink); }
+.glyph.g-out use, .glyph.g-half use.o { fill: none; stroke: var(--ink); stroke-width: 2; }
+.glyph.g-half use.f { fill: var(--ink); }
+.glyph.g-dot use { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 2.4 3.2; }
+
 /* Object icons: things, drawn in the figure's line. People stay figures. */
 .ico { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 
 /* ---- Sign-up form -------------------------------------------------------- */
 /* The waitlist runs on Brevo. Its main.js toggles the sib-/entry__ classes; the look stays the site's own. */
-.signup { max-width: 34rem; min-width: 0; }
+.signup { max-width: 34rem; min-width: 0; scroll-margin-top: 1rem; }
 .signup-h { font-size: 1.3rem; margin-bottom: .6rem; }
 .signup label.field { display: block; font-weight: 700; margin-bottom: .3rem; }
 .signup .form { display: grid; gap: .8rem; }
 .signup .form .fine { margin: 0; }
 .entry__field { display: grid; }
 .signup .entry__error { display: none; margin: .25rem 0 0; font-size: .95rem; color: var(--verm-text); }
-.entry_errored input[type="email"] { border-color: var(--verm-text); }
+.signup .entry_errored .entry__error { display: block; font-weight: 700; }
 /* The check is invisible unless Turnstile needs the visitor, so no height is reserved for it. */
 .sib-captcha { min-height: 0; }
 .input--hidden { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 .sib-form-message-panel { display: none; margin: 0 0 .8rem; padding: .8rem 1rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--field); }
 .sib-form-message-panel--active { display: block; }
+.sib-form-message-panel:focus { outline: none; } /* focus is moved here by script; the panel keeps its own border */
 .sib-form-message-panel__text { margin: 0; }
 #error-message { border-color: var(--verm-text); background: #fff5f3; }
-.sib-form-block__button { gap: .5rem; }
+.sib-form-block__button { gap: .5rem; min-width: 11.6rem; } /* the width with the loader showing, so the button does not grow */
 .sib-form-block__button .progress-indicator__icon { flex: none; animation: spin .9s linear infinite; }
 .sib-form-block__button .sib-hide-loader-icon { display: none; }
 .sib-form-block__button-disabled { cursor: progress; opacity: .75; }
@@ -160,10 +192,12 @@ symbol#person { overflow: visible; } /* outlined figures: the stroke runs 0.4 pa
   border: 2px solid var(--ink); border-radius: var(--radius);
 }
 .signup input[type="email"]::placeholder { color: #5b636d; }
+.signup .entry_errored input[type="email"] { border-color: var(--verm-text); background: #fff5f3; }
 .signup fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .signup legend { font-weight: 700; padding: 0; margin-bottom: .35rem; }
 .ways { display: flex; flex-wrap: wrap; gap: .4rem; }
-.way { position: relative; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .8rem .35rem .6rem; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; background: var(--paper); }
+/* The border is a mid grey that passes 3:1 on white, so an empty choice still reads as a control. */
+.way { position: relative; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .8rem .35rem .6rem; border: 1px solid #7a828c; border-radius: 999px; cursor: pointer; background: var(--paper); }
 .way input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .way .dot { width: 14px; height: 28px; flex: none; overflow: visible; }
 /* Three kinds of people, one hue each: members blue, builders green, carriers ochre. */
@@ -171,6 +205,8 @@ symbol#person { overflow: visible; } /* outlined figures: the stroke runs 0.4 pa
 .way--builder, .kind--builder { --hue: var(--green); }
 .way--carrier, .kind--carrier { --hue: var(--ochre); }
 .way .dot use { fill: none; stroke: var(--hue, var(--ink)); stroke-width: 2; }
+@media (hover: hover) { .way:hover { border-color: var(--ink); } }
+.way:active { background: var(--rule); }
 .way:has(input:checked) { border-color: var(--ink); background: var(--field); }
 .way:has(input:checked) .dot use { fill: var(--hue, var(--blue)); stroke: var(--hue, var(--blue)); }
 .way:has(input:focus-visible) { outline: 3px solid var(--blue-text); outline-offset: 2px; }
@@ -181,138 +217,215 @@ symbol#person { overflow: visible; } /* outlined figures: the stroke runs 0.4 pa
   border: 0; border-radius: var(--radius); cursor: pointer; text-decoration: none;
 }
 .button:hover { background: #2a3038; }
+.button:active { background: var(--ink-soft); }
 .fine { color: var(--ink-soft); font-size: .95rem; margin: 0; }
 .jump { display: inline-block; margin-top: .75rem; font-weight: 700; }
+/* Phone: the three choices stand side by side as small tiles (figure above its words), one row instead of three,
+   so Join ends inside the first screen. With large text they wrap to one per row. */
+@media (max-width: 29.99rem) {
+  .ways { gap: .375rem; }
+  .way { flex: 1 1 5.5rem; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .2rem; padding: .35rem .5rem .4rem; border-radius: var(--radius); font-size: .95rem; line-height: 1.2; }
+  .way .dot { width: 12px; height: 24px; }
+  .signup legend { margin-bottom: .3rem; }
+}
+/* Wide: the three choices share one row, so the form stays short. */
+@media (min-width: 56rem) { .signup { max-width: 38.5rem; } .signup .entry__field, .signup .form > .fine { max-width: 34rem; } }
 
 /* ---- Sections ------------------------------------------------------------ */
-.section { padding-block: var(--section); border-top: 1px solid var(--ink); } /* chart-sheet rules in ink */
+/* Titles speak at 600, so a title is never lighter than the bold text under it. */
+h3 { font-weight: 600; font-size: 1.3rem; line-height: 1.2; }
+/* Chart-sheet rules in ink: 2px opens a section, 1px opens an item inside it. */
+.section { padding-block: var(--section); border-top: 2px solid var(--ink); }
 .section > .wrap > :where(p, ul, ol) { max-width: var(--measure); }
+.section > .wrap > h2 + :where(ul, ol) { margin-top: 1.5rem; }
+.section[id], .tier[id], .rule-box[id] { scroll-margin-top: 1rem; }
 .prose p { max-width: var(--measure); }
 .lead { font-size: 1.125rem; }
+p, li, figcaption { text-wrap: pretty; }
+main :where(p, li) a { overflow-wrap: anywhere; } /* the email address may break on a narrow screen or at large text */
 mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-radius: 3px; font-size: .9em; }
 
 .sub { max-width: var(--measure); }
+/* A bold link that acts: 44px tall. */
+.more { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+.more:active { background: var(--field); }
+.doors { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
 
 /* Dithered pictures: 1-bit ink, drawn small and shown at whole multiples so every dot stays square. */
 .story-grid { display: grid; gap: 1.25rem; }
-.globe { width: 240px; height: 240px; image-rendering: pixelated; order: -1; }
-@media (min-width: 56rem) {
-  .story-grid { grid-template-columns: minmax(0, 38rem) 240px; justify-content: space-between; align-items: center; column-gap: 3rem; }
-  .globe { order: 0; }
+/* The globe is shown where it can stand beside the text. On a phone the crowd in the aim section carries the world. */
+.globe { display: none; width: 240px; height: 240px; image-rendering: pixelated; }
+@media (min-width: 44rem) {
+  .story-grid { grid-template-columns: minmax(0, 38rem) 240px; justify-content: space-between; align-items: center; column-gap: 2.5rem; }
+  .globe { display: block; }
 }
-@media (min-width: 70rem) {
-  .story-grid { grid-template-columns: minmax(0, 34rem) 480px; }
-  .globe { width: 480px; height: 480px; }
-}
-.crowd-band { height: 128px; background: url("assets/dither-crowd.png") center bottom / 552px 128px repeat-x; image-rendering: pixelated; }
-@media (min-width: 56rem) { .crowd-band { height: 256px; background-size: 1104px 256px; } }
+@media (min-width: 70rem) { .story-grid { justify-content: start; column-gap: 8rem; } }
+.crowd-band { height: 128px; background: url("assets/dither-crowd.png") center bottom -3px / 552px 128px repeat-x; image-rendering: pixelated; }
+@media (min-width: 56rem) { .crowd-band { height: 256px; background-size: 1104px 256px; background-position: center bottom -6px; } }
 
 /* The story: the count, then the checks */
 .quote { margin: 0 0 1.5rem; padding-left: 1.1rem; border-left: 2px solid var(--ink); max-width: var(--measure); }
 .quote p { font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); line-height: 1.35; margin-bottom: .5rem; }
 .quote footer { color: var(--ink-soft); font-size: .95rem; }
+/* One real person, then a hundred copies: the picture draws what the sentence says. */
+.count { width: 100%; max-width: 30rem; height: auto; margin: 0 0 1.25rem; }
 
 /* The checks other tools use: a row of things, not people */
 .checks { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding: 0; margin: 0 0 1rem; list-style: none; }
 .checks li { display: inline-flex; align-items: center; gap: .5rem; }
 
+/* ---- The aim: one ink band, then the path --------------------------------- */
+/* The band is the page's one loud moment: an ink ground, paper type, paper people. One per site, home page only.
+   No text in blue here and no links: Word Blue does not pass on ink. */
+.band { background: var(--ink); color: #fff; padding-top: var(--section); overflow: clip; }
+.aim { scroll-margin-top: 0; }
+.band h2 { color: #fff; font-size: clamp(2.1rem, 1.1rem + 4.6vw, 5rem); line-height: 1.02; letter-spacing: -.018em; margin-bottom: 1.25rem; max-width: 62rem; overflow-wrap: break-word; }
+.band .lead { max-width: 34rem; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.5; margin: 0; }
+.band ::selection { background: #fff; color: var(--ink); }
+/* The crowd runs off both sides and off the bottom. It has no unit: it is everyone, not a count. */
+.everyone { display: block; width: 100%; max-width: none; height: 157px; margin-top: clamp(1.75rem, 4vw, 3rem); }
+.everyone .cover { fill: var(--ink); }
+.everyone .five { fill: var(--blue); }
+.everyone .link-far { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; }
+@media (min-width: 40rem) { .everyone { height: 220px; } .everyone .scale { transform: scale(1.4); } }
+@media (min-width: 56rem) { .everyone { height: 283px; } .everyone .scale { transform: scale(1.8); } }
+@media (forced-colors: active) {
+  .band { border-block: 2px solid CanvasText; }
+  .everyone .cover { fill: Canvas; }
+  .everyone .five { fill: Highlight; }
+  .everyone .link-far { stroke: Highlight; }
+}
+
+/* The path: each step has more people; the fill of the figures is its status. */
+.path-wrap { padding-block: var(--section); }
+.path-wrap > p { max-width: var(--measure); }
+.path { display: grid; gap: 1.75rem; padding: 0; margin: 1.75rem 0 1.25rem; list-style: none; }
+.rung-crowd { display: flex; flex-wrap: wrap; align-content: flex-end; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.rung-crowd svg { width: 25%; height: auto; overflow: visible; }
+.rung-crowd .link-arc { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; }
+.rung-text { padding-top: .8rem; }
+.path h3 { margin-bottom: .25rem; }
+.path .rung-text p:last-child { margin: 0; max-width: var(--measure); }
+/* A status line: the small figure, then its word. Used on the path and under "What we're building". */
+.state { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .95rem; margin-bottom: .5rem; }
+.state span { display: inline-flex; align-items: center; gap: .4rem; }
+.path .state { gap: .4rem; }
+.state .glyph { width: 12px; height: 24px; color: var(--ink); }
+.path-note { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+@media (min-width: 40rem) and (max-width: 55.99rem) { .rung-crowd { max-width: 30rem; } }
+@media (min-width: 56rem) {
+  /* The heading stands in the open space above the first three steps, beside the tallest crowd. */
+  .path-wrap > h2, .path-wrap > .lead { width: 72%; }
+  .path { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 2rem; margin-top: -6rem; }
+  .path li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .rung-crowd svg { width: 50%; }
+}
+
 /* The beta in three steps */
 .section > .wrap > .steps { max-width: none; }
 .steps { display: grid; gap: 1rem; padding: 0; margin: 1.5rem 0; list-style: none; counter-reset: step; }
 @media (min-width: 40rem) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; max-width: 56rem; } }
-.steps li { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto 1fr; column-gap: .9rem; align-items: start; border-top: 2px solid var(--ink); padding-top: .9rem; }
+.steps li { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto 1fr; column-gap: .9rem; align-items: start; border-top: 1px solid var(--ink); padding-top: .9rem; }
 .steps .ico { width: 36px; height: 36px; grid-row: span 2; }
-.steps strong { font-family: var(--display); font-weight: 500; font-size: 1.2rem; line-height: 1.25; }
+.steps strong { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; }
 .steps span { color: var(--ink-soft); }
+/* Wide: the warning stands beside the facts, so it is seen sooner. */
+@media (min-width: 64rem) {
+  .beta-grid { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .beta-grid .warn { margin: 0; }
+}
 
 /* What we're building: three parts, each with its status figure */
 .section > .wrap > .builds { max-width: none; }
 .builds { display: grid; gap: 1.5rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
 @media (min-width: 56rem) { .builds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
-.builds li { border-top: 2px solid var(--ink); padding-top: .9rem; }
-.builds .ico, .waylist .ico { width: 36px; height: 36px; margin-bottom: .6rem; }
-.builds h3 { margin-bottom: .2rem; }
-.builds .state { color: var(--ink-soft); font-size: .95rem; margin-bottom: .5rem; }
+.builds li { border-top: 1px solid var(--ink); padding-top: .9rem; }
+.builds h3, .waylist h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .35rem; }
+.builds li p:last-child { margin-bottom: 0; }
 
 /* Status board: the figure legend */
 .board { background: var(--field); }
 .board .updated { color: var(--ink-soft); margin-top: -.4rem; }
-/* The key is a key, not a fifth group: smaller figures; each group below opens with its own ink rule. */
-.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; padding: 0; margin: 0 0 2.25rem; list-style: none; color: var(--ink-soft); font-size: .95rem; }
-.legend li { display: inline-flex; align-items: center; gap: .4rem; }
-.legend .legend-h { font-family: var(--display); font-weight: 600; color: var(--ink); }
+/* The key explains the four fills once. Below it every row carries its own figure, so the figures down the
+   left edge are the count: one live, four in test, seven planned, one research. */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; padding: 0; margin: 0 0 2.25rem; list-style: none; font-size: .95rem; }
+.legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.legend .legend-h { font-family: var(--display); font-weight: 600; }
 .legend .glyph { width: 12px; height: 24px; }
-.groups { display: grid; gap: 2rem 3rem; }
-/* Wide: Planned is the long list, so Research and the rule share the column beside it. */
-@media (min-width: 56rem) {
-  .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "live test" "planned research" "planned rule"; }
-  .group--live { grid-area: live; }
-  .group--test { grid-area: test; }
-  .group--planned { grid-area: planned; }
-  .group--research { grid-area: research; }
-  .groups .rule-box { grid-area: rule; align-self: start; }
-}
-.group h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.15rem; margin-bottom: .35rem; padding-top: .9rem; border-top: 2px solid var(--ink); }
+.groups, .groups-col { display: grid; gap: 2rem 3rem; align-content: start; }
+/* Wide: what is true today on the left (Live, the rule, In test), what is not yet on the right. */
+@media (min-width: 56rem) { .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.group h3 { font-size: 1.5rem; margin-bottom: .35rem; padding-top: .9rem; border-top: 1px solid var(--ink); }
 .group ul { list-style: none; padding: 0; margin: 0; }
-.group li { padding: .5rem 0; border-top: 1px solid var(--rule); }
+.group li { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: .8rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
 .group li:first-child { border-top: 0; }
+.group li > .glyph { width: 12px; height: 24px; margin-top: .15rem; }
 .group li strong { display: block; }
-.glyph { width: 20px; height: 40px; flex: none; overflow: visible; } /* the outline stroke sits just outside the 20x40 box */
-.glyph.g-solid use { fill: var(--ink); }
-.glyph.g-out use, .glyph.g-half use.o { fill: none; stroke: var(--ink); stroke-width: 2; }
-.glyph.g-half use.f { fill: var(--ink); }
-.glyph.g-dot use { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 2.4 3.2; }
-.notyet { color: var(--verm-text); font-weight: 700; }
+.notyet { color: var(--verm-text); font-weight: 700; white-space: nowrap; }
 .rule-box { padding: 1.25rem 1.25rem 1rem; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); max-width: 44rem; }
 .rule-box p:last-child { margin-bottom: 0; }
-.rule-box h3 { font-size: 1.25rem; }
 
 /* People */
+.section > .wrap > .people { max-width: none; }
 .people { display: grid; gap: 1.5rem; padding: 0; list-style: none; margin: 0 0 1.5rem; }
-@media (min-width: 40rem) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 40rem) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; } }
 .person { display: grid; grid-template-columns: 28px 1fr; gap: .9rem; align-items: start; }
 .person svg { width: 28px; height: 56px; }
 .person svg use { fill: var(--blue); }
 .person h3 { margin-bottom: .2rem; }
-.person p { margin: 0; }
+.person p { margin: 0; max-width: var(--measure); }
 /* Advisors: the same figure, a size down, three across on a wide screen. */
-.tier { margin: 2rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); max-width: var(--measure); }
-.section > .wrap > .people--advisors { max-width: 60rem; }
-.people--advisors { gap: 1rem 2rem; }
+.tier { margin: 2rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.people--advisors { gap: 1rem 2.5rem; }
+@media (min-width: 40rem) and (max-width: 55.99rem) { .people--advisors { grid-template-columns: 1fr; } }
 @media (min-width: 56rem) { .people--advisors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .people--advisors .person { grid-template-columns: 18px 1fr; gap: .7rem; }
 .people--advisors .person svg { width: 18px; height: 36px; margin-top: .15rem; }
 .people--advisors h4 { font: 700 1.0625rem/1.4 var(--text); margin: 0; }
 .people--advisors p { font-size: .95rem; color: var(--ink-soft); }
 
-/* Pilot */
+/* Facts: hairline rows with a bold lead-in (the beta, and who answers for the project) */
 .facts { list-style: none; padding: 0; margin: 0 0 1.5rem; max-width: var(--measure); }
 .facts li { padding: .6rem 0; border-top: 1px solid var(--rule); }
 .facts li:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 56rem) {
+  .section > .wrap > .facts--who { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2rem; }
+  .facts--who li, .facts--who li:last-child { border-bottom: 0; padding: .8rem 0 0; }
+  .facts--who li strong { display: block; }
+}
 .warn { max-width: var(--measure); padding: 1rem 1.1rem; border-left: 1px solid var(--verm); background: #fff5f3; }
 .warn strong { color: var(--verm-text); }
 
-/* History */
-details.history { max-width: 44rem; }
-details.history summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem); min-height: 44px; display: flex; align-items: center; gap: .6rem; list-style: none; }
-details.history summary::-webkit-details-marker { display: none; }
-details.history .toggle { width: 20px; height: 20px; margin-left: auto; flex: none; }
-details.history .toggle path { stroke: var(--ink); stroke-width: 2; }
-details.history[open] .toggle .v { display: none; }
-details.history .inner { padding-top: 1rem; }
-.papers { font-weight: 700; }
+/* Where this comes from: GDI's three dated entries in a row, then the research as its own entry */
+.origin, .lineage { display: grid; gap: 1.5rem; }
+.lineage { list-style: none; padding: 0; margin: 0; }
+.lineage li, .lineage-research { border-top: 1px solid var(--ink); padding-top: .8rem; }
+.origin h4 { display: flex; align-items: center; gap: .5rem; font: 600 1.3rem/1.2 var(--display); margin: 0 0 .35rem; }
+.origin h4 .ico { width: 24px; height: 24px; }
+.origin p { margin: 0 0 .4rem; max-width: var(--measure); font-size: .95rem; }
+.origin p:last-child { margin-bottom: 0; }
+.papers a { font-weight: 700; }
+@media (min-width: 56rem) {
+  .origin { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 2.5rem; }
+  .lineage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+}
+
+/* The closing line: the last thing said before the crowd */
+.closing { padding-bottom: 2.5rem; }
+.closing h2 { font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3.1rem); line-height: 1.06; max-width: 24ch; margin-bottom: 1.5rem; }
+.closing p { margin: 0; }
 
 /* Ways to take part */
 .section > .wrap > .waylist { max-width: none; }
-.waylist { display: grid; gap: 1.5rem; padding: 0; margin: 0 0 2rem; list-style: none; }
+.waylist { display: grid; gap: 1.5rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
 @media (min-width: 56rem) { .waylist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
-.waylist li { border-top: 2px solid var(--ink); padding-top: .9rem; }
-.waylist p { margin-bottom: .75rem; }
-.way-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .6rem; }
-.way-head .ico { margin-bottom: 0; }
-.kind { width: 51px; height: 30px; flex: none; }
+.waylist li { border-top: 1px solid var(--ink); padding-top: .9rem; }
+.waylist p { margin-bottom: .4rem; }
+/* Colour is carried by people: a row of eight figures in the hue of each kind. The same number in each row. */
+.kind { width: 100%; max-width: 10.5rem; height: auto; margin-bottom: .8rem; }
+@media (min-width: 56rem) { .kind { max-width: 20rem; } }
 .kind use { fill: var(--hue); }
-.waylist .more { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+.builds .ico, .waylist .ico { width: 24px; height: 24px; }
 
 /* ---- Builder page and legal pages --------------------------------------- */
 .doc { padding-block: 2rem 4rem; }
