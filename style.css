@@ -132,19 +132,17 @@ h3 { font-size: 1.2rem; font-weight: 500; line-height: 1.25; margin-bottom: .4re
 symbol#person { overflow: visible; }
 .p-ink { fill: var(--ink); }
 .p-blue { fill: var(--blue); }
-.link-old { stroke: var(--ink); stroke-width: 1.4; opacity: 0; } /* end state: the old links are gone */
+.link-old { stroke: var(--ink); stroke-width: 1.4; } /* a link that was there before: the builder page's "before" picture */
 .link-new { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; }
 .p-fake { fill: #7c848e; } /* copies: a form no status-board state uses */
 
 @media (prefers-reduced-motion: no-preference) {
   .newcomer { animation: arrive .7s var(--ease) .25s both; }
   .newcomer .p-blue { animation: to-blue .3s ease-out 1.25s both; }
-  .link-old { animation: unlink .35s ease-out .75s both; }
   .link-new { stroke-dasharray: 60; animation: draw .55s var(--ease) .85s both; }
   .voucher { animation: to-blue-fill .35s ease-out 1.15s both; }
 }
 @keyframes arrive { from { transform: translateY(-18px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes unlink { from { opacity: 1; } to { opacity: 0; } }
 @keyframes draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
 @keyframes to-blue-fill { from { fill: var(--ink); } to { fill: var(--blue); } }
 @keyframes to-blue { from { fill: var(--verm); } to { fill: var(--blue); } }
@@ -204,7 +202,8 @@ symbol#person { overflow: visible; }
 .way--member, .kind--member { --hue: var(--blue); }
 .way--builder, .kind--builder { --hue: var(--green); }
 .way--carrier, .kind--carrier { --hue: var(--ochre); }
-.way .dot use { fill: none; stroke: var(--hue, var(--ink)); stroke-width: 2; }
+/* The outline is drawn inside the silhouette, like the status figures: 3 units clipped to the shape, 1.5 show. */
+.way .dot use { fill: none; stroke: var(--hue, var(--ink)); stroke-width: 3; clip-path: url(#person-in); }
 @media (hover: hover) { .way:hover { border-color: var(--ink); } }
 .way:active { background: var(--rule); }
 .way:has(input:checked) { border-color: var(--ink); background: var(--field); }
@@ -219,7 +218,6 @@ symbol#person { overflow: visible; }
 .button:hover { background: #2a3038; }
 .button:active { background: var(--ink-soft); }
 .fine { color: var(--ink-soft); font-size: .95rem; margin: 0; }
-.jump { display: inline-block; margin-top: .75rem; font-weight: 700; }
 /* Phone: the three choices stand side by side as small tiles (figure above its words), one row instead of three,
    so Join ends inside the first screen. With large text they wrap to one per row. */
 @media (max-width: 29.99rem) {
@@ -228,8 +226,6 @@ symbol#person { overflow: visible; }
   .way .dot { width: 12px; height: 24px; }
   .signup legend { margin-bottom: .3rem; }
 }
-/* Wide: the three choices share one row, so the form stays short. */
-@media (min-width: 56rem) { .signup { max-width: 38.5rem; } .signup .entry__field, .signup .form > .fine { max-width: 34rem; } }
 
 /* ---- Sections ------------------------------------------------------------ */
 /* Titles speak at 600, so a title is never lighter than the bold text under it. */
@@ -264,9 +260,6 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 @media (min-width: 56rem) { .crowd-band { height: 256px; background-size: 1104px 256px; background-position: center bottom -6px; } }
 
 /* The story: the count, then the checks */
-.quote { margin: 0 0 1.5rem; padding-left: 1.1rem; border-left: 2px solid var(--ink); max-width: var(--measure); }
-.quote p { font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); line-height: 1.35; margin-bottom: .5rem; }
-.quote footer { color: var(--ink-soft); font-size: .95rem; }
 /* One real person, then a hundred copies: the picture draws what the sentence says. */
 .count { width: 100%; max-width: 30rem; height: auto; margin: 0 0 1.25rem; }
 
