@@ -420,14 +420,14 @@ a:active { text-decoration-thickness: 2px; }
 .doc .rows { margin: 0 0 1.5rem; }
 .rows > div { display: grid; gap: .1rem 1.5rem; padding: .65rem 0; border-top: 1px solid var(--rule); }
 .rows > div:last-child { border-bottom: 1px solid var(--rule); }
-.rows dt { font-weight: 700; }
+.rows dt { font-family: var(--display); font-weight: 600; }
 .rows dd { margin: 0; }
 @media (min-width: 40rem) { .rows > div { grid-template-columns: 10rem minmax(0, 1fr); } }
 /* Onward: the two or three places to go next, each a full-width 48px target. */
 .doc .onward { list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .doc .onward li { margin: 0; border-top: 1px solid var(--rule); }
 .doc .onward li:last-child { border-bottom: 1px solid var(--rule); }
-.doc .onward a { display: flex; align-items: center; min-height: 48px; padding: .4rem 0; font-weight: 700; }
+.doc .onward a { display: flex; align-items: center; min-height: 48px; padding: .4rem 0; font-family: var(--display); font-weight: 500; }
 .doc .onward a:active { background: var(--field); }
 
 /* A small scene of figures (confirmed, not found). */
@@ -442,10 +442,10 @@ a:active { text-decoration-thickness: 2px; }
 .vouch p:last-child { margin-bottom: 0; }
 @media (min-width: 30rem) { .vouch { grid-template-columns: 9rem minmax(0, 1fr); align-items: center; } }
 /* The address to pass on, shown whole so it can be copied by hand. */
-.copyline { display: inline-block; max-width: 100%; margin: 0 0 .75rem; padding: .55rem .8rem; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 700; overflow-wrap: anywhere; }
+.copyline { display: inline-block; max-width: 100%; margin: 0 0 .75rem; padding: .55rem .8rem; border: 2px solid var(--ink); border-radius: var(--radius); font-family: var(--display); font-weight: 600; }
 .copyline a { color: var(--ink); text-decoration: none; }
 .sharelinks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 1.5rem; }
-.sharelinks a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.sharelinks a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 500; }
 /* One line of the aim, in the display voice, before the crowd. */
 .aim-line { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); line-height: 1.25; max-width: var(--measure); margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ink); }
 
