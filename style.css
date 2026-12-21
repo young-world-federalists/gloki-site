@@ -383,9 +383,9 @@ details.history .inner { padding-top: 1rem; }
    so it still holds when the header, the hero and the builder page change shape. */
 
 /* Long words and the email address may break, so wide text or tight spacing never pushes the page sideways.
-   break-word acts only where a word would overflow; anywhere also lets the address shrink a grid or flex track. */
-body { overflow-wrap: break-word; }
-a[href^="mailto:"] { overflow-wrap: anywhere; }
+   A break inside a word happens only where the word cannot fit on a line of its own. "anywhere" also lets such a
+   word shrink a grid or flex track, which "break-word" (kept for older Safari) does not. */
+body { overflow-wrap: break-word; overflow-wrap: anywhere; }
 /* At 200% text the header takes a second row instead of running off the screen. */
 .top { flex-wrap: wrap; row-gap: 0; }
 .nav { flex-wrap: wrap; }
@@ -460,26 +460,30 @@ a:active { text-decoration-thickness: 2px; }
 .nowrap { white-space: nowrap; }
 
 /* Windows high contrast (forced colours). The browser recolours text, borders and grounds, but not SVG fills and
-   strokes, so the ink figures vanished on a dark theme. Point the colour names at system colours and every shape
-   drawn with them follows: ink becomes the text colour, the three people hues become the highlight colour. */
+   strokes, so the ink figures vanished on a dark theme. Inside every svg, point the colour names at system colours:
+   each shape drawn with them follows. Ink becomes the text colour; the people hues become the highlight colour.
+   (Only inside svg: on an HTML ground a system colour would not be recoloured and could match its own text.) */
 @media (forced-colors: active) {
-  :root {
-    --paper: Canvas; --field: Canvas; --ink: CanvasText; --ink-soft: CanvasText; --rule: CanvasText; --edge: CanvasText;
-    --blue: Highlight; --green: Highlight; --ochre: Highlight; --blue-text: LinkText;
-    --verm: CanvasText; --verm-text: CanvasText; --verm-wash: Canvas; --fake: GrayText; --placeholder: GrayText;
+  :root { color-scheme: light dark; } /* here the colours are the reader's own, so "only light" steps aside */
+  svg {
+    --ink: CanvasText; --ink-soft: CanvasText; --rule: CanvasText; --edge: CanvasText;
+    --blue: Highlight; --green: Highlight; --ochre: Highlight; --verm: CanvasText; --fake: GrayText;
   }
+  /* The same, by name, for shapes whose colour is written out rather than taken from a name. */
   .p-ink, .glyph.g-solid use, .glyph.g-half use.f { fill: CanvasText; }
   .p-blue, .person svg use, .kind use { fill: Highlight; }
   .p-fake { fill: GrayText; }
   .ico, .glyph.g-out use, .glyph.g-half use.o, .glyph.g-dot use, .link-old, .diagram .ico-u, .diagram .wire, .scene .out, details.history .toggle path { stroke: CanvasText; }
   .link-new { stroke: Highlight; }
   .diagram text { fill: CanvasText; }
+  .scene .gap { fill: Canvas; }
   /* Buttons lose their ink ground, so they get an edge. */
   .button, .nav .nav--join { border: 2px solid ButtonBorder; }
   /* A chosen pill: the filled figure, plus a second line inside the border. */
+  .way .dot use { stroke: CanvasText; }
+  .way:has(input:checked) .dot use { fill: Highlight; stroke: Highlight; }
   .way:has(input:checked) { outline: 2px solid Highlight; outline-offset: -4px; }
   .way:has(input:focus-visible) { outline: 3px solid CanvasText; outline-offset: 2px; }
-  .sib-form-message-panel, .form-note, .copyline { border-color: CanvasText; }
 }
 /* The mark and the two dithered pictures are ink on nothing. On a dark high-contrast theme, turn them over. */
 @media (forced-colors: active) and (prefers-color-scheme: dark) {
