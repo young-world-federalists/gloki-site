@@ -341,7 +341,9 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 @media (min-width: 40rem) and (max-width: 55.99rem) { .rung-crowd { max-width: 30rem; } }
 @media (min-width: 56rem) {
   /* The heading stands in the open space above the first three steps, beside the tallest crowd. */
-  .path-wrap > h2, .path-wrap > .lead { width: 72%; }
+  /* The steps are pulled up into that space, and the last step's box reaches over the lead. The heading and the
+     lead stand above it, so the link in the lead can be clicked. */
+  .path-wrap > h2, .path-wrap > .lead { width: 72%; position: relative; z-index: 1; }
   /* Four rows shared by the four steps (crowd, title, status, text), so titles and status words line up. */
   .path { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 2rem; margin-top: -6rem; }
   .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
