@@ -403,6 +403,9 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .legend li { display: inline-flex; align-items: center; gap: .45rem; }
 .legend .legend-h { font-family: var(--display); font-weight: 600; }
 .legend .glyph { width: 12px; height: 24px; }
+/* One line under the key says what "In test" means today. The key hands its bottom margin to it. */
+.legend:has(+ .legend-note) { margin-bottom: .5rem; }
+.legend-note { margin: 0 0 2.25rem; font-size: .95rem; max-width: 38rem; }
 /* Phones: "Key:" takes its own line, so the four states stand in one row and none is left alone under it. */
 @media (max-width: 29.99rem) { .legend { column-gap: .75rem; } .legend .legend-h { flex-basis: 100%; } }
 @media (max-width: 22.49rem) { .legend { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); } .legend .legend-h { grid-column: 1 / -1; } } /* 320px: two and two */
@@ -532,6 +535,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .kind { max-width: 7rem; margin-bottom: .5rem; }
   .steps { gap: .9rem; margin-block: 1.1rem; }
   .legend { margin-bottom: 1.5rem; }
+  .legend-note { margin-bottom: 1.5rem; }
   .groups, .groups-col { row-gap: 1.5rem; }
   .group li { padding-block: .45rem; }
   .people { gap: 1.1rem; margin-bottom: 1.1rem; }
