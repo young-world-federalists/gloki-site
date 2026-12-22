@@ -147,7 +147,7 @@
           </g></svg>
           <figcaption>
             <p class="cap">You'll get in when a verified member confirms you are a real person. The aim is four people who know you.</p>
-            <p class="today" data-placeholder><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><span><strong>In test.</strong> Not open yet. <a href="#works">See where it stands</a></span></p>
+            <p class="today"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><span><strong>In test.</strong> Not open yet. <a href="#works">See where it stands</a></span></p>
           </figcaption>
         </figure>
 
@@ -201,7 +201,7 @@
                 </div>
                 <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <input type="hidden" name="locale" value="en">
-                <p class="fine">We'll send one email to confirm, then write when the beta opens. No spam, and you can leave any time. Your email stays with the Young World Federalists, and Brevo sends our emails. <a href="privacy.html">Privacy</a></p>
+                <p class="fine">We'll send one email to confirm. After that we write only about this project, for example when the beta opens. No spam, and you can leave any time. Your email stays with the Young World Federalists, and Brevo sends our emails. <a href="privacy.html">Privacy</a></p>
               </form>
             </div>
           </div>
@@ -273,7 +273,7 @@
             <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
             <div class="rung-text">
               <h3>Step&nbsp;3. One question, many countries</h3>
-              <p class="state"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg>The aim</p>
+              <p class="state">The aim</p>
               <p>The aim: members in many countries discuss one problem and vote together. The result is not a law, and nobody is forced to follow it.</p>
             </div>
           </li>
@@ -281,13 +281,13 @@
             <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
             <div class="rung-text">
               <h3>Step&nbsp;4. A say for everyone</h3>
-              <p class="state"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg>The aim</p>
+              <p class="state">The aim</p>
               <p>The aim: people everywhere can vote on shared problems, beside their own parliaments. A world parliament could use the same foundation, if countries create one.</p>
             </div>
           </li>
         </ol>
         <!-- The note about the pictures is not in the approved copy: it stays a placeholder until the owner says. -->
-        <p class="path-note" data-placeholder>The pictures show the order of the steps, not real numbers.</p>
+        <p class="path-note">The pictures show the order of the steps, not real numbers.</p>
         <p class="doors"><a class="more" href="vision.html">Read the full aim, and what we have not solved</a></p>
       </div>
     </section>
@@ -337,7 +337,7 @@
             <svg class="kind kind--carrier" viewBox="1.4 0 185.2 40" aria-hidden="true"><use href="#row8"/></svg>
             <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg>Carry the network</h3>
             <p>For people with a server, a spare computer or a Raspberry Pi. We are not asking members to host yet, so we record your interest.</p>
-            <p class="doors"><a class="more" href="#join" data-way="Contribute a node">Register interest</a> <a class="more" href="build.html#host" data-placeholder>What hosting a node involves</a></p>
+            <p class="doors"><a class="more" href="#join" data-way="Contribute a node">Register interest</a> <a class="more" href="build.html#host">What hosting a node involves</a></p>
           </li>
         </ul>
       </div>
@@ -616,7 +616,7 @@
       // First in line: no script, or no network, so nothing may leave.
       window.addEventListener('submit', function (e) {
         if (e.target !== form) return;
-        if (state !== 'loaded' || navigator.onLine === false) { e.stopImmediatePropagation(); hold(e); }
+        if (state !== 'loaded') { e.stopImmediatePropagation(); hold(e); }
         else if (note) note.hidden = true;
       }, true);
       // Last in line, and only while the page is still loading: Brevo's script is here but may not have attached

@@ -125,7 +125,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
 /* ---- Hero ---------------------------------------------------------------- */
 /* Phone order is source order: h1, who is asking, the figures beside their caption, then the form,
    so Join ends inside the first screen. */
-.hero { padding-block: .5rem 2rem; overflow: clip; }
+.hero { padding-block: .5rem 2rem; }
 .hero-grid { display: grid; gap: .6rem; }
 .hero .promise { font-size: 1.0625rem; line-height: 1.4; color: var(--ink-soft); max-width: var(--measure); margin: 0; }
 .hero .promise strong { color: var(--ink); }
@@ -143,7 +143,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
   /* Phone: a small figure block with its caption beside it, then the status line across the full width.
      The caption is two sentences, so this keeps Join inside a 360 by 640 screen. */
   .hero .crowd { display: flow-root; }
-  .hero .crowd > svg { float: left; width: clamp(5.5rem, 24vw, 9rem); margin: .1rem .9rem 0 0; }
+  .hero .crowd > svg { float: left; width: clamp(88px, 24vw, 144px); margin: .1rem .9rem 0 0; }
   .crowd .cap { overflow: hidden; margin: 0; }
   .today { clear: left; padding-top: .35rem; }
 }
@@ -154,6 +154,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
   .crowd .cap { font-size: 1.3rem; }
 }
 @media (min-width: 56rem) {
+  .hero { overflow-x: clip; } /* the crowd runs off the right edge here; phones must stay free to scroll at large text */
   .hero { padding-block: 2.5rem 4rem; }
   .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "h1 h1" "promise crowd" "form crowd"; grid-template-rows: auto auto 1fr; column-gap: 3.5rem; row-gap: 1.1rem; align-items: start; }
   /* The claim spans the sheet; the figures start level with the promise and run off the right edge. */
@@ -212,7 +213,7 @@ symbol#person { overflow: visible; }
 .sib-form-message-panel:focus { outline: none; } /* focus is moved here by script; the panel keeps its own border */
 .sib-form-message-panel__text { margin: 0; }
 #error-message { border-color: var(--verm-text); background: var(--verm-wash); }
-.sib-form-block__button { gap: .5rem; min-width: 11.6rem; } /* the width with the loader showing, so the button does not grow */
+.sib-form-block__button { gap: .5rem; min-width: min(11.6rem, 100%); } /* the width with the loader showing, so the button does not grow */
 .sib-form-block__button .progress-indicator__icon { flex: none; animation: spin .9s linear infinite; }
 .sib-form-block__button .sib-hide-loader-icon { display: none; }
 .sib-form-block__button-disabled { cursor: progress; opacity: .75; }
@@ -431,7 +432,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .origin h4 .ico { width: 24px; height: 24px; }
 .origin p { margin: 0 0 .4rem; max-width: var(--measure); font-size: .95rem; }
 .origin p:last-child { margin-bottom: 0; }
-.papers a { font-weight: 700; }
+.papers a { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 56rem) {
   .origin { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 2.5rem; }
   .lineage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
@@ -647,7 +648,6 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .road .state { gap: .4rem; }
 .road :where(li, .road-beside) > p:last-child { margin: 0; max-width: var(--measure); }
 /* "We are here": the one fixed point on the road. */
-.here { padding: .22rem .5rem .26rem; border-radius: var(--radius); background: var(--ink); color: #fff; font: 600 .95rem/1 var(--display); }
 /* Beside every step, not one of them: set apart on the field tint. From 64rem it stands beside all four. */
 .road-beside { margin-top: 1.75rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: var(--field); }
 .road-beside h3 { display: flex; align-items: flex-start; gap: .6rem; }
@@ -751,7 +751,7 @@ a:active { text-decoration-thickness: 2px; }
 /* A small scene of figures (confirmed, not found). */
 .scene { margin: 1.5rem 0; max-width: 30rem; }
 .scene svg { width: 100%; height: auto; overflow: visible; }
-.scene .out { fill: none; stroke: var(--ink); stroke-width: 2; }
+.scene .out { color: var(--ink); } /* the planned figure, #s-planned */
 .scene .gap { fill: var(--paper); }
 .scene figcaption { font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.3; margin-top: .6rem; }
 /* The vouching scene: the figures beside the words from 30rem, above them on a phone. */

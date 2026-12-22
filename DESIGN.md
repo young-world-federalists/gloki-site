@@ -329,7 +329,7 @@ Its fill state is the status grammar. Each state is one symbol in the page sprit
 
 One definition, used everywhere a status is shown: the hero's status line, the road, the cards under "What we're building", the board's key and every board row, and the builder page's plan and host section. At small sizes a status figure is 12 by 24px (10 by 20 in the hero line on phones, 14 by 28 on the builder page).
 
-**"The aim" is a label, not a status** (21 Dec 2026, proposed, awaiting the owner's yes). A step of the road that the status board does not cover (steps 3 and 4) says "The aim" beside the dashed figure, and its crowd is drawn dashed. It never says Research, Planned or any other board word, and its text also starts with "The aim:", so a cropped picture of one step is still true. On `vision.html` the same label stands without a figure. Status words on the road only repeat the board: step 1 "In test", step 2 "Planned". When a board row changes, change the road too.
+**"The aim" is a label, not a status** (21 Dec 2026, proposed, awaiting the owner's yes). A step of the road that the status board does not cover (steps 3 and 4) says "The aim" with no status figure beside the words; only its crowd is drawn dashed, as people who are not there yet. It never says Research, Planned or any other board word, and its text also starts with "The aim:", so a cropped picture of one step is still true. On `vision.html` the label is the same. Status words on the road only repeat the board: step 1 "In test", step 2 "Planned". When a board row changes, change the road too.
 
 In the hero, figures stand in rows of thirteen on a 24-unit pitch and a 56-unit row step; links between figures are lines (2px brand blue with round caps). Phones show seven whole figures of each row: the picture is cut at the sides, never scaled down further.
 
@@ -360,6 +360,14 @@ Plain, dark and certain: an ink slab with white type.
 
 ### The road
 (21 Dec 2026, built with the ink band and waiting for the same yes, with its "We are here" tag.) Under the band, on Paper. Each step: a crowd of status figures standing on a 1px ink line (5, then 20, 40 and 80 figures; the pictures show the order of the steps, not real numbers, and a line under them says so), a Title that starts with the step's number, a status line (the small figure and its word in Small, Soft Ink), and one text of at most 25 words. Step 1's five figures are linked by four blue arcs. The step that is in test today carries the **"We are here" tag**: Ink ground, Paper Jost 600 at 0.95rem, 3px radius, once on the page. A bold link under the road leads to `vision.html`.
+
+### The vision page
+(21 Dec 2026, proposed with the ink band and the road, awaiting the owner's yes.) `vision.html` is the document behind the band: Paper only, no ink ground. Each part opens under a 2px ink rule; from 64rem its heading stands in a margin column and the text keeps the 38rem measure. Four devices are its own:
+- **The aim sentence** is set once in Jost 500 at a size between Title and Headline. It is the one sentence the site lets Jost carry (see the Speak and Read Rule), because it is the statement the page exists for.
+- **"Follow one question"** is one frame with a 2px ink border: the label "The aim", the line that says it cannot be done today, and four numbered beats with small pictures (blue figures for members, the record and vote icons for what they write and cast). The frame keeps the label and the beats together at every width.
+- **"Beside every step"** sits on Chart Field with a 6px radius, set apart from the numbered steps. It is the second use of the field tint after the status board, and the only one on this page.
+- **Source marks** are small boxed numerals in Word Blue with a 44px target; each jumps to a numbered "Sources" list at the end of the page, where the link text names the publisher.
+"What we have not solved" is a plain list of hairline rows, never a warning note.
 
 ### Cards / Containers
 - **Rule box** (the one promise the project keeps, `id="audit-rule"`): Paper ground, 2px Ink border, 6px radius, 1.25rem padding, 44rem max, sitting on the status board's field under "Live".
