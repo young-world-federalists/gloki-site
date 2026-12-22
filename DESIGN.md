@@ -190,7 +190,7 @@ components:
 
 # Design System: Global Democracy Initiative
 
-This file describes the site as built on 21 December 2026, after the design review of that day. Four
+This file describes the site as built on 22 December 2026, after the design review of 21 December and a second review round the next day. Four
 things in it are new and wait for the owner: each is marked "21 Dec 2026, proposed, awaiting the
 owner's yes".
 
@@ -288,17 +288,17 @@ Each stack is the web font, then two fallback faces, then the system sans: Arial
 
 ## Layout
 
-A single centred column with a 72rem maximum and a 1rem side gutter that widens to 1.5rem from 40rem. Prose (paragraphs and lists) is held to a 38rem measure; the rule box widens to 44rem and the builder page's sheets, code blocks and lists to 46rem. Sections stack on an even vertical rhythm (the fluid `section` padding, 3rem to 5rem), so the page reads like ruled chart sheets: 2px ink opens a section, 1px ink opens an item inside it, and a hairline separates rows inside an item.
+A single centred column with a 72rem maximum and a 1rem side gutter that widens to 1.5rem from 40rem. Prose (paragraphs and lists) is held to a 38rem measure; the rule box widens to 44rem and the builder page's sheets, code blocks and lists to 46rem. Sections stack on an even vertical rhythm (the fluid `section` padding, 3rem to 5rem; below 40rem it is 2.25rem to 3.25rem, and the gaps between things that repeat inside a section are a step smaller, so a phone reader scrolls less and nothing is hidden), so the page reads like ruled chart sheets: 2px ink opens a section, 1px ink opens an item inside it, and a hairline separates rows inside an item.
 
 **Home page order:** the hero; the problem story; the aim (`#aim`: the ink band, then the road from here in four steps); what we're building; three ways to take part; the beta (`#beta`); the status board (`#works`); who we are (`#who`, with the advisors and the dated history `#history`); one closing line with a Join button; the dithered crowd; the footer.
 
-**Hero.** Built 360px first. On a phone the order is: h1, one line that says what we want, a small figure block with its caption beside it, one quiet status line across the full width ("In test. Not open yet." with the half figure), then the sign-up form. The Join button ends inside the first screen of a 360 by 640 phone (its bottom edge is at 637px). From 56rem the h1 spans both columns; below it the line and the form stand on the left and the figure block on the right (about 1.1 : 1, 3.5rem apart), starting level with the line and running off the right edge of the sheet. Join ends inside the first screen at 1280 by 800 (707px).
+**Hero.** Built 360px first. On a phone the order is: h1, one line that says what we want, a small figure block with its caption beside it, one quiet status line across the full width ("In test. Not open yet." with the half figure), then the sign-up form. The Join button ends inside the first screen of a 360 by 640 phone (its bottom edge is at 637px). From 56rem the h1 spans both columns; below it the line and the form stand on the left and the figure block on the right (about 1.1 : 1, 3.5rem apart), starting level with the line and running off the right edge of the sheet. From 72rem, where the sheet stops growing, the block moves sideways by at most half a figure's step, so the screen edge always cuts through a figure and never falls in the gap between two (22 Dec 2026). Join ends inside the first screen at 1280 by 800 (707px).
 
-**The road.** Four steps, each a crowd of status figures above a title, a status line and one short text. On phones the steps stack. From 56rem they are four columns that share their rows, so titles and status lines sit level; each crowd is larger than the last and all stand on one baseline, with the heading in the open space above the first three.
+**The road.** Four steps, each a crowd of status figures above a title, a status line and one short text. On phones the steps stack. From 56rem they are four columns that share their rows, so titles and status lines sit level; each crowd is larger than the last and all stand on one baseline, with the heading in the open space above the first three. The heading and its lead stand above the steps' boxes, so a link in the lead can be clicked. From 56rem to 64rem the titles are a size down (1.1rem), so none takes three lines.
 
 **Other grids.** The three parts we are building, the three ways to take part and the facts under "Who we are" go three-up at 56rem; the beta's three steps at 40rem. The status board is two balanced columns from 56rem: what is true today on the left (Live, the rule box, In test), what is not yet on the right (Planned, Research). The beta's warning stands beside its facts from 64rem. The team list goes two-up at 40rem and the advisors three-up at 56rem. The globe stands beside the story from 44rem and is not shown below that.
 
-**The builder page** opens with a facts sheet (2px ink top, hairline rows, Jost 600 labels) and a contents row. From 70rem the contents sit in a 13rem second column and stay in view. Each h2 there opens with the 1px ink rule.
+**The builder page** opens with a facts sheet (2px ink top, hairline rows, Jost 600 labels) and a contents row. From 70rem the contents sit in a 13rem second column and stay in view. Below 70rem each section ends with a "Back to the contents" link, right-aligned in the space that already separates two sections (22 Dec 2026). Each h2 there opens with the 1px ink rule.
 
 **Short pages** (confirmed, not found, imprint) fill the screen, so the footer stands at the bottom. The legal and confirmed pages read as documents: smaller headings, ruled rows of label and answer (`.rows`, the label beside its answer from 40rem), and a ruled list of the two or three places to go next (`.onward`, each a full-width 48px target).
 
@@ -311,7 +311,7 @@ The system is flat. There are no shadows anywhere, at rest or on hover. Depth is
 ### Named Rules
 **The Flat Sheet Rule.** No box-shadow, no gradient, no glow, no blur. If something needs to stand out, give it an ink border or the field tint.
 
-**The Dither Rule.** (26 Nov 2026.) Pictures may carry tone, but only as a 1-bit ordered dither in ink on the page ground: every pixel is ink or nothing. They are drawn small and shown at whole multiples with `image-rendering: pixelated`, so each dot stays a square. There are two: the globe beside the story (240px, shown from 44rem), and the crowd of figures that stands on the footer rule of the home, confirmed and not-found pages (1x on phones, 2x from 56rem). Both come from `docs/brand/2026-11-26-dither/make.py`; change them there, not in an image editor. No photographs, no smooth gradients, no colour in a dithered picture.
+**The Dither Rule.** (26 Nov 2026.) Pictures may carry tone, but only as a 1-bit ordered dither in ink on the page ground: every pixel is ink or nothing. They are drawn small and shown at whole multiples with `image-rendering: pixelated`, so each dot stays a square. There are two: the globe beside the story (240px, shown from 44rem), and the crowd of figures that stands on the footer rule of the home, confirmed and not-found pages (1x at every width since 22 Dec 2026: at 2x its figures were the largest on the page, larger than the hero's). Both come from `docs/brand/2026-11-26-dither/make.py`; change them there, not in an image editor. No photographs, no smooth gradients, no colour in a dithered picture.
 
 ## Shapes
 
@@ -320,12 +320,12 @@ Corners are gently rounded at one radius (6px) for buttons, nav links, the email
 The recurring silhouette is the person pictogram: a 20 by 40 unit figure with a round head (radius 4.6), a tapered body, arms held slightly out, two legs, no face. It is defined once as the SVG symbol `#person` and reused at every size.
 
 ### Status figures
-Its fill state is the status grammar. Each state is one symbol in the page sprite, drawn in `currentColor`, so a figure takes the colour of the words beside it. Outlines are drawn inside the silhouette (a 3-unit stroke clipped to the shape, so 1.5 units show), and every state has exactly the same outer shape.
+Its fill state is the status grammar. Each state is one symbol in the page sprite, drawn in `currentColor`, so a figure takes the colour of the words beside it. Outlines are drawn inside the silhouette (a 3-unit stroke clipped to the shape, so 1.5 units show), and every state has the same outer edge.
 
 - **Solid** (`#s-live`): live. Works now.
 - **Half** (`#s-test`): in test. The outline, with the left half filled: a vertical split from head to foot.
 - **Outline** (`#s-planned`): planned.
-- **Dashed outline** (`#s-research`): research.
+- **Dashed outline** (`#s-research`): research. Since 22 Dec 2026 it is its own drawing: a 1.7-unit dashed line just inside the outer edge, with no slits between the arms and the body or between the legs, mirrored left and right. Two dashed lines side by side broke into specks at 12px.
 
 One definition, used everywhere a status is shown: the hero's status line, the road, the cards under "What we're building", the board's key and every board row, and the builder page's plan and host section. At small sizes a status figure is 12 by 24px (10 by 20 in the hero line on phones, 14 by 28 on the builder page).
 
@@ -351,7 +351,7 @@ Plain, dark and certain: an ink slab with white type.
 
 ### Sign-up choices
 - **From 30rem:** full pills on one or two rows. Paper ground, 1px Edge Grey border, a small outline figure as the marker, drawn in the hue of its kind of person (blue, green, ochre), body text label, 44px tall. The native checkbox sits invisibly over the whole choice.
-- **Phones (below 30rem):** three tiles side by side, the figure above its words, 6px radius, Small type, so the three take one row and Join stays on the first screen. With large text they wrap to one per row.
+- **Phones (below 30rem):** three tiles side by side, the figure above its words, 6px radius, Small type, so the three take one row and Join stays on the first screen. With large text they wrap to one per row. Each tile shows its checkbox in the free top corner (22 Dec 2026): an 18px Paper box with a 2px Ink border and a 3px radius, which turns Ink with a Paper tick when chosen, so a tile reads as a choice before it is tapped. It adds no height. In forced colours it is the system's own checkbox.
 - **State:** selected turns the border Ink, the ground Chart Field, and fills the figure in its hue. Hover (where there is one) turns the border Ink. Keyboard focus draws the 3px Word Blue outline around the choice.
 - A link elsewhere can tick a choice: "Join as a builder" on the home page, and `./?way=build#join`, `./?way=node#join` or `./?way=member#join` from another page.
 
@@ -359,20 +359,20 @@ Plain, dark and certain: an ink slab with white type.
 (21 Dec 2026, proposed, awaiting the owner's yes. See the One Band Rule.) Full width, Ink ground, section padding above, the Statement heading (up to 62rem wide) and one lead paragraph (34rem) in Paper, then a crowd of Paper figures that runs off both sides and off the bottom: 157px tall on phones, 220px from 40rem, 283px from 56rem. Five figures in the middle are Vouched Blue with four blue links, the hero's five. In forced colours the band takes a border and the system's own colours.
 
 ### The road
-(21 Dec 2026, built with the ink band and waiting for the same yes, with its "We are here" tag.) Under the band, on Paper. Each step: a crowd of status figures standing on a 1px ink line (5, then 20, 40 and 80 figures; the pictures show the order of the steps, not real numbers, and a line under them says so), a Title that starts with the step's number, a status line (the small figure and its word in Small, Soft Ink), and one text of at most 25 words. Step 1's five figures are linked by four blue arcs. The step that is in test today carries the **"We are here" tag**: Ink ground, Paper Jost 600 at 0.95rem, 3px radius, once on the page. A bold link under the road leads to `vision.html`.
+(21 Dec 2026, built with the ink band and waiting for the same yes, with its "We are here" tag.) Under the band, on Paper. Each step: a crowd of status figures standing on a 1px ink line (5, then 10, 20 and 40 figures at every width since 22 Dec 2026: a quarter row, half a row, one row and two rows on a phone; the pictures show the order of the steps, not real numbers, and a line under them says so), a Title that starts with the step's number, a status line (the small figure and its word in Small, Soft Ink), and one text of at most 25 words. Step 1's five figures are linked by four blue arcs. The step that is in test today carries the **"We are here" tag**: Ink ground, Paper Jost 600 at 0.95rem, 3px radius, once on the page. Two bold links under the road lead to `vision.html` and to the waitlist form.
 
 ### The vision page
-(21 Dec 2026, proposed with the ink band and the road, awaiting the owner's yes.) `vision.html` is the document behind the band: Paper only, no ink ground. Each part opens under a 2px ink rule; from 64rem its heading stands in a margin column and the text keeps the 38rem measure. Four devices are its own:
+(21 Dec 2026, proposed with the ink band and the road, awaiting the owner's yes.) `vision.html` is the document behind the band: Paper only, no ink ground. Each part opens under a 2px ink rule; from 64rem its heading stands in a margin column, on one baseline with the first line of its text, and the text keeps the 38rem measure. Four devices are its own:
 - **The aim sentence** is set once in Jost 500 at a size between Title and Headline. It is the one sentence the site lets Jost carry (see the Speak and Read Rule), because it is the statement the page exists for.
 - **"Follow one question"** is one frame with a 2px ink border: the label "The aim", the line that says it cannot be done today, and four numbered beats with small pictures (blue figures for members, the record and vote icons for what they write and cast). The frame keeps the label and the beats together at every width.
-- **"Beside every step"** sits on Chart Field with a 6px radius, set apart from the numbered steps. It is the second use of the field tint after the status board, and the only one on this page.
+- **"Beside every step"** sits on Chart Field with a 6px radius, set apart from the numbered steps, and is as tall as its words. It is the second use of the field tint after the status board, and the only one on this page.
 - **Source marks** are small boxed numerals in Word Blue with a 44px target; each jumps to a numbered "Sources" list at the end of the page, where the link text names the publisher.
 "What we have not solved" is a plain list of hairline rows, never a warning note.
 
 ### Cards / Containers
 - **Rule box** (the one promise the project keeps, `id="audit-rule"`): Paper ground, 2px Ink border, 6px radius, 1.25rem padding, 44rem max, sitting on the status board's field under "Live".
 - **Warning note:** Warning Wash ground, a 1px vermilion rule on the left, 1rem by 1.1rem padding, bold Not-Yet Words opener, 38rem measure.
-- **Status board:** a full-width section on Chart Field; a key that explains the four figures once, then groups, each under a 1px ink rule and a 1.5rem Jost title. Every row carries its own figure, so a row keeps its status when it is read or quoted alone, and the figures down the left edge are the count. Rows are separated by hairlines.
+- **Status board:** a full-width section on Chart Field; a key that explains the four figures once (below 30rem "Key:" takes its own line, so the four states stand together), then groups, each under a 1px ink rule and a 1.5rem Jost title. Every row carries its own figure, so a row keeps its status when it is read or quoted alone, and the figures down the left edge are the count. Rows are separated by hairlines.
 - **History** ("Where this comes from"): three dated entries in a row (2021, 2024, 2026), each under a 1px ink rule with the year as its title, a short Small text and one bold link; the research is a fourth entry of its own. There is no toggle. The two old PDFs are linked here and nowhere else.
 - No shadows on any container (see Elevation & Depth).
 
@@ -380,7 +380,7 @@ Plain, dark and certain: an ink slab with white type.
 - **Style:** Paper ground, 2px Ink border, 6px radius, 48px tall, body type; label above in Atkinson 700. The example address is Placeholder Grey.
 - **Focus:** the shared 3px Word Blue outline at a 3px offset.
 - **Error:** the border turns Not-Yet Words and the ground Warning Wash, with a bold message under the field, and the field is marked invalid for screen readers.
-- **Messages:** the result panels and the form's own note (still loading, offline, did not load) have a 2px Ink border on Chart Field; the error panel uses the vermilion pair. Focus moves to a result panel when it appears.
+- **Messages:** the result panels and the form's own note (still loading, offline, did not load) have a 2px Ink border on Chart Field; the error panel uses the vermilion pair. Focus moves to a result panel when it appears. The form's own note stands right above the Join button, and the page scrolls just far enough to show both (22 Dec 2026). The success panel opens with a bold "You are not on the list yet."
 
 ### People
 - **Co-leads:** a Vouched Blue figure at 28 by 56px, the name as a Title, a body paragraph; two-up from 40rem.
@@ -390,16 +390,16 @@ Plain, dark and certain: an ink slab with white type.
 - **Style:** a header row (52px on phones, 60px from 40rem) over a 1px Hairline that stops at the gutters: the GDI mark at 32px plus the name in Jost 600 on the left; Jost 500 nav links on the right, 44px tall, rounded 6px. The same header on every page.
 - **Links:** The aim, Where it stands, Who we are, For builders, and the ink "Join" button. All five show from 58rem. Below that: The aim, For builders and Join. Below 40rem the name becomes a two-line lockup at 0.85rem ("Global Democracy" over "Initiative"), so the first phone screen says who is asking, and "For builders" becomes "Builders", which shows from 25.5rem. From 320px the header is one row: the lockup, The aim and Join. At 200% text it takes a second row (a third on a 412px phone) and nothing runs off the screen. The confirmed page has no Join button.
 - **States:** hover tints a link with Chart Field and a press with Hairline; the link of the page being read is marked `aria-current="page"` and underlined at 2px.
-- **Footer:** a 1px ink rule, one Small sentence in Soft Ink, the copyright line, and every link of the site (Home, The aim, The aim in full, Where it stands, Who we are, For builders, Imprint, Privacy, GitHub), each 44px tall. The same on every page.
+- **Footer:** a 1px ink rule, one Small sentence in Soft Ink, the copyright line, and every link of the site (Home, The aim, The aim in full, Where it stands, Who we are, For builders, Support the work, Email us, Imprint, Privacy, GitHub), each 44px tall. "Support the work" goes to the project's Open Collective page and "Email us" to the contact address (22 Dec 2026). The same on every page.
 
 ### Links
-- Word Blue, 1px underline at a 0.18em offset; hover and press thicken the underline to 2px. Footer links use Soft Ink. Standalone links carry 44px targets; inline links in prose take the WCAG 2.5.8 inline exception.
+- Word Blue, 1px underline at a 0.18em offset; hover and press thicken the underline to 2px. Footer links use Soft Ink. The link to the research in a co-lead's card is bold, because it is the way to the research from the vision page. Standalone links carry 44px targets; inline links in prose take the WCAG 2.5.8 inline exception.
 
 ### Code
 (21 Dec 2026, proposed, awaiting the owner's yes.) Commands and names a reader types or copies. Set in the device's own monospace font (`ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, DejaVu Sans Mono, monospace`); no font file is loaded. One colour, Ink; no syntax colours. A block has a Paper ground, a 1px Ink border, 6px radius, 0.8rem by 1rem padding and 0.9rem type at 1.7. Its lines never wrap: the block scrolls sideways inside its own box, and the page never does. It takes keyboard focus and has a label, so it can be scrolled without a mouse. Inline code is 0.9em on Chart Field with a 3px radius. Builder page only.
 
 ### Diagrams (builder page)
-Still pictures in the page's figures and icons: they do not move. Labels are Atkinson at 14 units in drawings about 320 units wide, capped at 24 to 25rem, so 12px or more on a 320px phone. Thin 1px ink lines that run off the picture are links to members not shown. Host figures stand beside the node they run (see the Kinds of People Rule). Each diagram names system colours for forced-colours mode.
+Still pictures in the page's figures and icons: they do not move. Labels are Atkinson at 14 units in drawings about 320 units wide, capped at 24 to 25rem, so 12px or more on a 320px phone. Thin 1px ink lines that run off the picture are links to members not shown. In the vouching diagram blue means what it means in the hero: the newcomer, who carries a label, and the four members who approved the newcomer. Host figures stand beside the node they run (see the Kinds of People Rule). Each diagram names system colours for forced-colours mode.
 
 ### The Vouching Figure Block (signature)
 The hero: three rows of ink figures with a gap in the middle row. On load, once, the newcomer drops into the gap (0.7s), four short blue links draw from the newcomer to four people around it, and those four and the newcomer turn Vouched Blue, about 1.5s in all on an expressive ease-out. With reduced motion the end state shows at once. Caption in the Caption style: "You'll get in when a verified member confirms you are a real person. The aim is four people who know you." The picture draws the aim; the caption says what is true today first. The builder page repeats the rule as a static before-and-after diagram in the same figures, and the confirmed page as a small scene: you in blue, four outlines around you.

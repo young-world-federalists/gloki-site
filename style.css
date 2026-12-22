@@ -366,6 +366,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .rung-text { display: contents; }
   .rung-crowd svg { width: 50%; }
+  .rung-crowd { align-self: end; } /* a crowd's box is as tall as its figures, so no empty box reaches up over the lead */
 }
 
 /* A narrow four-column road (a small tablet on its side, half a window): the titles a size down, so none takes three lines. */
