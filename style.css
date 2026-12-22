@@ -251,6 +251,7 @@ symbol#person { overflow: visible; }
 .way:active { background: var(--rule); }
 .way:has(input:checked) { border-color: var(--ink); background: var(--field); }
 .way:has(input:checked) .dot use { fill: var(--hue, var(--blue)); stroke: var(--hue, var(--blue)); }
+.way input:checked + .dot use { fill: var(--hue, var(--blue)); stroke: var(--hue, var(--blue)); } /* the same for a browser without :has() */
 .way:has(input:focus-visible) { outline: 3px solid var(--blue-text); outline-offset: 2px; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .button {
@@ -267,7 +268,15 @@ symbol#person { overflow: visible; }
   .way { flex: 1 1 5.5rem; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .2rem; padding: .35rem .5rem .4rem; border-radius: var(--radius); font-size: .95rem; line-height: 1.2; }
   .way .dot { width: 12px; height: 24px; }
   .signup legend { margin-bottom: .3rem; }
+  /* A box to tick in the free corner of each tile, so a tile reads as a choice before it is tapped. It is the
+     checkbox itself, drawn in ink: it fills and takes a tick when chosen. A tap anywhere on the tile still
+     reaches it through the label. It adds no height. */
+  .way input { inset: .4rem .4rem auto auto; width: 18px; height: 18px; opacity: 1; -webkit-appearance: none; appearance: none; background: var(--paper); border: 2px solid var(--ink); border-radius: 3px; }
+  .way input:checked { background: var(--ink); }
+  .way input:checked::before { content: ""; position: absolute; left: 4px; top: 0; width: 6px; height: 11px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 }
+/* The focus ring is drawn round the whole choice (see .way:has above), not round the small box as well. */
+@supports selector(:has(a)) { .way input:focus-visible { outline: none; } }
 
 /* ---- Sections ------------------------------------------------------------ */
 /* Chart-sheet rules in ink: 2px opens a section, 1px opens an item inside it. */
@@ -511,6 +520,24 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .signup-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
+/* Phones: the same page with less air. Sections, and the things that repeat inside them, stand closer.
+   Nothing is hidden or folded, and no sentence is cut. */
+@media (max-width: 39.99rem) {
+  :root { --section: clamp(2.25rem, 1rem + 5.5vw, 3.25rem); }
+  .section > .wrap > h2 + :where(ul, ol) { margin-top: 1.1rem; }
+  .path { gap: 1.25rem; margin-top: 1.25rem; }
+  .builds, .waylist { gap: 1.1rem; margin-top: 1.1rem; }
+  .kind { max-width: 7rem; margin-bottom: .5rem; }
+  .steps { gap: .9rem; margin-block: 1.1rem; }
+  .legend { margin-bottom: 1.5rem; }
+  .groups, .groups-col { row-gap: 1.5rem; }
+  .group li { padding-block: .45rem; }
+  .people { gap: 1.1rem; margin-bottom: 1.1rem; }
+  .tier { margin: 1.5rem 0 .75rem; padding-top: .8rem; }
+  .origin, .lineage { gap: 1.1rem; }
+  .closing { padding-bottom: 1.75rem; }
+}
+
 /* ---- Builder page: additions --------------------------------------------- */
 /* The page opens like a project page: facts, contents, run steps. One column on phones;
    from 70rem the contents move to a second column and stay in view. */
@@ -745,7 +772,9 @@ a:active { text-decoration-thickness: 2px; }
 .sib-form-block__button-with-loader { padding-inline: calc(1.4rem + 13px); }
 .sib-form-block__button-with-loader .progress-indicator__icon { margin-left: calc(-18px - .5rem); }
 /* The note the submit guard shows when the form cannot send yet. */
-.form-note { margin: 0; padding: .6rem .8rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--field); }
+/* It stands right above the button, and the page scrolls just far enough to show both, with a little air. */
+.form-note { margin: 0; padding: .6rem .8rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--field); scroll-margin-top: .75rem; }
+.send .button { scroll-margin-bottom: .75rem; }
 .form-note a { font-weight: 700; }
 
 /* Short pages (confirmed, not found, imprint): the footer stands at the bottom of the screen. */
@@ -820,6 +849,10 @@ a:active { text-decoration-thickness: 2px; }
   .way:has(input:checked) .dot use { fill: Highlight; stroke: Highlight; }
   .way:has(input:checked) { outline: 2px solid Highlight; outline-offset: -4px; }
   .way:has(input:focus-visible) { outline: 3px solid CanvasText; outline-offset: 2px; }
+  .way input:checked + .dot use { fill: Highlight; stroke: Highlight; }
+  /* The phone tiles' tick box: the system's own checkbox, which follows the reader's colours. */
+  .way input { -webkit-appearance: auto; appearance: auto; border: 0; background: none; }
+  .way input:checked::before { content: none; }
 }
 /* The mark and the two dithered pictures are ink on nothing. On a dark high-contrast theme, turn them over. */
 @media (forced-colors: active) and (prefers-color-scheme: dark) {

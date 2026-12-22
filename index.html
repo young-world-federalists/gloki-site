@@ -592,7 +592,8 @@
           note.className = 'form-note';
           note.setAttribute('role', 'status');
           var send = form.querySelector('.send');
-          if (send) send.parentNode.insertBefore(note, send.nextSibling); else form.appendChild(note);
+          // Above the button: on a small phone the place under it is below the screen.
+          if (send) send.parentNode.insertBefore(note, send); else form.appendChild(note);
         }
         note.hidden = false;
         if (navigator.onLine === false) note.textContent = 'You are offline. Your email is still here. Connect, then try again.';
@@ -611,7 +612,14 @@
           note.appendChild(document.createTextNode('.'));
         }
       }
-      function hold(e) { e.preventDefault(); say(); }
+      // Bring the note and the button into view together, so a press is seen to be answered.
+      function show() {
+        var button = form.querySelector('.send .button') || note;
+        var high = window.innerHeight || document.documentElement.clientHeight;
+        if (note.getBoundingClientRect().top < 0) note.scrollIntoView({ block: 'nearest' });
+        else if (button.getBoundingClientRect().bottom > high) button.scrollIntoView({ block: 'nearest' });
+      }
+      function hold(e) { e.preventDefault(); say(); show(); }
       function refresh() { if (note && !note.hidden) say(); }
       // Called by the load and error events of Brevo's script tag below.
       window.gdiFormScript = function (ok) { state = ok ? 'loaded' : 'failed'; refresh(); };
