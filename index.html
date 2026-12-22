@@ -43,7 +43,9 @@
       <symbol id="s-live" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="currentColor"/></symbol>
       <symbol id="s-test" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/><use href="#person" width="20" height="40" fill="currentColor" clip-path="url(#left-half)"/></symbol>
       <symbol id="s-planned" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/></symbol>
-      <symbol id="s-research" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1.6 1.9" clip-path="url(#person-in)"/></symbol>
+      <!-- The dashed figure keeps the outer edge of the others and leaves out the slits between arms, body and
+           legs: two dashed lines side by side break into specks at 12px. The right half is the left half mirrored. -->
+      <symbol id="s-research" viewBox="0 0 20 40"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="5.2" r="3.75" stroke-dasharray="3.5 2.39" stroke-dashoffset="1.75"/><path stroke-dasharray="3.2 2.4" stroke-dashoffset="1.6" d="M10 12.05H4.6Q3.4 12.05 3.25 13.5L2.33 24.15H5.85V38.35H9.1"/><path stroke-dasharray="3.2 2.4" stroke-dashoffset="1.6" d="M10 12.05H15.4Q16.6 12.05 16.75 13.5L17.67 24.15H14.15V38.35H10.9"/></g></symbol>
       <!-- Crowds for the path: five figures in one state. -->
       <symbol id="five-planned" viewBox="0 0 120 48"><use href="#s-planned" x="2" y="6" width="20" height="40"/><use href="#s-planned" x="26" y="6" width="20" height="40"/><use href="#s-planned" x="50" y="6" width="20" height="40"/><use href="#s-planned" x="74" y="6" width="20" height="40"/><use href="#s-planned" x="98" y="6" width="20" height="40"/></symbol>
       <symbol id="five-aim" viewBox="0 0 120 48"><use href="#s-research" x="2" y="6" width="20" height="40"/><use href="#s-research" x="26" y="6" width="20" height="40"/><use href="#s-research" x="50" y="6" width="20" height="40"/><use href="#s-research" x="74" y="6" width="20" height="40"/><use href="#s-research" x="98" y="6" width="20" height="40"/></symbol>
@@ -262,7 +264,7 @@
             </div>
           </li>
           <li>
-            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg></div>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg></div>
             <div class="rung-text">
               <h3>Step&nbsp;2. Communities that decide</h3>
               <p class="state"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Planned</p>
@@ -270,7 +272,7 @@
             </div>
           </li>
           <li>
-            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
             <div class="rung-text">
               <h3>Step&nbsp;3. One question, many countries</h3>
               <p class="state">The aim</p>
@@ -278,7 +280,7 @@
             </div>
           </li>
           <li>
-            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
             <div class="rung-text">
               <h3>Step&nbsp;4. A say for everyone</h3>
               <p class="state">The aim</p>
@@ -467,12 +469,12 @@
             <li>
               <h4>2021</h4>
               <p>GDI began as a coalition of organisations working toward global democracy. That coalition is no longer active. Its motto still holds: “Assume global responsibility.”</p>
-              <p class="papers"><a href="assets/papers/gdi-concept-2021.pdf">The 2021 concept</a> (PDF, 579 KB)</p>
+              <p class="papers"><a href="assets/papers/gdi-concept-2021.pdf">The 2021 concept</a> <span class="nowrap">(PDF, 579 KB)</span></p>
             </li>
             <li>
               <h4>2024</h4>
               <p>We published a white paper, <cite>Gloki: Global Digital Voter Identity</cite>. Some of its ideas have changed as we built it. The paper describes some things the app does not do. Where the paper and this page differ, this page tells you what is true now.</p>
-              <p class="papers"><a href="assets/papers/gloki-white-paper-2024.pdf">The 2024 white paper</a> (PDF, 525 KB)</p>
+              <p class="papers"><a href="assets/papers/gloki-white-paper-2024.pdf">The 2024 white paper</a> <span class="nowrap">(PDF, 525 KB)</span></p>
             </li>
             <li>
               <h4>2026</h4>

@@ -168,6 +168,15 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
   .signup { grid-area: form; }
 }
 
+/* Where the sheet stops growing (72rem), the screen edge would cut the rows at a place that depends on the window:
+   at many common widths it fell in the gap between two figures, so whole people stood against the edge like a
+   missing margin. The block moves sideways by at most half a figure's step (24 of the picture's 305.2 units, in a
+   column of 31.19rem), so the edge always cuts through a figure, about 60% of it. The caption moves with it.
+   A browser without mod() takes the fixed step, which is right at most widths. */
+@media (min-width: 72rem) {
+  .hero .crowd { position: relative; left: -13px; left: calc(mod(50vw - 3.1664rem, 2.4527rem) - 1.2264rem); }
+}
+
 /* The figures */
 symbol#person { overflow: visible; }
 .p-ink { fill: var(--ink); }
@@ -288,7 +297,6 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 }
 @media (min-width: 70rem) { .story-grid { justify-content: start; column-gap: 8rem; } }
 .crowd-band { height: 128px; background: url("assets/dither-crowd.png") center bottom -3px / 552px 128px repeat-x; image-rendering: pixelated; }
-@media (min-width: 56rem) { .crowd-band { height: 256px; background-size: 1104px 256px; background-position: center bottom -6px; } }
 
 /* The story: the count, then the checks */
 /* One real person, then a hundred copies: the picture draws what the sentence says. */
@@ -345,11 +353,14 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
      lead stand above it, so the link in the lead can be clicked. */
   .path-wrap > h2, .path-wrap > .lead { width: 72%; position: relative; z-index: 1; }
   /* Four rows shared by the four steps (crowd, title, status, text), so titles and status words line up. */
-  .path { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 2rem; margin-top: -6rem; }
+  .path { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 2rem; margin-top: -3.5rem; }
   .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .rung-text { display: contents; }
   .rung-crowd svg { width: 50%; }
 }
+
+/* A narrow four-column road (a small tablet on its side, half a window): the titles a size down, so none takes three lines. */
+@media (min-width: 56rem) and (max-width: 63.99rem) { .path h3 { font-size: 1.1rem; } }
 
 /* The beta in three steps */
 .section > .wrap > .steps { max-width: none; }
@@ -382,6 +393,9 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .legend li { display: inline-flex; align-items: center; gap: .45rem; }
 .legend .legend-h { font-family: var(--display); font-weight: 600; }
 .legend .glyph { width: 12px; height: 24px; }
+/* Phones: "Key:" takes its own line, so the four states stand in one row and none is left alone under it. */
+@media (max-width: 29.99rem) { .legend { column-gap: .75rem; } .legend .legend-h { flex-basis: 100%; } }
+@media (max-width: 22.49rem) { .legend { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); } .legend .legend-h { grid-column: 1 / -1; } } /* 320px: two and two */
 .groups, .groups-col { display: grid; gap: 2rem 3rem; align-content: start; }
 /* Wide: what is true today on the left (Live, the rule, In test), what is not yet on the right. */
 @media (min-width: 56rem) { .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -613,6 +627,8 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .v-head h1 { grid-column: 1 / -1; }
   .v-head .lead { grid-column: 2; }
   .doc--vision .v-sec > h2 { margin-bottom: 0; }
+  /* The margin heading and the first line of its text stand on one baseline. */
+  .v-sec { align-items: baseline; }
 }
 
 /* Follow one question: one frame for the label, the line that says it cannot be done today, and the four beats.
@@ -655,7 +671,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .road-beside h3 { display: flex; align-items: flex-start; gap: .6rem; }
 .road-beside .ico { width: 24px; height: 24px; margin-top: .05rem; }
 @media (min-width: 64rem) {
-  .road { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); column-gap: 2.5rem; }
+  .road { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); column-gap: 2.5rem; align-items: start; } /* the tinted panel is as tall as its words, not as the four steps */
   .road-beside { margin-top: 0; padding: 1.1rem 1.25rem 1.25rem; }
 }
 
