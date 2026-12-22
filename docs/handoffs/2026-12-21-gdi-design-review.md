@@ -148,3 +148,67 @@ Each of these needs a decision, not a design change.
   not checked here.
 - The 27 November list is still open where it was not touched: a test of both Brevo emails in a
   real inbox, Brevo's other surfaces, and a lawyer's look at the imprint and privacy wording.
+
+## Round two (22 Dec 2026)
+
+Seven new reviewers walked the rebuilt site as a newcomer, a phone user, a builder, a funder, a
+world federalist scholar, a sceptic and a visual designer. All seven judged it better than the old
+site. Their defects were fixed on this branch, and the copy owner revised some words in answer.
+The sections above describe the first round and are left as written; where they differ, this
+section is the newer one (`vision.html` is on this branch, and no `data-placeholder` marks remain).
+
+**Fixed**
+- The link "status board below" under the road could not be clicked from about 1200px wide: the
+  empty box of step 4's crowd lay over it. Every link on every page was then tested at 360 and
+  1280 wide; none is covered.
+- The dashed "research" figure broke into specks at 12 to 17px. It has a new drawing.
+- The road's crowds are 5, 10, 20 and 40 figures, and the footer crowd is smaller on wide
+  screens, so the page no longer climbs again after the dark band.
+- The hero crowd is cut at 60% of a figure at the screen edge at every width from 1152 to 2600.
+- Road titles no longer break into three lines between 896 and 1023px.
+- When the mailing script has not loaded, the form's note now stands above the Join button, in
+  view on a 360x640 phone. The three sign-up tiles show a box to tick.
+- After the form: the panel says the visitor is not on the list until they click the link in the
+  email, and what to do if no email comes.
+- A Join link under the road; the vision page offered from the confirmed and not-found pages;
+  "Email us" and "Support the work" in every footer; the imprint linked from "Legal home".
+- Builders page: the vouching picture labels the newcomer, four repeated sentences are cut (each
+  fact still stands elsewhere on the page), and each section ends with a way back to the contents
+  on small screens.
+- Phone home page at 360 wide: 11,849px before round two, 11,516px after, with the new words in.
+
+**Words placed on 22 Dec, not yet approved by either co-lead**
+- Under the headline: "We are volunteers. Our app is the first step."
+- Link preview: "In test, not open yet: confirming each member is a real person."
+- Card "One person, one vote": "Not solved yet: vouching shows a person is real, not that they
+  have only one account."
+- Under the status board's key: "In test means the two of us are trying it on our own node. It is
+  not open yet."
+- Beta step "Get vouched for": "Today one verified member vouches for you: they confirm you are a
+  real person. The aim is four people who know you."
+- Vision page: "There is no permanent way for people in every country to vote on them."; a
+  sentence that members choose to join, so a result does not show what a whole country thinks; a
+  rewritten second paragraph under "Beside other work"; a longer "One account each" that says the
+  beta gives up the random choice of vouchers; "no fair way in yet" for people who know no member;
+  two new unsolved items (pressure and vote buying, no outside audit); a link to the builders
+  page's gaps; "Every expense paid from our Open Collective page is public."; one new sentence
+  each under Join and Fund.
+- One advisor's line under "Who we are" now says he initiated and coordinated GDI, which began in
+  2021 as a coalition. The three advisors have not been asked to check their lines.
+
+**Raised in round two and left for the co-leads**
+- Builders page: "No personal ledger yet" may be out of date; secret ballots and encryption are
+  listed as places to start although prototypes exist; the app has no run steps; the last button
+  is the waitlist and not a first task.
+- The home card invites people with a Raspberry Pi, while the builders page says no guide
+  confirms a Pi is enough.
+- The mailing and captcha scripts load on every visit to the home page. The privacy page can be
+  read as if they load only for people who use the form.
+- Nothing names the next milestone on the road, and only one sentence says what a gift pays for.
+- On wide screens the third sign-up choice sits alone on a second row.
+- The phone home page is still about 18 screens long. Folding the advisors and the history would
+  save about 1,100px; they were kept open.
+
+**Still not verified**: Safari, Firefox, a real phone, a real waitlist sign-up, the Open
+Collective page's own wording, and the fallback for browsers without the CSS `mod()` function
+(the hero crowd then ends at the screen edge without a planned cut).
