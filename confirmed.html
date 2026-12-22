@@ -3,33 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>You're confirmed · Global Democracy Initiative</title>
-  <meta name="description" content="Your place on the Global Democracy Initiative waitlist is confirmed.">
+  <title>You're on the waitlist · Global Democracy Initiative</title>
+  <meta name="description" content="Your place on the Global Democracy Initiative waitlist is confirmed. What happens next, and what you can do while you wait.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/gdi-icon-16.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Jost-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/AtkinsonHyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="short-page">
+  <!-- The sprite, the header and the footer are copied from index.html by docs/tools/sync-shared.py. Change them there. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="person" viewBox="0 0 20 40">
+        <circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/>
+      </symbol>
+      <!-- Status figures: one definition each, used wherever a status is shown. They take the colour of the text
+           around them (currentColor). The outline is drawn inside the silhouette, so every state has the same shape. -->
+      <clipPath id="person-in"><circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/></clipPath>
+      <clipPath id="left-half"><rect x="-1" y="-1" width="11" height="42"/></clipPath>
+      <symbol id="s-live" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="currentColor"/></symbol>
+      <symbol id="s-test" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/><use href="#person" width="20" height="40" fill="currentColor" clip-path="url(#left-half)"/></symbol>
+      <symbol id="s-planned" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/></symbol>
+      <!-- The dashed figure keeps the outer edge of the others and leaves out the slits between arms, body and
+           legs: two dashed lines side by side break into specks at 12px. The right half is the left half mirrored. -->
+      <symbol id="s-research" viewBox="0 0 20 40"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="5.2" r="3.75" stroke-dasharray="3.5 2.39" stroke-dashoffset="1.75"/><path stroke-dasharray="3.2 2.4" stroke-dashoffset="1.6" d="M10 12.05H4.6Q3.4 12.05 3.25 13.5L2.33 24.15H5.85V38.35H9.1"/><path stroke-dasharray="3.2 2.4" stroke-dashoffset="1.6" d="M10 12.05H15.4Q16.6 12.05 16.75 13.5L17.67 24.15H14.15V38.35H10.9"/></g></symbol>
+      <!-- Crowds for the path: five figures in one state. -->
+      <symbol id="five-planned" viewBox="0 0 120 48"><use href="#s-planned" x="2" y="6" width="20" height="40"/><use href="#s-planned" x="26" y="6" width="20" height="40"/><use href="#s-planned" x="50" y="6" width="20" height="40"/><use href="#s-planned" x="74" y="6" width="20" height="40"/><use href="#s-planned" x="98" y="6" width="20" height="40"/></symbol>
+      <symbol id="five-aim" viewBox="0 0 120 48"><use href="#s-research" x="2" y="6" width="20" height="40"/><use href="#s-research" x="26" y="6" width="20" height="40"/><use href="#s-research" x="50" y="6" width="20" height="40"/><use href="#s-research" x="74" y="6" width="20" height="40"/><use href="#s-research" x="98" y="6" width="20" height="40"/></symbol>
+      <!-- Rows of people: thirteen for the hero, eight for the ways to take part. -->
+      <g id="row13"><use href="#person" class="p-ink" x="2" width="20" height="40"/><use href="#person" class="p-ink" x="26" width="20" height="40"/><use href="#person" class="p-ink" x="50" width="20" height="40"/><use href="#person" class="p-ink" x="74" width="20" height="40"/><use href="#person" class="p-ink" x="98" width="20" height="40"/><use href="#person" class="p-ink" x="122" width="20" height="40"/><use href="#person" class="p-ink" x="146" width="20" height="40"/><use href="#person" class="p-ink" x="170" width="20" height="40"/><use href="#person" class="p-ink" x="194" width="20" height="40"/><use href="#person" class="p-ink" x="218" width="20" height="40"/><use href="#person" class="p-ink" x="242" width="20" height="40"/><use href="#person" class="p-ink" x="266" width="20" height="40"/><use href="#person" class="p-ink" x="290" width="20" height="40"/></g>
+      <g id="row8"><use href="#person" x="0" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/><use href="#person" x="72" width="20" height="40"/><use href="#person" x="96" width="20" height="40"/><use href="#person" x="120" width="20" height="40"/><use href="#person" x="144" width="20" height="40"/><use href="#person" x="168" width="20" height="40"/></g>
+      <!-- Object icons: 24 unit box, 2 unit ink stroke, no fill. Figures are people; these are things. -->
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.7 13.3 20 4M16.5 7.5l3 3M13.5 10.5l2.5 2.5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="3"/><circle cx="18.5" cy="12" r="3"/><path d="M8.5 12h7"/></symbol>
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+      <symbol id="i-node" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2"/><path d="M12 11v10M7.5 13.5a6.4 6.4 0 0 1 0-9M16.5 4.5a6.4 6.4 0 0 1 0 9"/></symbol>
+      <symbol id="i-ballot" viewBox="0 0 24 24"><path d="M4 12h16v8H4zM9 12V4h6v8M9 16h6"/></symbol>
+      <symbol id="i-forum" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.5H11a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15 10.5"/></symbol>
+      <symbol id="i-vote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.2 14.6l2 2.1 3.6-4.4"/></symbol>
+    </defs>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="wrap top">
     <a class="brand" href="./" aria-label="Global Democracy Initiative, home">
       <img src="assets/gdi-icon-32.svg" alt="" width="32" height="32">
-      <span class="long">Global Democracy Initiative</span><span class="short">GDI</span>
+      <span class="name">Global Democracy <span>Initiative</span></span>
     </a>
+    <nav class="nav" aria-label="Site">
+      <a href="./#aim">The aim</a>
+      <a class="optional" href="./#works">Where it stands</a>
+      <a class="optional" href="./#who">Who we are</a>
+      <a class="roomy" href="build.html"><span class="long">For builders</span><span class="short">Builders</span></a>
+    </nav>
   </header>
 
-  <main id="main" tabindex="-1" class="wrap doc">
-    <h1>You're confirmed.</h1>
-    <p>Thanks. Watch your inbox for a short welcome note. We'll write when the Gloki beta opens and when there's real news.</p>
-    <p><a class="button" href="./">Back to the homepage</a></p>
+  <main id="main" tabindex="-1" class="wrap doc doc--welcome">
+    <h1>You're on the waitlist.</h1>
+    <p class="lead">Your email is confirmed. Thank you for joining.</p>
+
+    <h2 id="next">What happens next</h2>
+    <dl class="rows">
+      <div><dt>Now</dt><dd>A short welcome note is on its way to your inbox.</dd></div>
+      <div><dt>Before it opens</dt><dd>The beta is in test and not open yet. It opens after the project's two leads have tested it on their own node.</dd></div>
+      <div><dt>When it opens</dt><dd>We will write to you. We also write when there is real news, and for nothing else.</dd></div>
+    </dl>
+
+    <h2 id="vouch">Who could vouch for you?</h2>
+    <div class="vouch">
+      <figure class="scene">
+        <svg viewBox="-2 -1 96 104" role="img" aria-labelledby="vouch-t"><title id="vouch-t">Picture: you, in blue, with four people drawn in outline around you.</title><g aria-hidden="true"><use href="#s-planned" class="out" x="8" y="1" width="20" height="40"/><use href="#s-planned" class="out" x="64" y="1" width="20" height="40"/><use href="#person" class="p-blue" x="36" y="31" width="20" height="40"/><use href="#s-planned" class="out" x="8" y="61" width="20" height="40"/><use href="#s-planned" class="out" x="64" y="61" width="20" height="40"/></g></svg>
+      </figure>
+      <div>
+        <p>The aim is that you get in when four people who know you vouch for you: they confirm you are a real person. In the test version today, you ask someone who is already verified.</p>
+        <p>Think of four people who know you. You can send them this address now.</p>
+      </div>
+    </div>
+    <p class="copyline"><a href="https://globaldemocracyinitiative.org/">globaldemocracyinitiative.org</a></p>
+    <p class="sharelinks"><a href="mailto:?subject=Global%20Democracy%20Initiative&amp;body=I%20joined%20the%20waitlist%20for%20Gloki%2C%20from%20the%20Global%20Democracy%20Initiative.%20Have%20a%20look%3A%20https%3A%2F%2Fglobaldemocracyinitiative.org%2F">Send it by email</a> <a href="https://wa.me/?text=I%20joined%20the%20waitlist%20for%20Gloki%2C%20from%20the%20Global%20Democracy%20Initiative.%20Have%20a%20look%3A%20https%3A%2F%2Fglobaldemocracyinitiative.org%2F" rel="noopener">Send it on WhatsApp</a></p>
+
+    <h2 id="read">While you wait</h2>
+    <ul class="onward">
+      <li><a href="vision.html">Read the aim in full</a></li>
+      <li><a href="./#works">See where it stands today</a></li>
+      <li><a href="build.html">Read how it works, for builders</a></li>
+    </ul>
+
+    <p class="aim-line">There will be no global democracy without technology.</p>
   </main>
 
+  <div class="crowd-band" aria-hidden="true"></div>
   <footer class="foot">
     <div class="wrap">
-      <p>© 2026 Young World Federalists, Inc. The Global Democracy Initiative is a project of the Young World Federalists.</p>
-      <div class="foot-row"><span class="foot-links"><a href="./">Home</a> <a href="build.html">For builders</a> <a href="imprint.html">Imprint</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/young-world-federalists/gloki-engage">GitHub</a></span></div>
+      <p>No analytics or ad trackers on this site. The waitlist runs on Brevo. Gloki is built on Ouri Poupko's open-source node. GDI is a project of Young World Federalists, Inc.</p>
+      <div class="foot-row"><span>© 2026 Young World Federalists, Inc.</span><span class="foot-links"><a href="./">Home</a> <a href="./#aim">The aim</a> <a href="vision.html">The aim in full</a> <a href="./#works">Where it stands</a> <a href="./#who">Who we are</a> <a href="build.html">For builders</a> <a href="https://opencollective.com/gloki">Support the work</a> <a href="mailto:hello@globaldemocracyinitiative.org">Email us</a> <a href="imprint.html">Imprint</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/young-world-federalists/gloki-engage">GitHub</a></span></div>
     </div>
   </footer>
 </body>

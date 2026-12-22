@@ -3,30 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Global Democracy Initiative: one real person, one vote</title>
-  <meta name="description" content="There will be no global democracy without technology. The Global Democracy Initiative is building Gloki: one identity per person, vouched for by people who know you, on a network its members carry. In test now. Join the waitlist.">
-  <meta property="og:title" content="Global Democracy Initiative">
-  <meta property="og:description" content="We are building the part every democracy app is missing: one real person, one vote, on a network its members carry.">
+  <title>Global Democracy Initiative: an equal say for every person</title>
+  <meta name="description" content="We aim for every person to have an equal say in problems no country can solve alone. In test, not open yet: confirming each member is a real person.">
+  <link rel="canonical" href="https://globaldemocracyinitiative.org/">
+  <meta property="og:site_name" content="Global Democracy Initiative">
+  <meta property="og:title" content="Global Democracy Initiative: an equal say for every person">
+  <meta property="og:description" content="We aim for every person to have an equal say in problems no country can solve alone. In test, not open yet: confirming each member is a real person.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://globaldemocracyinitiative.org/">
-  <meta property="og:image" content="https://globaldemocracyinitiative.org/assets/og-image.png">
+  <meta property="og:image" content="https://globaldemocracyinitiative.org/assets/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="There will be no global democracy without technology. Rows of people; a newcomer joins between four people who vouch for them.">
+  <meta property="og:image:alt" content="There will be no global democracy without technology. Rows of people. In the middle, a newcomer in blue is linked to four people around them.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Global Democracy Initiative: an equal say for every person">
+  <meta name="twitter:description" content="We aim for every person to have an equal say in problems no country can solve alone. In test, not open yet: confirming each member is a real person.">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/gdi-icon-16.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/Jost-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/AtkinsonHyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Global Democracy Initiative","alternateName":"GDI","url":"https://globaldemocracyinitiative.org/","inLanguage":"en","publisher":{"@type":"Organization","name":"Young World Federalists, Inc.","url":"https://www.ywf.world/"}}
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="person" viewBox="0 0 20 40">
-        <circle cx="10" cy="5.2" r="4.6"/>
-        <path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/>
+        <circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/>
       </symbol>
-      <clipPath id="lower-half"><rect x="0" y="21" width="20" height="20"/></clipPath>
+      <!-- Status figures: one definition each, used wherever a status is shown. They take the colour of the text
+           around them (currentColor). The outline is drawn inside the silhouette, so every state has the same shape. -->
+      <clipPath id="person-in"><circle cx="10" cy="5.2" r="4.6"/><path d="M4.6 11.2H15.4Q17.4 11.2 17.6 13.4L18.6 25H15.8L15 17V39.2H10.9V27.5H9.1V39.2H5V17L4.2 25H1.4L2.4 13.4Q2.6 11.2 4.6 11.2Z"/></clipPath>
+      <clipPath id="left-half"><rect x="-1" y="-1" width="11" height="42"/></clipPath>
+      <symbol id="s-live" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="currentColor"/></symbol>
+      <symbol id="s-test" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/><use href="#person" width="20" height="40" fill="currentColor" clip-path="url(#left-half)"/></symbol>
+      <symbol id="s-planned" viewBox="0 0 20 40"><use href="#person" width="20" height="40" fill="none" stroke="currentColor" stroke-width="3" clip-path="url(#person-in)"/></symbol>
+      <!-- The dashed figure keeps the outer edge of the others and leaves out the slits between arms, body and
+           legs: two dashed lines side by side break into specks at 12px. The right half is the left half mirrored. -->
+      <symbol id="s-research" viewBox="0 0 20 40"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="5.2" r="3.75" stroke-dasharray="3.5 2.39" stroke-dashoffset="1.75"/><path stroke-dasharray="3.2 2.4" stroke-dashoffset="1.6" d="M10 12.05H4.6Q3.4 12.05 3.25 13.5L2.33 24.15H5.85V38.35H9.1"/><path stroke-dasharray="3.2 2.4" stroke-dashoffset="1.6" d="M10 12.05H15.4Q16.6 12.05 16.75 13.5L17.67 24.15H14.15V38.35H10.9"/></g></symbol>
+      <!-- Crowds for the path: five figures in one state. -->
+      <symbol id="five-planned" viewBox="0 0 120 48"><use href="#s-planned" x="2" y="6" width="20" height="40"/><use href="#s-planned" x="26" y="6" width="20" height="40"/><use href="#s-planned" x="50" y="6" width="20" height="40"/><use href="#s-planned" x="74" y="6" width="20" height="40"/><use href="#s-planned" x="98" y="6" width="20" height="40"/></symbol>
+      <symbol id="five-aim" viewBox="0 0 120 48"><use href="#s-research" x="2" y="6" width="20" height="40"/><use href="#s-research" x="26" y="6" width="20" height="40"/><use href="#s-research" x="50" y="6" width="20" height="40"/><use href="#s-research" x="74" y="6" width="20" height="40"/><use href="#s-research" x="98" y="6" width="20" height="40"/></symbol>
+      <!-- Rows of people: thirteen for the hero, eight for the ways to take part. -->
+      <g id="row13"><use href="#person" class="p-ink" x="2" width="20" height="40"/><use href="#person" class="p-ink" x="26" width="20" height="40"/><use href="#person" class="p-ink" x="50" width="20" height="40"/><use href="#person" class="p-ink" x="74" width="20" height="40"/><use href="#person" class="p-ink" x="98" width="20" height="40"/><use href="#person" class="p-ink" x="122" width="20" height="40"/><use href="#person" class="p-ink" x="146" width="20" height="40"/><use href="#person" class="p-ink" x="170" width="20" height="40"/><use href="#person" class="p-ink" x="194" width="20" height="40"/><use href="#person" class="p-ink" x="218" width="20" height="40"/><use href="#person" class="p-ink" x="242" width="20" height="40"/><use href="#person" class="p-ink" x="266" width="20" height="40"/><use href="#person" class="p-ink" x="290" width="20" height="40"/></g>
+      <g id="row8"><use href="#person" x="0" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/><use href="#person" x="72" width="20" height="40"/><use href="#person" x="96" width="20" height="40"/><use href="#person" x="120" width="20" height="40"/><use href="#person" x="144" width="20" height="40"/><use href="#person" x="168" width="20" height="40"/></g>
       <!-- Object icons: 24 unit box, 2 unit ink stroke, no fill. Figures are people; these are things. -->
       <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.7 13.3 20 4M16.5 7.5l3 3M13.5 10.5l2.5 2.5"/></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="3"/><circle cx="18.5" cy="12" r="3"/><path d="M8.5 12h7"/></symbol>
@@ -44,19 +69,25 @@
       <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.5H11a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9.5"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15 10.5"/></symbol>
+      <symbol id="i-vote" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.2 14.6l2 2.1 3.6-4.4"/></symbol>
     </defs>
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- The header, the footer and the sprite above are the same on every page. On the other pages the in-page links
+       become ./#aim, ./#works, ./#who and ./#join, and aria-current="page" moves from the brand link to the link of
+       the page being read. On a phone the name is a two-line lockup, so the first screen says who is asking. -->
   <header class="wrap top">
-    <a class="brand" href="./" aria-label="Global Democracy Initiative, home">
+    <a class="brand" href="./" aria-label="Global Democracy Initiative, home" aria-current="page">
       <img src="assets/gdi-icon-32.svg" alt="" width="32" height="32">
-      <span class="long">Global Democracy Initiative</span><span class="short">GDI</span>
+      <span class="name">Global Democracy <span>Initiative</span></span>
     </a>
     <nav class="nav" aria-label="Site">
+      <a href="#aim">The aim</a>
       <a class="optional" href="#works">Where it stands</a>
-      <a href="build.html"><span class="long">For builders</span><span class="short">Builders</span></a>
+      <a class="optional" href="#who">Who we are</a>
+      <a class="roomy" href="build.html"><span class="long">For builders</span><span class="short">Builders</span></a>
       <a class="nav--join" href="#join">Join</a>
     </nav>
   </header>
@@ -65,13 +96,10 @@
     <section class="hero" aria-labelledby="h1">
       <div class="wrap hero-grid">
         <h1 id="h1">There will be no global democracy without technology.</h1>
-        <div class="promise">
-          <p>We are building the part every democracy app is missing: one real person, one vote, on a network its members carry.</p>
-          <p><strong>Gloki</strong> is the foundation we are building: one identity per person, vouched for by people who know you, with your own record that you control.</p>
-        </div>
+        <p class="promise">We want every person to have an equal say in the problems no country can solve alone. We are volunteers. Our app is the first step.</p>
 
         <figure class="crowd">
-          <svg viewBox="0 0 312 176" role="img" aria-labelledby="crowd-t">
+          <svg viewBox="3.4 8 305.2 152" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="crowd-t">
           <title id="crowd-t">Picture: rows of people. A newcomer joins the middle row, and four people around them turn blue and link to the newcomer.</title>
           <g aria-hidden="true">
           <line class="link-new" x1="149.3" y1="68.4" x2="137.9" y2="41.8"/>
@@ -116,9 +144,13 @@
           <use href="#person" class="p-ink" x="242" y="120" width="20" height="40"/>
           <use href="#person" class="p-ink" x="266" y="120" width="20" height="40"/>
           <use href="#person" class="p-ink" x="290" y="120" width="20" height="40"/>
+          <use href="#row13" x="312" y="8"/><use href="#row13" x="312" y="64"/><use href="#row13" x="312" y="120"/><use href="#row13" x="624" y="8"/><use href="#row13" x="624" y="64"/><use href="#row13" x="624" y="120"/>
           <g class="newcomer"><use href="#person" class="p-blue" x="146" y="64" width="20" height="40"/></g>
           </g></svg>
-          <figcaption>You'll get in when four people who know you vouch for you.</figcaption>
+          <figcaption>
+            <p class="cap">You'll get in when a verified member confirms you are a real person. The aim is four people who know you.</p>
+            <p class="today"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><span><strong>In test.</strong> Not open yet. <a href="#works">See where it stands</a></span></p>
+          </figcaption>
         </figure>
 
         <!-- Turnstile runs with appearance "interaction-only": it checks in the background and only shows its box when it
@@ -132,7 +164,7 @@
               <p class="sib-form-message-panel__text"><span class="sib-form-message-panel__inner-text">Something went wrong. Please try again, or write to <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</span></p>
             </div>
             <div id="success-message" class="sib-form-message-panel" role="status" tabindex="-1">
-              <p class="sib-form-message-panel__text"><span class="sib-form-message-panel__inner-text">Almost there. Check your inbox and click the link to confirm your place.</span></p>
+              <p class="sib-form-message-panel__text"><span class="sib-form-message-panel__inner-text"><strong>You are not on the list yet.</strong> We sent you an email. Open it and click the link to confirm your place. If no email comes, look in Spam or Promotions, or write to <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</span></p>
             </div>
             <div id="sib-container">
               <form id="sib-form" class="form" method="POST" action="https://a3e077e0.sibforms.com/serve/MUIFAHUj4finWtsnLObP3pkpRh8_iB7MLImmhGbLzT-9oHu40hodT5lJJ8-zigrAClrLqWwdv5RCE5VEL-V17qafPsP8lfJ00f_4-94QS_M6yu6FaL7ew_bomNpKA7_u4tkkBDMVANeqkhCreuYL0bNEY0xURuMP9MGEB2Egu2xSsr7R1SBARiCLPXFx4cyplnql6Pt05QwLYhleeg==" data-type="subscription">
@@ -171,7 +203,7 @@
                 </div>
                 <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <input type="hidden" name="locale" value="en">
-                <p class="fine">We'll send one email to confirm. No spam, and you can leave any time. Your email stays with the Young World Federalists, and Brevo sends our emails. <a href="privacy.html">Privacy</a></p>
+                <p class="fine">We'll send one email to confirm. After that we write only about this project, for example when the beta opens. No spam, and you can leave any time. Your email stays with the Young World Federalists, and Brevo sends our emails. <a href="privacy.html">Privacy</a></p>
               </form>
             </div>
           </div>
@@ -185,48 +217,152 @@
         <div class="story-grid">
         <div class="prose">
         <p class="lead">A vote only counts if it comes from one real person. Online, one person can make a hundred accounts.</p>
-        <svg class="count" viewBox="0 0 260 44" role="img" aria-labelledby="count-t"><title id="count-t">One real person, and a row of fake accounts made by the same person.</title><g aria-hidden="true"><use href="#person" class="p-ink" x="1" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="21" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="41" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="61" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="81" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="101" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="121" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="141" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="161" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="181" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="201" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="221" y="2" width="18" height="36"/><use href="#person" class="p-fake" x="241" y="2" width="18" height="36"/></g></svg>
+        <!-- The picture draws what the sentence says: one real person, then one hundred copies. Change them together. -->
+        <svg class="count" viewBox="0.7 0 321.6 92" role="img" aria-labelledby="count-t"><title id="count-t">One real person, and a hundred fake accounts made by the same person.</title><g aria-hidden="true"><use href="#person" class="p-ink" width="10" height="20"/><g id="fake25" class="p-fake"><use href="#person" x="24" width="10" height="20"/><use href="#person" x="36" width="10" height="20"/><use href="#person" x="48" width="10" height="20"/><use href="#person" x="60" width="10" height="20"/><use href="#person" x="72" width="10" height="20"/><use href="#person" x="84" width="10" height="20"/><use href="#person" x="96" width="10" height="20"/><use href="#person" x="108" width="10" height="20"/><use href="#person" x="120" width="10" height="20"/><use href="#person" x="132" width="10" height="20"/><use href="#person" x="144" width="10" height="20"/><use href="#person" x="156" width="10" height="20"/><use href="#person" x="168" width="10" height="20"/><use href="#person" x="180" width="10" height="20"/><use href="#person" x="192" width="10" height="20"/><use href="#person" x="204" width="10" height="20"/><use href="#person" x="216" width="10" height="20"/><use href="#person" x="228" width="10" height="20"/><use href="#person" x="240" width="10" height="20"/><use href="#person" x="252" width="10" height="20"/><use href="#person" x="264" width="10" height="20"/><use href="#person" x="276" width="10" height="20"/><use href="#person" x="288" width="10" height="20"/><use href="#person" x="300" width="10" height="20"/><use href="#person" x="312" width="10" height="20"/></g><use href="#fake25" y="24"/><use href="#fake25" y="48"/><use href="#fake25" y="72"/></g></svg>
         <p>Other online tools check who you are with one of these:</p>
         <!-- [checked: C] Decidim docs; world.org/orb; freedomtool.org; Proof of Humanity FAQ -->
-        <ul class="checks">
+        <ul class="checks" role="list">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>An email address</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>A phone number</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>An iris scan</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-passport"/></svg>A passport</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coin"/></svg>A crypto deposit</li>
         </ul>
-        <p>Across borders, none of these works for everyone.</p>
-        <p class="lead"><strong>So we are building the good version, starting from people.</strong></p>
+        <p>Across borders, none of these works for everyone. <a href="build.html#who-counts">How other tools decide who counts</a>.</p>
         </div>
         <img class="globe" src="assets/dither-globe.png" alt="" width="240" height="240" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
 
+    <!-- The aim. The words are the approved copy of 21 Dec 2026 (the owner's yes); the same words open vision.html.
+         Status words under a step only repeat the status board (step 1, vouching: In test; step 2, voting: Planned).
+         A step the board does not cover says "The aim" with the dotted figure: it is not a status. Steps 3 and 4 also
+         say "The aim:" in their text, so a cropped picture of one step is still true. When a board row changes,
+         change this too. -->
+    <section class="aim" id="aim" aria-labelledby="aim-h">
+      <div class="band">
+        <div class="wrap">
+          <h2 id="aim-h">Democracy that reaches as far as the problems do</h2>
+          <p class="lead">A warming climate and unsafe AI do not stop at any border. Our aim is that people in every country can discuss problems like these and vote on them, one person, one vote.</p>
+        </div>
+        <!-- A crowd, not a chart: the figures have no unit and count nothing. The five in blue are the hero's five. -->
+        <svg class="everyone" aria-hidden="true" focusable="false"><defs><pattern id="all" x="-7" y="5" width="12" height="28" patternUnits="userSpaceOnUse"><use href="#person" width="10" height="20" fill="currentColor"/></pattern></defs>
+          <svg x="50%" overflow="visible"><g class="scale"><rect x="-2400" y="0" width="4800" height="400" fill="url(#all)"/><path class="cover" d="M-20 32h12v23h-12zM4 32h12v23h-12zM-8 60h12v23h-12zM-20 88h12v23h-12zM4 88h12v23h-12z"/><path class="link-far" d="M-10 48-5 64M6 48 0 64M-10 94-5 78M6 94 0 78"/><g class="five"><use href="#person" x="-19" y="33" width="10" height="20"/><use href="#person" x="5" y="33" width="10" height="20"/><use href="#person" x="-7" y="61" width="10" height="20"/><use href="#person" x="-19" y="89" width="10" height="20"/><use href="#person" x="5" y="89" width="10" height="20"/></g></g></svg>
+        </svg>
+      </div>
+      <div class="wrap path-wrap">
+        <h2 id="path-h">The road from here</h2>
+        <p class="lead">This is a long road and most of it is not built. The <a href="#works">status board below</a> says what works today.</p>
+        <ol class="path" role="list">
+          <li>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><path class="link-arc" d="M58 4C52 -16 20 -16 12 4M59 4C55 -5 41 -5 36 4M61 4C65 -5 79 -5 84 4M62 4C68 -16 100 -16 108 4"/><use href="#s-test" x="2" y="6" width="20" height="40"/><use href="#s-test" x="26" y="6" width="20" height="40"/><use href="#s-test" x="50" y="6" width="20" height="40"/><use href="#s-test" x="74" y="6" width="20" height="40"/><use href="#s-test" x="98" y="6" width="20" height="40"/></svg></div>
+            <div class="rung-text">
+              <h3>Step&nbsp;1. Real people</h3>
+              <p class="state"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg>In test <span class="here">We are here</span></p>
+              <p>A verified member confirms you are a real person. The aim is four people who know you. No ID papers, no face scans.</p>
+            </div>
+          </li>
+          <li>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg><svg viewBox="0 0 120 48"><use href="#five-planned"/></svg></div>
+            <div class="rung-text">
+              <h3>Step&nbsp;2. Communities that decide</h3>
+              <p class="state"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Planned</p>
+              <p>The plan: groups of members discuss a question, then each cast one secret vote. No vote counts as a decision <a href="#audit-rule">before an independent security audit</a>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
+            <div class="rung-text">
+              <h3>Step&nbsp;3. One question, many countries</h3>
+              <p class="state">The aim</p>
+              <p>The aim: members in many countries discuss one problem and vote together. The result is not a law, and nobody is forced to follow it.</p>
+            </div>
+          </li>
+          <li>
+            <div class="rung-crowd" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg><svg viewBox="0 0 120 48"><use href="#five-aim"/></svg></div>
+            <div class="rung-text">
+              <h3>Step&nbsp;4. A say for everyone</h3>
+              <p class="state">The aim</p>
+              <p>The aim: people everywhere can vote on shared problems, beside their own parliaments. A world parliament could use the same foundation, if countries create one.</p>
+            </div>
+          </li>
+        </ol>
+        <!-- The note about the pictures is not in the approved copy: it stays a placeholder until the owner says. -->
+        <p class="path-note">The pictures show the order of the steps, not real numbers.</p>
+        <p class="doors"><a class="more" href="vision.html">Read the full aim, and what we have not solved</a> <a class="more" href="#join">Join the waitlist</a></p>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="building">
       <div class="wrap">
         <h2 id="building">What we're building</h2>
-        <p class="lead">A world parliament, global citizens' assemblies, a worldwide vote: each one first needs a way to know that every voice is one real person, counted once, in any country.</p>
-        <ul class="builds">
+        <p class="lead"><strong>Gloki</strong> is the foundation we are building: one identity per person, vouched for by people who know you, with your own record that you control.</p>
+        <ul class="builds" role="list">
           <li>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>
-            <h3>One person, one vote</h3>
-            <p class="state">Vouching in test. Voting planned.</p>
-            <p>Four people who know you vouch for you: they confirm you are a real person. No ID papers, no face scans, nothing to buy.</p>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>One person, one vote</h3>
+            <p class="state"><span><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg>Vouching in test.</span> <span><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Voting planned.</span></p>
+            <p>Today one verified member confirms you are a real person. The aim is four people who know you. No ID papers, no face scans, nothing to buy. <span class="notyet">Not solved yet:</span> vouching shows a person is real, not that they have only one account.</p>
           </li>
           <li>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-record"/></svg>
-            <h3>Your own record</h3>
-            <p class="state">Planned</p>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-record"/></svg>Your own record</h3>
+            <p class="state"><span><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Planned</span></p>
             <p>A record for each person, which they control and no company does.</p>
           </li>
           <li>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg>
-            <h3>A network run by its members</h3>
-            <p class="state">Planned</p>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg>A network run by its members</h3>
+            <p class="state"><span><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Planned</span></p>
             <p>A node is a small server that keeps a copy of the network. Members will run the nodes, not one company.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ways">
+      <div class="wrap">
+        <h2 id="ways">Three ways to take part</h2>
+        <!-- The sign-up choice "Carry the network" submits the value "Contribute a node" (Brevo's list uses it). -->
+        <ul class="waylist" role="list">
+          <li>
+            <svg class="kind kind--member" viewBox="1.4 0 185.2 40" aria-hidden="true"><use href="#row8"/></svg>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>Solve global issues</h3>
+            <p>For world federalists, academics and anyone who wants a say in problems no single country can solve.</p>
+            <p class="doors"><a class="more" href="#join" data-way="Solve global issues">Join as a member</a></p>
+          </li>
+          <li>
+            <svg class="kind kind--builder" viewBox="1.4 0 185.2 40" aria-hidden="true"><use href="#row8"/></svg>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg>Build digital democracy</h3>
+            <p>For civic tech teams, people building democracy apps and researchers who run assemblies.</p>
+            <p class="doors"><a class="more" href="#join" data-way="Build digital democracy">Join as a builder</a> <a class="more" href="build.html">How it works and what is open</a></p>
+          </li>
+          <li>
+            <svg class="kind kind--carrier" viewBox="1.4 0 185.2 40" aria-hidden="true"><use href="#row8"/></svg>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg>Carry the network</h3>
+            <p>For people with a server, a spare computer or a Raspberry Pi. We are not asking members to host yet, so we record your interest.</p>
+            <p class="doors"><a class="more" href="#join" data-way="Contribute a node">Register interest</a> <a class="more" href="build.html#host">What hosting a node involves</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="beta" aria-labelledby="beta-h">
+      <div class="wrap">
+        <h2 id="beta-h">The beta</h2>
+        <p class="lead">The beta is the first group of people on Gloki.</p>
+        <ol class="steps" role="list">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><strong>Make a passkey</strong><span>A key kept inside your phone or computer.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><strong>Get vouched for</strong><span>Today one verified member vouches for you: they confirm you are a real person. The aim is four people who know you.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-forum"/></svg><strong>Post in the forum</strong><span>One forum, shared by everyone.</span></li>
+        </ol>
+        <div class="beta-grid">
+          <ul class="facts" role="list">
+            <li><strong>Who it is for:</strong> world citizens, starting with world federalists and others who already work across borders. Anyone can join the waitlist.</li>
+            <li><strong>Who vouches first:</strong> the first few members vouch for each other, starting with the two of us.</li>
+            <li><strong>When it opens:</strong> after the two of us have tested it on our own node. We will write to everyone on the waitlist then.</li>
+          </ul>
+          <p class="warn"><strong>Before you join.</strong> The beta runs on a node hosted by the Young World Federalists, on a rented server in Germany. Until encryption is built, the project team can see your data.</p>
+        </div>
+        <p class="doors"><a class="more" href="#join">Join the waitlist</a></p>
       </div>
     </section>
 
@@ -235,107 +371,68 @@
         <h2 id="works-h">True today, and still being built</h2>
         <p class="sub">Only the rows marked Live work today. We change this board when something changes.</p>
         <p class="updated">Last updated: 27 November 2026.</p>
-        <ul class="legend" aria-label="What the figures mean">
+        <ul class="legend" role="list" aria-label="What the figures mean">
           <li class="legend-h" aria-hidden="true">Key:</li>
-          <li><svg class="glyph g-solid" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Live</li>
-          <li><svg class="glyph g-half" viewBox="0 0 20 40" aria-hidden="true"><use class="o" href="#person"/><g clip-path="url(#lower-half)"><use class="f" href="#person"/></g></svg>In test</li>
-          <li><svg class="glyph g-out" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Planned</li>
-          <li><svg class="glyph g-dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Research</li>
+          <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-live"/></svg>Live</li>
+          <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg>In test</li>
+          <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg>Planned</li>
+          <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg>Research</li>
         </ul>
+        <p class="legend-note">In test means the two of us are trying it on our own node. It is not open yet.</p>
 
-        <!-- Rows wait on Ouri's sign-off (docs/positioning-gdi.md §5). Do not upgrade a status without it. -->
+        <!-- Rows wait on Ouri's sign-off (docs/positioning-gdi.md §5). Do not upgrade a status without it.
+             One figure stands beside each row, so a row keeps its status when it is read or quoted alone.
+             The path in the aim section repeats two of these statuses: change both together. -->
         <div class="groups">
+          <div class="groups-col">
           <div class="group group--live">
-            <h3><svg class="glyph g-solid" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Live</h3>
-            <ul>
-              <li><strong>A node developers can run on their own computer or server.</strong> For building and testing apps. It is early software and has not had a security audit. <a href="build.html#node">How the node works</a>.</li>
+            <h3 id="st-live">Live</h3>
+            <ul role="list" aria-labelledby="st-live">
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-live"/></svg><div><strong>A node developers can run on their own computer or server.</strong> For building and testing apps. It is early software and has not had a security audit. <a href="build.html#node">How the node works</a>.</div></li>
             </ul>
+          </div>
+          <div class="rule-box" id="audit-rule">
+            <h3>A rule we keep today</h3>
+            <p><strong>There will be no binding vote on this network before an independent security audit.</strong> A binding vote is any vote whose result we present as a decision of the members. We will publish the full audit report, including any problems not yet fixed.</p>
           </div>
           <div class="group group--test">
-            <h3><svg class="glyph g-half" viewBox="0 0 20 40" aria-hidden="true"><use class="o" href="#person"/><g clip-path="url(#lower-half)"><use class="f" href="#person"/></g></svg>In test</h3>
-            <ul>
-              <li><strong>Sign-up with a passkey, three kinds of account, one shared forum.</strong> A passkey is a key kept inside your phone or computer. There is no password.</li>
-              <li><strong>Nobody else can act as you.</strong> Your passkey signs what you do, and other servers check it. <span class="notyet">Not yet:</span> the server that hosts you can still do what you let an app do without asking.</li>
-              <li><strong>Getting verified by people who know you.</strong> Today you ask someone who is already verified. The aim is four people who know you. The network does not check that yet.</li>
-              <li><strong>Joining a community.</strong> Works in the test version. It is not easy to use yet.</li>
+            <h3 id="st-test">In test</h3>
+            <ul role="list" aria-labelledby="st-test">
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><div><strong>Sign-up with a passkey, three kinds of account, one shared forum.</strong> A passkey is a key kept inside your phone or computer. There is no password.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><div><strong>Nobody else can act as you.</strong> Your passkey signs what you do, and other servers check it. <span class="notyet">Not yet:</span> the server that hosts you can still do what you let an app do without asking.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><div><strong>Getting verified by people who know you.</strong> Today you ask someone who is already verified. The aim is four people who know you. The network does not check that yet.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-test"/></svg><div><strong>Joining a community.</strong> Works in the test version. It is not easy to use yet.</div></li>
             </ul>
           </div>
+          </div>
+          <div class="groups-col">
           <div class="group group--planned">
-            <h3><svg class="glyph g-out" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Planned</h3>
-            <ul>
-              <li><strong>Your own record, which you control.</strong> For now, records are kept on our servers.</li>
-              <li><strong>Nodes hosted by members.</strong> Today we host the node ourselves.</li>
-              <li><strong>Servers store your data without reading it.</strong> <span class="notyet">Not yet:</span> today whoever runs your server can read your data. <a href="build.html#gaps">The known gaps</a>.</li>
-              <li><strong>Nobody can quietly rewrite the record.</strong> Copies will be kept by many members, so a change gets caught.</li>
-              <li><strong>Nobody can read your ballot.</strong> Voting is not part of the beta.</li>
-              <li><strong>You can leave and take your identity with you.</strong></li>
-              <li><strong>Losing your phone doesn't lose your vote.</strong> People you trust will help you back in.</li>
+            <h3 id="st-planned">Planned</h3>
+            <ul role="list" aria-labelledby="st-planned">
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>Your own record, which you control.</strong> For now, records are kept on our servers.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>Nodes hosted by members.</strong> Today we host the node ourselves.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>Servers store your data without reading it.</strong> <span class="notyet">Not yet:</span> today whoever runs your server can read your data. <a href="build.html#gaps">The known gaps</a>.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>Nobody can quietly rewrite the record.</strong> Copies will be kept by many members, so a change gets caught.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>Nobody can read your ballot.</strong> Voting is not part of the beta.</div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>You can leave and take your identity with you.</strong></div></li>
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-planned"/></svg><div><strong>Losing your phone doesn't lose your vote.</strong> People you trust will help you back in.</div></li>
             </ul>
           </div>
           <div class="group group--research">
-            <h3><svg class="glyph g-dot" viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>Research</h3>
-            <ul>
-              <li><strong>Messages over radio where there is no internet.</strong> We are still finding out if it can work.</li>
+            <h3 id="st-research">Research</h3>
+            <ul role="list" aria-labelledby="st-research">
+              <li><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg><div><strong>Messages over radio where there is no internet.</strong> We are still finding out if it can work.</div></li>
             </ul>
           </div>
-          <div class="rule-box">
-            <h3>A rule we keep today</h3>
-            <p><strong>There will be no binding vote on this network before an independent security audit.</strong> A binding vote is any vote whose result we present as a decision of the members. We will publish the full audit report, including any problems not yet fixed.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="beta" aria-labelledby="beta-h">
+    <section class="section" id="who" aria-labelledby="who-h">
       <div class="wrap">
-        <h2 id="beta-h">The beta</h2>
-        <p class="lead">The beta is the first group of people on Gloki. It is <strong>free</strong>: nothing to pay, no tokens.</p>
-        <ol class="steps">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><strong>Make a passkey</strong><span>A key kept inside your phone or computer.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><strong>Get vouched for</strong><span>By four people who know you.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-forum"/></svg><strong>Post in the forum</strong><span>One forum, shared by everyone.</span></li>
-        </ol>
-        <p>Discussing and voting together come later.</p>
-        <ul class="facts">
-          <li><strong>Who it is for:</strong> world citizens, starting with world federalists and others who already work across borders. Anyone can join the waitlist.</li>
-          <li><strong>Who vouches first:</strong> the first few members vouch for each other, starting with the two of us.</li>
-          <li><strong>When it opens:</strong> after the two of us have tested it on our own node. We will write to everyone on the waitlist then.</li>
-        </ul>
-        <p class="warn"><strong>Before you join.</strong> The beta runs on a node hosted by the Young World Federalists, on a rented server in Germany. Until encryption is built, the project team can see your data.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="ways">
-      <div class="wrap">
-        <h2 id="ways">Three ways to take part</h2>
-        <ul class="waylist">
-          <li>
-            <div class="way-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><svg class="kind kind--member" viewBox="0 0 68 40" aria-hidden="true"><use href="#person" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/></svg></div>
-            <h3>Solve global issues</h3>
-            <p>For world federalists, academics and anyone who wants a say in problems no single country can solve.</p>
-            <a class="more" href="#join" data-way="Solve global issues">Join as a member</a>
-          </li>
-          <li>
-            <div class="way-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg><svg class="kind kind--builder" viewBox="0 0 68 40" aria-hidden="true"><use href="#person" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/></svg></div>
-            <h3>Build digital democracy</h3>
-            <p>For civic tech teams, people building democracy apps and researchers who run assemblies.</p>
-            <a class="more" href="build.html">How it works and what is open</a>
-          </li>
-          <li>
-            <div class="way-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-node"/></svg><svg class="kind kind--carrier" viewBox="0 0 68 40" aria-hidden="true"><use href="#person" width="20" height="40"/><use href="#person" x="24" width="20" height="40"/><use href="#person" x="48" width="20" height="40"/></svg></div>
-            <h3>Carry the network</h3>
-            <p>For people with a server, a spare computer or a Raspberry Pi. We are not asking members to host yet, so we record your interest.</p>
-            <a class="more" href="#join" data-way="Contribute a node">Register interest</a>
-          </li>
-        </ul>
-        <p><strong>Support the work:</strong> give through <a href="https://opencollective.com/gloki">our Open Collective page</a>, where every expense is public. Funders can also write to <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="who">
-      <div class="wrap">
-        <h2 id="who">Who we are</h2>
-        <ul class="people">
+        <h2 id="who-h">Who we are</h2>
+        <ul class="people" role="list">
           <li class="person">
             <svg viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>
             <div><h3>Eston McKeague</h3><p>Co-leads the project. Looks after the product, the community and this site. President of the Young World Federalists.</p></div>
@@ -345,12 +442,16 @@
             <div><h3>Ouri Poupko</h3><p>Co-leads the project and builds Gloki. He wrote the node it runs on, and <a href="build.html#research">the research behind it</a>.</p></div>
           </li>
         </ul>
-        <p>We are two volunteers who lead this together, and for now the two of us make the decisions. Builders who join are welcome in that discussion.</p>
+        <ul class="facts facts--who" role="list">
+          <li><strong>Who decides:</strong> We are two volunteers who lead this together, and for now the two of us make the decisions. Builders who join are welcome in that discussion.</li>
+          <li><strong>Legal home:</strong> GDI is a project of <a href="https://www.ywf.world/">Young World Federalists, Inc.</a>, <a href="imprint.html">a nonprofit registered in the United States</a>. It is GDI's legal and financial home.</li>
+          <li><strong>Support the work:</strong> give through <a href="https://opencollective.com/gloki">our Open Collective page</a>, where every expense is public. Funders can also write to <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</li>
+        </ul>
         <h3 class="tier" id="advisors">Advisors</h3>
-        <ul class="people people--advisors" aria-labelledby="advisors">
+        <ul class="people people--advisors" role="list" aria-labelledby="advisors">
           <li class="person">
             <svg viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>
-            <div><h4>Dr. Gery Colombo</h4><p>Founded GloCo.ch, a Swiss association for global direct democracy, and started GDI in 2021. Co-author of <a href="assets/papers/gloki-white-paper-2024.pdf">the 2024 white paper</a>.</p></div>
+            <div><h4>Dr. Gery Colombo</h4><p>Founded GloCo.ch, a Swiss association for global direct democracy. Initiated GDI, which began in 2021 as a coalition of organisations, and coordinated it. Co-author of <a href="#history">the 2024 white paper</a>.</p></div>
           </li>
           <li class="person">
             <svg viewBox="0 0 20 40" aria-hidden="true"><use href="#person"/></svg>
@@ -361,30 +462,50 @@
             <div><h4>Lucy Koechlin</h4><p>Researches political transformation and teaches on politics and governance. With GloCo.ch from the start, and on the board of the Swiss Foundation for Direct Democracy.</p></div>
           </li>
         </ul>
-        <p>GDI is a project of <a href="https://www.ywf.world/">Young World Federalists, Inc.</a>, a nonprofit registered in the United States. It is GDI's legal and financial home.</p>
-        <p><a class="button" href="#join">Join the waitlist</a></p>
+        <!-- Where this comes from: GDI's own history as three dated entries, then Ouri's research as a separate entry.
+             The two are different strands; do not date the research into GDI's row or call the papers GDI's. -->
+        <h3 class="tier" id="history">Where this comes from</h3>
+        <div class="origin">
+          <ol class="lineage" role="list" aria-labelledby="history">
+            <li>
+              <h4>2021</h4>
+              <p>GDI began as a coalition of organisations working toward global democracy. That coalition is no longer active. Its motto still holds: “Assume global responsibility.”</p>
+              <p class="papers"><a href="assets/papers/gdi-concept-2021.pdf">The 2021 concept</a> <span class="nowrap">(PDF, 579 KB)</span></p>
+            </li>
+            <li>
+              <h4>2024</h4>
+              <p>We published a white paper, <cite>Gloki: Global Digital Voter Identity</cite>. Some of its ideas have changed as we built it. The paper describes some things the app does not do. Where the paper and this page differ, this page tells you what is true now.</p>
+              <p class="papers"><a href="assets/papers/gloki-white-paper-2024.pdf">The 2024 white paper</a> <span class="nowrap">(PDF, 525 KB)</span></p>
+            </li>
+            <li>
+              <h4>2026</h4>
+              <p>The beta now tests vouching by people who know you.</p>
+              <p class="papers"><a href="#works">Where it stands</a></p>
+            </li>
+          </ol>
+          <div class="lineage-research">
+            <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-record"/></svg>The research</h4>
+            <p>Ouri's papers, all with Ehud Shapiro and colleagues.</p>
+            <p class="papers"><a href="build.html#research">The research behind the node</a></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-label="Where this comes from">
+    <section class="section closing" aria-labelledby="closing-h">
       <div class="wrap">
-        <details class="history">
-          <summary>GDI began in 2021. Read where this comes from.<svg class="toggle" viewBox="0 0 20 20" aria-hidden="true"><path class="h" d="M3 10H17"/><path class="v" d="M10 3V17"/></svg></summary>
-          <div class="inner prose">
-            <p>GDI began in 2021 as a coalition of organisations working toward global democracy. That coalition is no longer active. Its motto still holds: “Assume global responsibility.”</p>
-            <p>In 2024 we published a white paper, <cite>Gloki: Global Digital Voter Identity</cite>. Some of its ideas have changed as we built it. The paper describes some things the app does not do, and the beta now tests vouching by people who know you. Where the paper and this page differ, this page tells you what is true now.</p>
-            <p class="papers">Read <a href="assets/papers/gdi-concept-2021.pdf">the 2021 concept</a> and <a href="assets/papers/gloki-white-paper-2024.pdf">the 2024 white paper</a> (PDF).</p>
-          </div>
-        </details>
+        <h2 id="closing-h">We start with a small group. Join the waitlist to take part.</h2>
+        <p><a class="button" href="#join">Join the waitlist</a></p>
       </div>
     </section>
   </main>
 
   <div class="crowd-band" aria-hidden="true"></div>
+  <!-- On the other pages the footer starts with a Home link, and the three in-page links become ./#aim, ./#works, ./#who. -->
   <footer class="foot">
     <div class="wrap">
-      <p>No analytics, no ad trackers. The waitlist runs on Brevo. Gloki is built on Ouri Poupko's open-source node. GDI is a project of Young World Federalists, Inc.</p>
-      <div class="foot-row"><span>© 2026 Young World Federalists, Inc.</span><span class="foot-links"><a href="build.html">For builders</a> <a href="imprint.html">Imprint</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/young-world-federalists/gloki-engage">GitHub</a></span></div>
+      <p>No analytics or ad trackers on this site. The waitlist runs on Brevo. Gloki is built on Ouri Poupko's open-source node. GDI is a project of Young World Federalists, Inc.</p>
+      <div class="foot-row"><span>© 2026 Young World Federalists, Inc.</span><span class="foot-links"><a href="#aim">The aim</a> <a href="vision.html">The aim in full</a> <a href="#works">Where it stands</a> <a href="#who">Who we are</a> <a href="build.html">For builders</a> <a href="https://opencollective.com/gloki">Support the work</a> <a href="mailto:hello@globaldemocracyinitiative.org">Email us</a> <a href="imprint.html">Imprint</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/young-world-federalists/gloki-engage">GitHub</a></span></div>
     </div>
   </footer>
 
@@ -397,6 +518,13 @@
         setTimeout(function () { document.getElementById('EMAIL').focus({ preventScroll: true }); }, 400);
       });
     });
+    // A link from another page can tick a choice too: ./?way=build#join, ./?way=node#join or ./?way=member#join.
+    (function () {
+      var m = /[?&]way=(build|node|member)(&|$)/.exec(location.search);
+      if (!m) return;
+      var box = document.querySelector('input[name="INTEREST[]"][value="' + { build: 'Build digital democracy', node: 'Contribute a node', member: 'Solve global issues' }[m[1]] + '"]');
+      if (box) box.checked = true;
+    })();
     // Brevo hides the form on success (AUTOHIDE) while focus is still on the button. Move focus to whichever
     // message panel it shows, so keyboard and screen reader users land on the result.
     if ('MutationObserver' in window) {
@@ -407,12 +535,22 @@
         }).observe(panel, { attributes: true, attributeFilter: ['class'] });
       });
     }
+    // When Brevo marks the email as wrong, say so to screen readers too. (The red border follows the same class.)
+    (function () {
+      var email = document.getElementById('EMAIL'), entry = email && email.closest('.form__entry');
+      if (!entry || !('MutationObserver' in window)) return;
+      new MutationObserver(function () {
+        if (entry.classList.contains('entry_errored')) email.setAttribute('aria-invalid', 'true');
+        else email.removeAttribute('aria-invalid');
+      }).observe(entry, { attributes: true, attributeFilter: ['class'] });
+    })();
   </script>
 
   <!-- Brevo form script and Cloudflare Turnstile, as Brevo's embed code sets them up. -->
   <script>
-    // Turnstile's full widget needs 300px; on narrow phones that pushes the form past the edge.
-    if (window.matchMedia('(max-width: 400px)').matches) {
+    // Turnstile's full widget needs 300px. The form has that from a 332px screen up (332 less two 16px gutters),
+    // so only narrower phones get the compact widget, which is taller (about 140px against 65px).
+    if (window.matchMedia('(max-width: 331px)').matches) {
       document.getElementById('sib-captcha').setAttribute('data-size', 'compact');
     }
     function handleCaptchaResponse() {
@@ -438,7 +576,71 @@
     };
     var AUTOHIDE = Boolean(1);
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+  <script>
+    // Submit guard. Until Brevo's script has taken over the form, pressing Join would post the form straight to
+    // Brevo with no spam-check token and take the visitor off the page. So hold that press, keep what was typed,
+    // and say what to do. Once Brevo's script is in and the page has finished loading, this does nothing, except
+    // when the browser says it is offline.
+    (function () {
+      var form = document.getElementById('sib-form');
+      if (!form) return;
+      var HELLO = 'hello@globaldemocracyinitiative.org';
+      var state = 'loading', note; // loading, loaded or failed: the state of Brevo's script
+      function settled() { return state === 'loaded' && document.readyState === 'complete'; }
+      function say() {
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'form-note';
+          note.setAttribute('role', 'status');
+          var send = form.querySelector('.send');
+          // Above the button: on a small phone the place under it is below the screen.
+          if (send) send.parentNode.insertBefore(note, send); else form.appendChild(note);
+        }
+        note.hidden = false;
+        if (navigator.onLine === false) note.textContent = 'You are offline. Your email is still here. Connect, then try again.';
+        else if (settled()) note.textContent = 'Ready now. Press the button again.';
+        else if (state !== 'failed') note.textContent = 'The form is still loading. Wait a moment, then try again.';
+        else {
+          // Brevo's script was blocked or did not arrive: offer a reload, and an email that carries what was typed.
+          var email = (form.elements.EMAIL || {}).value || '', ways = [];
+          form.querySelectorAll('input[name="INTEREST[]"]:checked').forEach(function (box) { ways.push(box.value); });
+          var body = 'Please add me to the waitlist.' + (email ? '\nMy email: ' + email : '') + (ways.length ? '\nI want to: ' + ways.join(', ') : '');
+          note.textContent = 'The form did not load. Reload the page and try again, or write to ';
+          var a = document.createElement('a');
+          a.href = 'mailto:' + HELLO + '?subject=' + encodeURIComponent('Join the waitlist') + '&body=' + encodeURIComponent(body);
+          a.textContent = HELLO;
+          note.appendChild(a);
+          note.appendChild(document.createTextNode('.'));
+        }
+      }
+      // Bring the note and the button into view together, so a press is seen to be answered.
+      function show() {
+        var button = form.querySelector('.send .button') || note;
+        var high = window.innerHeight || document.documentElement.clientHeight;
+        if (note.getBoundingClientRect().top < 0) note.scrollIntoView({ block: 'nearest' });
+        else if (button.getBoundingClientRect().bottom > high) button.scrollIntoView({ block: 'nearest' });
+      }
+      function hold(e) { e.preventDefault(); say(); show(); }
+      function refresh() { if (note && !note.hidden) say(); }
+      // Called by the load and error events of Brevo's script tag below.
+      window.gdiFormScript = function (ok) { state = ok ? 'loaded' : 'failed'; refresh(); };
+      // First in line: no script, or no network, so nothing may leave.
+      window.addEventListener('submit', function (e) {
+        if (e.target !== form) return;
+        if (state !== 'loaded') { e.stopImmediatePropagation(); hold(e); }
+        else if (note) note.hidden = true;
+      }, true);
+      // Last in line, and only while the page is still loading: Brevo's script is here but may not have attached
+      // to the form yet. If nothing took the press, the browser is about to post the form itself. Hold it.
+      window.addEventListener('submit', function (e) {
+        if (e.target === form && !e.defaultPrevented && !settled()) hold(e);
+      });
+      window.addEventListener('load', refresh);
+      window.addEventListener('online', refresh);
+      window.addEventListener('offline', refresh);
+    })();
+  </script>
+  <script defer src="https://sibforms.com/forms/end-form/build/main.js" onload="gdiFormScript(true)" onerror="gdiFormScript(false)"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

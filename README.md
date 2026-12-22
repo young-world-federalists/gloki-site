@@ -1,31 +1,67 @@
 # globaldemocracyinitiative.org
 
-The Global Democracy Initiative's site, built around Gloki, the foundation it is building: a home
-page and a page for builders, an imprint and a privacy page, one CSS file, self-hosted fonts, no
-framework. The design is "One figure, one person", an Isotype world (`DESIGN.md`).
-The only third-party requests are the waitlist form's: Brevo's form script and Cloudflare
-Turnstile. Deploys from `main` with GitHub Pages. The Global Democracy Initiative is a project of
-Young World Federalists, Inc., which publishes the site.
+The Global Democracy Initiative's site, built around Gloki, the foundation it is building. Static
+HTML, one CSS file, self-hosted fonts, no framework and no build step. The design is "One figure,
+one person", an Isotype world (`DESIGN.md`). The only third-party requests are the waitlist
+form's: Brevo's form script and Cloudflare Turnstile, on the home page only. Deploys from `main`
+with GitHub Pages. The Global Democracy Initiative is a project of Young World Federalists, Inc.,
+which publishes the site.
 
-- `index.html`, `style.css`: the home page. `build.html`: for builders (the node, the gaps, the
-  research). `imprint.html`, `privacy.html`: the legal pages.
-- `confirmed.html`: where Brevo sends people after they click the confirm link (`/confirmed`).
+## Pages
+
+| File | What it is |
+|---|---|
+| `index.html` | The home page: the hero and the waitlist form (`#join`), the problem story, the aim (`#aim`: one ink band, then the road in four steps), what we're building, three ways to take part, the beta (`#beta`), the status board (`#works`, with the audit rule `#audit-rule`), who we are (`#who`, advisors, history `#history`), a closing line. |
+| `vision.html` | The aim in full, and what is not solved. Linked from the road, the footer and the sitemap. **Not in this branch yet:** it is being built on a branch of its own (see "Still open"). |
+| `build.html` | For builders: run a node, how the node works, known gaps, where to help, the vouching rule, planned protections, hosting a node (`#host`), other tools (`#who-counts`), the research. |
+| `confirmed.html` | Where Brevo sends people after they click the confirm link (`/confirmed`). Not indexed. |
+| `404.html` | Served by GitHub Pages for any address that does not exist, at any depth, so every address in it starts at the root (`/`). Not indexed. |
+| `imprint.html`, `privacy.html` | The legal pages. |
+
+Phone first (360px), under 200 KB a page with images. First-party weight on a phone, as sent
+(gzip), measured 21 Dec 2026: home 83 KB, builders 77 KB, the other pages 53 to 56 KB.
+
+## Files
+
+- `style.css`: the one stylesheet. Every colour is a custom property in `:root`. Light only
+  (`color-scheme: only light`); forced colours (Windows high contrast) and print are handled at the
+  end of the file.
+- **The sprite, the header and the footer are the same on every page.** `index.html` holds the
+  master copy. After changing one of them there, run `python3 docs/tools/sync-shared.py`: it writes
+  them into the other pages, turns in-page links into `./#...`, gives `404.html` root-absolute
+  addresses and marks the page being read with `aria-current`. It stops if a page would lose a
+  symbol it uses.
+- Words that are not final carry the attribute `data-placeholder` (it has no look). Take it off
+  when the owner has said yes.
+- `assets/`: the GDI mark, route B (`gdi-mark.svg`, `gdi-icon-32.svg`, favicon `gdi-icon-16.svg`;
+  see `docs/brand/2026-10-26/`), `favicon.ico` at the root, `apple-touch-icon.png`, the share image
+  `og-image.png` (`docs/brand/2026-12-21-share/`), the two dithered pictures
+  (`docs/brand/2026-11-26-dither/make.py`), the fonts (Jost and Atkinson Hyperlegible, both OFL;
+  licences beside them), the 2021 concept and 2024 white paper in `assets/papers/`.
+  `gloki-icon.png` is unused by the pages but kept because emails may link to it.
+- `robots.txt`, `sitemap.xml`: the sitemap lists the home page, `vision.html`, `build.html` and the
+  two legal pages. `robots.txt` keeps crawlers out of `docs/`, `.impeccable/` and the `.md` files,
+  which GitHub Pages publishes with everything else.
+- `DESIGN.md`: the design system, as built. `PRODUCT.md`: the product facts the page is written
+  from (Impeccable `init`; parts of it are older than the page, see "Still open").
+- `docs/positioning-gdi.md`: the locked naming (Gloki = the foundation) and the status-board basis
+  (§5). Don't upgrade a status row without Ouri's sign-off.
+- `docs/handoffs/`: one note per piece of work, newest last. Start with the newest.
+- `.impeccable/`: the direction contract for the home page and a generated copy of the design
+  tokens, from October and November 2026. Neither was updated in the December review.
 
 ## Waitlist
 
 The form in `#join` posts to Brevo (the GDI account, list "GDI waitlist", attribute `INTEREST`),
 with double opt-in, Cloudflare Turnstile (widget "GDI waitlist form" in the YWF Cloudflare
 account) and Brevo's `main.js` showing the messages on the page. Keep the field names (`EMAIL`,
-`INTEREST[]`), the sitekey and the `sib-`/`entry__` classes: Brevo's script depends on them. It is
-separate from the YWF newsletter on purpose.
-- `assets/`: the GDI mark, route B (`gdi-mark.svg`, `gdi-icon-32.svg`, favicon `gdi-icon-16.svg`;
-  see `docs/brand/2026-10-26/`), the share image `og-image.png`, the fonts (Jost and Atkinson
-  Hyperlegible, both OFL; licences beside them), the 2021 concept and 2024 white paper in
-  `assets/papers/`. `gloki-icon.png` is unused by the pages but kept because emails may link to it.
-- `docs/positioning-gdi.md`: the locked naming (Gloki = the foundation) and the status-board basis
-  (§5). Don't upgrade a status row without Ouri's sign-off.
-- `PRODUCT.md`: the product facts the page is written from (Impeccable `init`).
-- `.impeccable/surfaces/index-html.md`: the page's direction contract.
+`INTEREST[]`), the three `INTEREST` values, the sitekey and the `sib-`/`entry__` classes: Brevo's
+script depends on them. The choice shown as "Carry the network" submits the value "Contribute a
+node". It is separate from the YWF newsletter on purpose.
+
+A link can tick a choice: `./?way=build#join`, `./?way=node#join` and `./?way=member#join` (the
+builders page uses the first two). The page's own scripts hold a press of Join until Brevo's script
+is ready, say so when the form did not load, and move focus to the result.
 
 ## Live setup
 
@@ -33,15 +69,26 @@ separate from the YWF newsletter on purpose.
   `www` CNAME to `young-world-federalists.github.io`, all **DNS only** (grey cloud), HTTPS
   enforced. Keep the `CNAME` file: without it the site falls off the domain. Merging to `main`
   publishes straight away.
-- Cloudflare Email Routing forwards `hello@globaldemocracyinitiative.org`, the address the page,
-  imprint, privacy page and waitlist emails give.
+- Cloudflare Email Routing forwards `hello@globaldemocracyinitiative.org`, the address the pages
+  and the waitlist emails give.
 
 ## Still open
 
-- Ouri's sign-off on the status board, the Google Cloud line, his list of open problems for
-  `build.html`, and the "blockchain"/"Web5" wording. A draft email waits on Eston.
-- A real waitlist submit on the live page since the redesign (Turnstile blocks automated tests).
-- On phones, the Turnstile check pushes the Join button below the first screen.
+The full list, with who each item waits for, is in
+`docs/handoffs/2026-12-21-gdi-design-review.md`. In short:
+
+- **Do not publish before `vision.html` is merged.** The home page, every footer and the sitemap
+  point at it. After the merge, put any symbol only that page has into the home page's sprite and
+  run `python3 docs/tools/sync-shared.py`.
+- The owner's yes on four new things in `DESIGN.md`: the ink band, the "The aim" label, the code
+  style, and a third place for ochre.
+- Words still marked `data-placeholder`: the hero's status line, the note under the road's
+  pictures, the link "What hosting a node involves", and the last line of `confirmed.html`.
+- The status board still says "Last updated: 27 November 2026". Check the rows and the date with
+  both co-leads before this ships. The history note about the 2024 paper waits for both co-leads
+  too.
+- A real waitlist submit on the live page after this ships (Turnstile blocks automated tests), and
+  a look at both Brevo emails in a real inbox.
 - Have someone check the imprint and privacy wording; it was drafted from the YWF bylaws and the
   2026 UNFCCC submission, not by a lawyer.
 
