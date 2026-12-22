@@ -568,6 +568,15 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .bp-body > h2:first-child { margin-top: 1.75rem; padding-top: 0; border-top: 0; }
 }
 .toc a:active, .links a:active { background: var(--field); }
+/* A way back to the contents at the end of each section, where the contents do not stay in view. It stands in the
+   space that already separates two sections (4px and 44px are the 3rem above a section's rule), so it adds no height. */
+.up { display: none; }
+@media (max-width: 69.99rem) {
+  .bp-body > .up { display: flex; justify-content: flex-end; max-width: 46rem; margin: -.75rem 0 0; } /* under the 1rem that ends the text above: 4px remain */
+  .up a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 500; }
+  .up a:active { background: var(--field); }
+  .bp-body > .up + h2 { margin-top: 0; }
+}
 @media (min-width: 70rem) {
   .bp { display: grid; grid-template-columns: minmax(0, 46rem) 13rem; justify-content: space-between; align-items: start; }
   .bp-head { grid-column: 1; grid-row: 1; }
@@ -599,6 +608,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .diagram .zone { fill: none; stroke: var(--ink); stroke-width: 1; }
 .diagram .t-h { font-weight: 700; fill: var(--ink); text-anchor: start; }
 .diagram .t-e { text-anchor: end; }
+.diagram .t-s { text-anchor: start; }
 
 /* The plan, grouped by status figure */
 .plan-h { display: flex; align-items: center; gap: .55rem; font-size: 1.15rem; margin: 1.75rem 0 0; padding-top: .8rem; border-top: 2px solid var(--ink); max-width: 46rem; }
@@ -862,7 +872,7 @@ a:active { text-decoration-thickness: 2px; }
 
 /* Print: the words and the figures, without the controls. */
 @media print {
-  .skip, .nav, .signup, .button, .crowd-band, .globe, .toc, .sharelinks, .onward { display: none; }
+  .skip, .nav, .signup, .button, .crowd-band, .globe, .toc, .up, .sharelinks, .onward { display: none; }
   body { font-size: 10.5pt; }
   .short-page { display: block; min-height: 0; }
   .hero-grid { display: block; }
