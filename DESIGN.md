@@ -369,6 +369,8 @@ Plain, dark and certain: an ink slab with white type.
 - **Source marks** are small boxed numerals in Word Blue with a 44px target; each jumps to a numbered "Sources" list at the end of the page, where the link text names the publisher.
 "What we have not solved" is a plain list of hairline rows, never a warning note.
 
+The page ends its own words with a sign-off under "What you can do now": both co-leads and the date they agreed the text, in Jost 500 over a hairline. It is the only signed text on the site. Change the date only when both agree a new text.
+
 ### Cards / Containers
 - **Rule box** (the one promise the project keeps, `id="audit-rule"`): Paper ground, 2px Ink border, 6px radius, 1.25rem padding, 44rem max, sitting on the status board's field under "Live".
 - **Warning note:** Warning Wash ground, a 1px vermilion rule on the left, 1rem by 1.1rem padding, bold Not-Yet Words opener, 38rem measure.

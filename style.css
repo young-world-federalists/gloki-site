@@ -735,6 +735,9 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .doc--vision .next li:nth-child(2) { padding-top: 0; border-top: 0; }
 }
 .doc--vision .next .more { font-family: var(--display); font-weight: 600; }
+/* The sign-off: both co-leads and the day they agreed the text. It closes the page's own words, above the sources. */
+.v-sign { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-family: var(--display); font-weight: 500; font-size: 1.1rem; }
+.v-sign span, .v-sign time { white-space: nowrap; }
 
 /* A source number in the text: a small boxed numeral that leads to the list at the end. Its tap area is 44px. */
 .ref { position: relative; display: inline-block; min-width: 1.3rem; margin-left: .2em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px; font: 600 .8rem/1.45 var(--display); text-align: center; text-decoration: none; vertical-align: .12em; }
