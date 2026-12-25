@@ -89,11 +89,12 @@
     <div class="bp">
       <div class="bp-head">
         <h1>How Gloki works, and what is open</h1>
-        <p class="lead">Gloki is the foundation the Global Democracy Initiative is building: who counts, where the record lives and, later, how votes are counted. It runs on <strong>ibc</strong>, an open-source node by Ouri Poupko.</p>
+        <p class="lead">Gloki is the foundation the Global Democracy Initiative is building: who counts, where the record lives and how votes are counted. It runs on <strong>ibc</strong>, an open-source node by Ouri Poupko.</p>
         <p>This page says what the code does today, for engineers, researchers and people who would host a node.</p>
 
         <dl class="spec">
           <div><dt>Code</dt><dd class="repos"><a href="https://github.com/ouripoupko/ibc-go">ibc-go, the node</a> <a href="https://github.com/young-world-federalists/gloki-engage">gloki-engage, the app</a></dd></div>
+          <div><dt>Try it</dt><dd><a href="https://app.globaldemocracyinitiative.org/">Open Gloki</a>, an early version. You join a community through an invitation.</dd></div>
           <div><dt>Status</dt><dd>Early software. No independent security audit. <a href="#gaps">Known gaps</a></dd></div>
           <div><dt>Licence</dt><dd>MIT, node and app</dd></div>
           <div><dt>Built with</dt><dd>Go for the node. Solidity on the EVM for contracts. TypeScript and React for the app.</dd></div>
@@ -117,7 +118,7 @@ go build -o ibc ./cmd/ibc
         <p>To check the node from another terminal:</p>
         <pre class="code" tabindex="0" role="region" aria-label="Command to check that the node answers"><code>curl 'http://localhost:2611/ibc/app?action=node_info'</code></pre>
         <p>To put a node on a Linux server with HTTPS, follow the <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/deploy.md">deploy guide</a>. It installs a released package for x86 or Arm, so the server needs no Go.</p>
-        <p class="note">These steps come from <a href="https://github.com/ouripoupko/ibc-go#run-a-node-locally">the node's README</a> as it stood on 21 December 2026. This is early software and has not had a security audit. Use it for building and testing.</p>
+        <p class="note">These steps come from <a href="https://github.com/ouripoupko/ibc-go#run-a-node-locally">the node's README</a> as it stood on 25 December 2026. This is early software and has not had a security audit. Use it for building and testing.</p>
         <ul class="links" role="list">
           <li><a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/usage.md">Usage guide</a><span>Write a contract, compile it and call it</span></li>
           <li><a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/api.md">API reference</a><span>Every HTTP call</span></li>
@@ -171,7 +172,7 @@ go build -o ibc ./cmd/ibc
           <li><strong>Whoever hosts your agent can read its data.</strong> Nothing stored on a node is encrypted yet. The host's node can also make, in your name, the calls you allowed an app to make without asking. It can sign nothing else as you.</li>
           <li><strong>No way back from a lost passkey</strong> yet. The plan is recovery through people you trust.</li>
           <li><strong>Your passkey belongs to your node's web address.</strong> There is no separate app for the key yet, so that address must not change.</li>
-          <li><strong>No personal ledger yet.</strong> The paper's single record per person, linking what you do across contracts, is not built.</li>
+          <li><strong>You cannot show your history yet.</strong> What you sign is linked to what you signed before, across contracts. Nothing lets you show that record to others, or lets them check it.</li>
           <li><strong>Guests trust their hosts.</strong> A guest uses a contract through a partner's node, and takes that node's answers as they are.</li>
           <li><strong>Consensus is unfinished.</strong> There is no timeout for slow networks, and how long to wait before a result is final is an open question.</li>
           <li><strong>No independent security audit.</strong></li>
@@ -184,8 +185,8 @@ go build -o ibc ./cmd/ibc
         <ul>
           <li>Encryption, so that a host stores data without reading it.</li>
           <li>Recovery of a lost passkey.</li>
-          <li>The vouching rule, enforced by the network.</li>
-          <li>Secret ballots.</li>
+          <li>The <a href="#vouching">vouching rule from the research</a>, with vouchers picked at random.</li>
+          <li>The secret ballot. It is built, and nobody outside the project has checked it.</li>
           <li>An independent audit.</li>
         </ul>
         <p>There are smaller places to start in the node's <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/open-issues.md">own list of open issues</a>. Three of them:</p>
@@ -242,8 +243,8 @@ go build -o ibc ./cmd/ibc
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><strong>Lose your phone, and people you trust can let you back in.</strong><span class="how">They confirm you again, after a waiting period.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-record"/></svg><strong>Nobody can change records quietly.</strong><span class="how">Signed records copied across the nodes of everyone in a contract.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><strong>Servers store your data without reading it.</strong><span class="how">Encryption, blind servers.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><strong>Prove you may vote without saying who you are.</strong><span class="how">Semaphore.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ballot"/></svg><strong>Votes counted while still locked.</strong><span class="how">ElectionGuard threshold keys.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><strong>Prove you may vote without saying who you are.</strong><span class="how">Semaphore. Built and being tested, not audited.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ballot"/></svg><strong>Ballots stay locked until voting closes.</strong><span class="how">A time lock (drand) held by two keepers, who could open it early only together. Built and being tested, not audited.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><strong>Check that the app you run is the code we published.</strong><span class="how">Signed releases, CSP and SRI.</span></li>
         </ul>
         <h3 class="plan-h" id="plan-research"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg>Research</h3>
@@ -309,7 +310,7 @@ go build -o ibc ./cmd/ibc
           <li><strong>No check at all</strong>, which is fine for gathering opinions but cannot count one vote per person.</li>
           <li><strong>Proof-of-person services</strong> built on vouching, credentials or biometrics. BrightID is one: it uses vouching to show other apps that a person has one account.</li>
         </ul>
-        <p>None of them lets people everywhere take part, one vote each, without depending on a government, an organiser or money. Gloki is meant to be that whole foundation: who counts, where the record lives and, later, how votes are counted. The protections that would set it apart are still being built.</p>
+        <p>None of them lets people everywhere take part, one vote each, without depending on a government, an organiser or money. Gloki is meant to be that whole foundation: who counts, where the record lives and how votes are counted. The protections that would set it apart are still being built.</p>
 
         <p class="up"><a href="#contents">Back to the contents</a></p>
         <h2 id="research">The research</h2>
