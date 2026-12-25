@@ -11,7 +11,7 @@ which publishes the site.
 
 | File | What it is |
 |---|---|
-| `index.html` | The home page: the hero and the waitlist form (`#join`), the problem story, the aim (`#aim`: one ink band, then the road in four steps), what we're building, three ways to take part, the beta (`#beta`), the status board (`#works`, with the audit rule `#audit-rule`), who we are (`#who`, advisors, history `#history`), a closing line. |
+| `index.html` | The home page: the hero with the door to the app and the waitlist form (`#join`), the problem story, the aim (`#aim`: one ink band, then the road in four steps), what we're building, three ways to take part, "Use it today" (`#beta`; the id stays, other pages and emails link to it), the status board (`#works`, with the audit rule `#audit-rule`), who we are (`#who`, advisors, history `#history`), a closing line. |
 | `vision.html` | The aim in full, and what is not solved. Linked from the road, the footer and the sitemap. **Not in this branch yet:** it is being built on a branch of its own (see "Still open"). |
 | `build.html` | For builders: run a node, how the node works, known gaps, where to help, the vouching rule, planned protections, hosting a node (`#host`), other tools (`#who-counts`), the research. |
 | `confirmed.html` | Where Brevo sends people after they click the confirm link (`/confirmed`). Not indexed. |
@@ -50,6 +50,20 @@ Phone first (360px), under 200 KB a page with images. First-party weight on a ph
 - `.impeccable/`: the direction contract for the home page and a generated copy of the design
   tokens, from October and November 2026. Neither was updated in the December review.
 
+## The door to the app
+
+Since 25 Dec 2026 the home page says Gloki is open in an early version and links to
+`https://app.globaldemocracyinitiative.org/` in two places: the door in the hero and "Use it today".
+**To close the door**, delete everything from `DOOR:START` to `DOOR:END` in `index.html`; the page
+closes up by itself. If the app itself is closed, also change the words that say it is open: the
+three descriptions in the head, the hero's status line, step 2 of the road, "Use it today" (and its
+link), the note under the board's key, the row "Joining a community", the 2026 history entry, and
+"What happens next" in `confirmed.html`.
+
+The sentences about vouching (all verified people while there are fewer than four, then four) follow
+the app's contract `GlokiVerification.sol`. If that rule changes, change them in `index.html`,
+`confirmed.html` and `build.html`.
+
 ## Waitlist
 
 The form in `#join` posts to Brevo (the GDI account, list "GDI waitlist", attribute `INTEREST`),
@@ -80,12 +94,14 @@ The full list, with who each item waits for, is in
 - **Do not publish before `vision.html` is merged.** The home page, every footer and the sitemap
   point at it. After the merge, put any symbol only that page has into the home page's sprite and
   run `python3 docs/tools/sync-shared.py`.
+- `vision.html` carries both co-leads' signatures of 22 Dec 2026 and still speaks of "the beta" and of
+  one verified member. Only the two of them change it.
 - The owner's yes on four new things in `DESIGN.md`: the ink band, the "The aim" label, the code
   style, and a third place for ochre.
 - Words still marked `data-placeholder`: the hero's status line, the note under the road's
   pictures, the link "What hosting a node involves", and the last line of `confirmed.html`.
-- The status board still says "Last updated: 27 November 2026". Check the rows and the date with
-  both co-leads before this ships. The history note about the 2024 paper waits for both co-leads
+- 25 Dec 2026: the words in and around the status board were corrected; no row changed group. Set
+  "Last updated" to the day this is published. Moving a row waits for Ouri. The history note about the 2024 paper waits for both co-leads
   too.
 - A real waitlist submit on the live page after this ships (Turnstile blocks automated tests), and
   a look at both Brevo emails in a real inbox.
