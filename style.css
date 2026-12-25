@@ -156,10 +156,11 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
 @media (min-width: 56rem) {
   .hero { overflow-x: clip; } /* the crowd runs off the right edge here; phones must stay free to scroll at large text */
   .hero { padding-block: 2.5rem 4rem; }
-  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "h1 h1" "promise crowd" "form crowd"; grid-template-rows: auto auto 1fr; column-gap: 3.5rem; row-gap: 1.1rem; align-items: start; }
+  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "h1 h1" "promise crowd" "door crowd" "form crowd"; grid-template-rows: auto auto auto 1fr; column-gap: 3.5rem; row-gap: 0; align-items: start; } /* margins, not a row gap: without the door its row is empty and takes no room */
   /* The claim spans the sheet; the figures start level with the promise and run off the right edge. */
-  .hero-grid > h1 { grid-area: h1; font-size: clamp(3.25rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.018em; margin-bottom: .75rem; }
-  .hero .promise { grid-area: promise; font-size: 1.25rem; }
+  .hero-grid > h1 { grid-area: h1; font-size: clamp(3.25rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.018em; margin-bottom: 1.85rem; }
+  .hero .promise { grid-area: promise; font-size: 1.25rem; margin-bottom: 1.1rem; }
+  .door { grid-area: door; margin-bottom: 1.6rem; }
   .crowd { grid-area: crowd; display: block; padding-top: .4rem; }
   .hero .crowd > svg { aspect-ratio: auto; overflow: visible; }
   .crowd .cap { font-size: 1.5rem; margin: .9rem 0 .5rem; }
@@ -176,6 +177,12 @@ h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .4rem; }
 @media (min-width: 72rem) {
   .hero .crowd { position: relative; left: -13px; left: calc(mod(50vw - 3.1664rem, 2.4527rem) - 1.2264rem); }
 }
+
+/* The door: the way into the app, above the waitlist. The block in index.html (DOOR:START to DOOR:END) can be taken
+   out on its own. The form's heading shows on phones only while the door stands above it, so nobody takes the
+   waitlist for a way to sign in. */
+.door { display: grid; gap: .5rem; max-width: 34rem; }
+.door p { margin: 0; }
 
 /* The figures */
 symbol#person { overflow: visible; }
@@ -523,6 +530,8 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
   .hero-grid { gap: .6rem; }
   .signup .form { gap: .6rem; }
   .signup-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .door ~ .signup { margin-top: .75rem; }
+  .door ~ .signup .signup-h { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
 }
 
 /* Phones: the same page with less air. Sections, and the things that repeat inside them, stand closer.
