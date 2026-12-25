@@ -57,7 +57,7 @@ Since 25 Dec 2026 the home page says Gloki is open in an early version and links
 **To close the door**, delete everything from `DOOR:START` to `DOOR:END` in `index.html`; the page
 closes up by itself. If the app itself is closed, also change the words that say it is open: the
 three descriptions in the head, the hero's status line, step 2 of the road, "Use it today" (and its
-link), the note under the board's key, the row "Joining a community", the 2026 history entry, and
+link), the note under the board's key, the rows "Communities" and "Issues and votes", the 2026 history entry, and
 "What happens next" in `confirmed.html`.
 
 The sentences about vouching (all verified people while there are fewer than four, then four) follow
@@ -94,14 +94,14 @@ The full list, with who each item waits for, is in
 - **Do not publish before `vision.html` is merged.** The home page, every footer and the sitemap
   point at it. After the merge, put any symbol only that page has into the home page's sprite and
   run `python3 docs/tools/sync-shared.py`.
-- `vision.html` carries both co-leads' signatures of 22 Dec 2026 and still speaks of "the beta" and of
-  one verified member. Only the two of them change it.
+- `vision.html` carries both co-leads' signatures of 22 Dec 2026. Its facts about the app were corrected on
+  25 Dec 2026 on Eston's word; Ouri is told afterwards.
 - The owner's yes on four new things in `DESIGN.md`: the ink band, the "The aim" label, the code
   style, and a third place for ochre.
 - Words still marked `data-placeholder`: the hero's status line, the note under the road's
   pictures, the link "What hosting a node involves", and the last line of `confirmed.html`.
-- 25 Dec 2026: the words in and around the status board were corrected; no row changed group. Set
-  "Last updated" to the day this is published. Moving a row waits for Ouri. The history note about the 2024 paper waits for both co-leads
+- 25 Dec 2026: "Communities" and "Issues and votes" are In test since this day, on Eston's word; Ouri is
+  told afterwards. Moving any other row waits for Ouri. The history note about the 2024 paper waits for both co-leads
   too.
 - A real waitlist submit on the live page after this ships (Turnstile blocks automated tests), and
   a look at both Brevo emails in a real inbox.
