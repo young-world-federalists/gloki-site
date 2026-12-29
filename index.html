@@ -603,8 +603,10 @@
   <script>
     // Submit guard. Until Brevo's script has taken over the form, pressing Join would post the form straight to
     // Brevo with no spam-check token and take the visitor off the page. So hold that press, keep what was typed,
-    // and say what to do. Once Brevo's script is in and the page has finished loading, this does nothing, except
-    // when the browser says it is offline.
+    // and say what to do. It holds a press while Brevo's script is missing or has failed, and when the spam check
+    // has reported an error or its script did not load. It does not notice a spam check that hangs or has not
+    // given a token yet. Once Brevo's script has loaded, being offline does not make it hold a press. With
+    // JavaScript off none of this runs: the form posts by itself, and only the noscript note tells the visitor.
     (function () {
       var form = document.getElementById('sib-form');
       if (!form) return;
@@ -645,11 +647,16 @@
       // Called by the load and error events of Brevo's script tag below.
       window.gdiFormScript = function (ok) { state = ok ? 'loaded' : 'failed'; refresh(); };
       // Called by Turnstile's callbacks above and by the error event of its script tag below.
-      window.gdiFormCheck = function (ok) { checkFailed = !ok; refresh(); };
+      window.gdiFormCheck = function (ok) {
+        if (checkFailed === !ok) return; // the check retries by itself: leave the note and the focus alone
+        checkFailed = !ok;
+        refresh();
+      };
       // Some networks drop the request without an error. After 10 seconds treat the script as not loaded; if it
       // still comes later, the load event puts this right.
       setTimeout(function () { if (state === 'loading') gdiFormScript(false); }, 10000);
-      // First in line: no script, or no spam check, so nothing may leave.
+      // First in line: hold the press if Brevo's script is not in, or the spam check reported an error or its
+      // script did not load.
       window.addEventListener('submit', function (e) {
         if (e.target !== form) return;
         if (state !== 'loaded' || checkFailed) { e.stopImmediatePropagation(); hold(e); }

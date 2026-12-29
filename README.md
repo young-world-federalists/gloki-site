@@ -77,9 +77,12 @@ script depends on them. The choice shown as "Carry the network" submits the valu
 node". It is separate from the YWF newsletter on purpose.
 
 A link can tick a choice: `./?way=build#join`, `./?way=node#join` and `./?way=member#join` (the
-builders page uses the first two). The page's own scripts hold a press of Join until Brevo's script
-is ready, say so when Brevo's script or Turnstile did not load (or Brevo's has not come after 10 seconds), and
-move focus to the result. Without JavaScript a line above the button gives the email address.
+builders page uses the first two). The page's own scripts hold a press of Join while Brevo's script
+is missing or has failed (after 10 seconds it counts as failed), and when Turnstile has reported an
+error or its script did not load. They say so on the page, and move focus to the result. They do not
+notice a Turnstile check that hangs or has not given a token yet, and once Brevo's script has loaded
+they do not hold a press because the browser is offline. With JavaScript off the form posts by itself,
+and only a line above the button, with the email address, tells the visitor.
 
 ## Live setup
 

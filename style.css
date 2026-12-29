@@ -912,7 +912,11 @@ a:active { text-decoration-thickness: 2px; }
   /* A document link and its printed address run on as one line of text, not as two narrow columns. */
   .links a { display: inline; }
   .links span { margin-top: 0; }
-  h1, h2, h3, h4 { break-after: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+  /* These are one column on paper. As grids, a heading is left at the foot of a page without its text, or a rule
+     is drawn across the line before a page break. As plain blocks they break cleanly. */
+  .story-grid, .groups, .groups-col { display: block; }
+  .groups > *, .groups-col > * { margin-bottom: 1.5rem; }
   li, figure, .rule-box, .warn { break-inside: avoid; }
   a { color: inherit; }
   svg, .warn { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
