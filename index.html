@@ -153,7 +153,7 @@
           </figcaption>
         </figure>
 
-        <!-- DOOR:START  Remove from here to DOOR:END to close the door (DECISIONS.md, decision 2). -->
+        <!-- DOOR:START  Remove from here to DOOR:END to close the door (README.md, "The door to the app"). -->
         <div class="door">
           <p><strong>Gloki is open in an early version.</strong> You join a community through an invitation from a member.</p>
           <p><a class="button" href="https://app.globaldemocracyinitiative.org/">Open Gloki</a></p>
@@ -199,10 +199,15 @@
                 </div>
                 <div class="sib-captcha sib-form-block">
                   <div class="form__entry entry_block">
-                    <div class="cf-turnstile g-recaptcha" id="sib-captcha" data-sitekey="0x4AAAAAAFqCnrqcYK-xXckD" data-callback="handleCaptchaResponse" data-language="en" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div>
+                    <div class="cf-turnstile g-recaptcha" id="sib-captcha" data-sitekey="0x4AAAAAAFqCnrqcYK-xXckD" data-callback="handleCaptchaResponse" data-error-callback="handleCaptchaError" data-language="en" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div>
                     <label class="entry__error entry__error--primary"></label>
                   </div>
                 </div>
+                <noscript><p class="form-note">This form needs JavaScript. Turn it on and reload the page, or write to <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</p></noscript>
+                <!-- The submit guard below fills this note. It is here from the start, empty and out of the layout, because
+                     screen readers announce a change in a live region they already know. It stands above the button: on a
+                     small phone the place under it is below the screen. -->
+                <p id="form-note" role="status" style="position:absolute"></p>
                 <div class="send">
                   <button class="button sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
                     <svg class="progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="40 17"/></svg>
@@ -216,6 +221,8 @@
               </form>
             </div>
           </div>
+          <!-- Speaks the email error, which appears beside the field in a label that is no live region. Filled by script. -->
+          <p id="email-error-live" class="input--hidden" role="status"></p>
         </div>
       </div>
     </section>
@@ -297,7 +304,7 @@
             </div>
           </li>
         </ol>
-        <!-- The note about the pictures is not in the approved copy: it stays a placeholder until the owner says. -->
+        <!-- The note about the pictures is not in the approved copy. -->
         <p class="path-note">The pictures show the order of the steps, not real numbers.</p>
         <p class="doors"><a class="more" href="vision.html">Read the full aim, and what we have not solved</a> <a class="more" href="#join">Join the waitlist</a></p>
       </div>
@@ -481,8 +488,8 @@
           <ol class="lineage" role="list" aria-labelledby="history">
             <li>
               <h4>2021</h4>
-              <p>GDI began as a coalition of organisations working toward global democracy. That coalition is no longer active. Its motto still holds: “Assume global responsibility.”</p>
-              <p class="papers"><a href="assets/papers/gdi-concept-2021.pdf">The 2021 concept</a> <span class="nowrap">(PDF, 579 KB)</span></p>
+              <p>GDI began as a coalition of organisations working toward global democracy. That coalition is no longer active. Its motto still holds: "Assume global responsibility."</p>
+              <p class="papers"><a href="assets/papers/gdi-concept-2021.pdf">The 2021 concept</a> <span class="nowrap">(PDF, 580 KB)</span></p>
             </li>
             <li>
               <h4>2024</h4>
@@ -551,10 +558,13 @@
     (function () {
       var email = document.getElementById('EMAIL'), entry = email && email.closest('.form__entry');
       if (!entry || !('MutationObserver' in window)) return;
+      var error = entry.querySelector('.entry__error'), live = document.getElementById('email-error-live');
       new MutationObserver(function () {
-        if (entry.classList.contains('entry_errored')) email.setAttribute('aria-invalid', 'true');
+        var wrong = entry.classList.contains('entry_errored');
+        if (wrong) email.setAttribute('aria-invalid', 'true');
         else email.removeAttribute('aria-invalid');
-      }).observe(entry, { attributes: true, attributeFilter: ['class'] });
+        live.textContent = wrong ? error.textContent : '';
+      }).observe(entry, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
     })();
   </script>
 
@@ -569,7 +579,9 @@
       var event = new Event('captchaChange');
       document.getElementById('sib-captcha').dispatchEvent(event);
       window.grecaptcha = window.turnstile;
+      gdiFormCheck(true);
     }
+    function handleCaptchaError() { gdiFormCheck(false); }
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
     window.LOCALE = 'en';
     window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "That email address doesn't look right. Please check it and try again.";
@@ -597,23 +609,18 @@
       var form = document.getElementById('sib-form');
       if (!form) return;
       var HELLO = 'hello@globaldemocracyinitiative.org';
-      var state = 'loading', note; // loading, loaded or failed: the state of Brevo's script
-      function settled() { return state === 'loaded' && document.readyState === 'complete'; }
+      var state = 'loading'; // loading, loaded or failed: the state of Brevo's script
+      var checkFailed = false; // true when Turnstile did not load or reported an error
+      var note = document.getElementById('form-note');
+      function settled() { return state === 'loaded' && !checkFailed && document.readyState === 'complete'; }
       function say() {
-        if (!note) {
-          note = document.createElement('p');
-          note.className = 'form-note';
-          note.setAttribute('role', 'status');
-          var send = form.querySelector('.send');
-          // Above the button: on a small phone the place under it is below the screen.
-          if (send) send.parentNode.insertBefore(note, send); else form.appendChild(note);
-        }
-        note.hidden = false;
+        note.className = 'form-note';
+        note.style.position = '';
         if (navigator.onLine === false) note.textContent = 'You are offline. Your email is still here. Connect, then try again.';
         else if (settled()) note.textContent = 'Ready now. Press the button again.';
-        else if (state !== 'failed') note.textContent = 'The form is still loading. Wait a moment, then try again.';
+        else if (state !== 'failed' && !checkFailed) note.textContent = 'The form is still loading. Wait a moment, then try again.';
         else {
-          // Brevo's script was blocked or did not arrive: offer a reload, and an email that carries what was typed.
+          // Brevo's script or the spam check was blocked or did not arrive: offer a reload, and an email that carries what was typed.
           var email = (form.elements.EMAIL || {}).value || '', ways = [];
           form.querySelectorAll('input[name="INTEREST[]"]:checked').forEach(function (box) { ways.push(box.value); });
           var body = 'Please add me to the waitlist.' + (email ? '\nMy email: ' + email : '') + (ways.length ? '\nI want to: ' + ways.join(', ') : '');
@@ -633,14 +640,20 @@
         else if (button.getBoundingClientRect().bottom > high) button.scrollIntoView({ block: 'nearest' });
       }
       function hold(e) { e.preventDefault(); say(); show(); }
-      function refresh() { if (note && !note.hidden) say(); }
+      function clear() { note.textContent = ''; note.className = ''; note.style.position = 'absolute'; }
+      function refresh() { if (note.className) say(); }
       // Called by the load and error events of Brevo's script tag below.
       window.gdiFormScript = function (ok) { state = ok ? 'loaded' : 'failed'; refresh(); };
-      // First in line: no script, or no network, so nothing may leave.
+      // Called by Turnstile's callbacks above and by the error event of its script tag below.
+      window.gdiFormCheck = function (ok) { checkFailed = !ok; refresh(); };
+      // Some networks drop the request without an error. After 10 seconds treat the script as not loaded; if it
+      // still comes later, the load event puts this right.
+      setTimeout(function () { if (state === 'loading') gdiFormScript(false); }, 10000);
+      // First in line: no script, or no spam check, so nothing may leave.
       window.addEventListener('submit', function (e) {
         if (e.target !== form) return;
-        if (state !== 'loaded') { e.stopImmediatePropagation(); hold(e); }
-        else if (note) note.hidden = true;
+        if (state !== 'loaded' || checkFailed) { e.stopImmediatePropagation(); hold(e); }
+        else clear();
       }, true);
       // Last in line, and only while the page is still loading: Brevo's script is here but may not have attached
       // to the form yet. If nothing took the press, the browser is about to post the form itself. Hold it.
@@ -653,6 +666,6 @@
     })();
   </script>
   <script defer src="https://sibforms.com/forms/end-form/build/main.js" onload="gdiFormScript(true)" onerror="gdiFormScript(false)"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onerror="gdiFormCheck(false)"></script>
 </body>
 </html>

@@ -262,7 +262,7 @@ symbol#person { overflow: visible; }
 .way:has(input:focus-visible) { outline: 3px solid var(--blue-text); outline-offset: 2px; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .5rem 1.4rem;
   font: 600 1.05rem/1 var(--display); color: var(--on-action); background: var(--action);
   border: 0; border-radius: var(--radius); cursor: pointer; text-decoration: none;
 }
@@ -567,6 +567,10 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .spec > div { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
 .spec dt { font-family: var(--display); font-weight: 600; }
 .spec dd { margin: 0; }
+/* Where large text leaves the value less than 8rem beside its label, it goes under the label instead. */
+.spec:not(.spec--long) > div:not(.spec-stack) { display: flex; flex-wrap: wrap; }
+.spec:not(.spec--long) > div:not(.spec-stack) > dt { flex: 0 0 6.25rem; }
+.spec:not(.spec--long) > div:not(.spec-stack) > dd { flex: 1 1 8rem; min-width: 0; }
 .spec .repos { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-block: -.55rem; }
 .spec .repos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .spec--long { margin-top: 0; border-top: 1px solid var(--rule); }
@@ -746,7 +750,10 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .2em; border-
 .doc--vision .next .more { font-family: var(--display); font-weight: 600; }
 /* The sign-off: both co-leads and the day they agreed the text. It closes the page's own words, above the sources. */
 .v-sign { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-family: var(--display); font-weight: 500; font-size: 1.1rem; }
-.v-sign span, .v-sign time { white-space: nowrap; }
+/* A name's title and a date stay in one piece while the line can hold a date; at large text on a phone it cannot.
+   A container query, because its em follows the reader's text size. */
+.v-sign { container-type: inline-size; }
+@container (min-width: 10em) { .v-sign span, .v-sign time { white-space: nowrap; } }
 
 /* A source number in the text: a small boxed numeral that leads to the list at the end. Its tap area is 44px. */
 .ref { position: relative; display: inline-block; min-width: 1.3rem; margin-left: .2em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px; font: 600 .8rem/1.45 var(--display); text-align: center; text-decoration: none; vertical-align: .12em; }
@@ -890,12 +897,21 @@ a:active { text-decoration-thickness: 2px; }
 /* Print: the words and the figures, without the controls. */
 @media print {
   .skip, .nav, .signup, .button, .crowd-band, .globe, .toc, .up, .sharelinks, .onward { display: none; }
+  h2:has(+ .onward) { display: none; } /* a heading whose whole section is the hidden list */
   body { font-size: 10.5pt; }
   .short-page { display: block; min-height: 0; }
   .hero-grid { display: block; }
   .crowd, .scene { max-width: 60%; }
   .hero, .section, .doc { padding-block: 1rem; }
   .board { background: none; }
+  /* The ink band and the "We are here" tag print as ink on white: the same with background graphics off or on. */
+  .band { background: none; color: var(--ink); border-top: 2px solid var(--ink); }
+  .band h2 { color: var(--ink); }
+  .everyone .cover { fill: var(--paper); }
+  .here { background: none; color: var(--ink); border: 1px solid var(--ink); }
+  /* A document link and its printed address run on as one line of text, not as two narrow columns. */
+  .links a { display: inline; }
+  .links span { margin-top: 0; }
   h1, h2, h3, h4 { break-after: avoid; }
   li, figure, .rule-box, .warn { break-inside: avoid; }
   a { color: inherit; }
