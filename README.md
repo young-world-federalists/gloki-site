@@ -12,7 +12,7 @@ which publishes the site.
 | File | What it is |
 |---|---|
 | `index.html` | The home page: the hero with the door to the app and the waitlist form (`#join`), the problem story, the aim (`#aim`: one ink band, then the road in four steps), what we're building, three ways to take part, "Use it today" (`#beta`; the id stays, other pages and emails link to it), the status board (`#works`, with the audit rule `#audit-rule`), who we are (`#who`, advisors, history `#history`), a closing line. |
-| `vision.html` | The aim in full, and what is not solved. Linked from the road, the footer and the sitemap. **Not in this branch yet:** it is being built on a branch of its own (see "Still open"). |
+| `vision.html` | The aim in full, and what is not solved. Linked from the road, the footer and the sitemap. |
 | `build.html` | For builders: run a node, how the node works, known gaps, where to help, the vouching rule, planned protections, hosting a node (`#host`), other tools (`#who-counts`), the research. |
 | `confirmed.html` | Where Brevo sends people after they click the confirm link (`/confirmed`). Not indexed. |
 | `404.html` | Served by GitHub Pages for any address that does not exist, at any depth, so every address in it starts at the root (`/`). Not indexed. |
@@ -32,7 +32,7 @@ Phone first (360px), under 200 KB a page with images. First-party weight on a ph
   addresses and marks the page being read with `aria-current`. It stops if a page would lose a
   symbol it uses.
 - Words that are not final carry the attribute `data-placeholder` (it has no look). Take it off
-  when the owner has said yes.
+  when the owner has said yes. No page has one today.
 - `assets/`: the GDI mark, route B (`gdi-mark.svg`, `gdi-icon-32.svg`, favicon `gdi-icon-16.svg`;
   see `docs/brand/2026-10-26/`), `favicon.ico` at the root, `apple-touch-icon.png`, the share image
   `og-image.png` (`docs/brand/2026-12-21-share/`), the two dithered pictures
@@ -44,8 +44,9 @@ Phone first (360px), under 200 KB a page with images. First-party weight on a ph
   which GitHub Pages publishes with everything else.
 - `DESIGN.md`: the design system, as built. `PRODUCT.md`: the product facts the page is written
   from (Impeccable `init`; parts of it are older than the page, see "Still open").
-- `docs/positioning-gdi.md`: the locked naming (Gloki = the foundation) and the status-board basis
-  (§5). Don't upgrade a status row without Ouri's sign-off.
+- `docs/positioning-gdi.md`: the locked naming (Gloki = the foundation) and the first status-board
+  basis (§5). That table is from October 2026 and older than the board on the page: where they differ,
+  the board is newer. Don't upgrade a status row without Ouri's sign-off.
 - `docs/handoffs/`: one note per piece of work, newest last. Start with the newest.
 - `.impeccable/`: the direction contract for the home page and a generated copy of the design
   tokens, from October and November 2026. Neither was updated in the December review.
@@ -58,7 +59,9 @@ Since 25 Dec 2026 the home page says Gloki is open in an early version and links
 closes up by itself. If the app itself is closed, also change the words that say it is open: the
 three descriptions in the head, the hero's status line, step 2 of the road, "Use it today" (and its
 link), the note under the board's key, the rows "Communities" and "Issues and votes", the 2026 history entry, and
-"What happens next" in `confirmed.html`.
+"What happens next" in `confirmed.html`. In `vision.html`: the line above the four pictures
+("Gloki today has early versions of these steps"), step 2 of the road, "Who is left out" and "Join"
+under "What you can do now". In `build.html`: the row "Try it" in the facts at the top.
 
 The sentences about vouching (all verified people while there are fewer than four, then four) follow
 the app's contract `GlokiVerification.sol`. If that rule changes, change them in `index.html`,
@@ -74,8 +77,12 @@ script depends on them. The choice shown as "Carry the network" submits the valu
 node". It is separate from the YWF newsletter on purpose.
 
 A link can tick a choice: `./?way=build#join`, `./?way=node#join` and `./?way=member#join` (the
-builders page uses the first two). The page's own scripts hold a press of Join until Brevo's script
-is ready, say so when the form did not load, and move focus to the result.
+builders page uses the first two). The page's own scripts hold a press of Join while Brevo's script
+is missing or has failed (after 10 seconds it counts as failed), and when Turnstile has reported an
+error or its script did not load. They say so on the page, and move focus to the result. They do not
+notice a Turnstile check that hangs or has not given a token yet, and once Brevo's script has loaded
+they do not hold a press because the browser is offline. With JavaScript off the form posts by itself,
+and only a line above the button, with the email address, tells the visitor.
 
 ## Live setup
 
@@ -91,15 +98,10 @@ is ready, say so when the form did not load, and move focus to the result.
 The full list, with who each item waits for, is in
 `docs/handoffs/2026-12-21-gdi-design-review.md`. In short:
 
-- **Do not publish before `vision.html` is merged.** The home page, every footer and the sitemap
-  point at it. After the merge, put any symbol only that page has into the home page's sprite and
-  run `python3 docs/tools/sync-shared.py`.
 - `vision.html` carries both co-leads' signatures of 22 Dec 2026. Its facts about the app were corrected on
   25 Dec 2026 on Eston's word; Ouri is told afterwards.
 - The owner's yes on four new things in `DESIGN.md`: the ink band, the "The aim" label, the code
   style, and a third place for ochre.
-- Words still marked `data-placeholder`: the hero's status line, the note under the road's
-  pictures, the link "What hosting a node involves", and the last line of `confirmed.html`.
 - 25 Dec 2026: "Communities" and "Issues and votes" are In test since this day, on Eston's word; Ouri is
   told afterwards. Moving any other row waits for Ouri. The history note about the 2024 paper waits for both co-leads
   too.

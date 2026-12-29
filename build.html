@@ -159,7 +159,7 @@ go build -o ibc ./cmd/ibc
         <p>A contract runs only among the people who are part of it, and is copied only between them. The design paper calls this subsidiarity. There are no coins and no mining, and there is no single global chain. If you know Solid, it is in that family.</p>
         <ul>
           <li>Each person is an <strong>agent</strong>. An agent lives on a node it chooses and acts through it.</li>
-          <li>Rules live in <strong>contracts</strong>, written in Solidity and run on the EVM inside the node. Every agent that joins a contract is a <strong>partner</strong> on it and keeps a copy of its state.</li>
+          <li>Rules live in <strong>contracts</strong>, written in Solidity and run on the EVM inside the node. An agent joins a contract as a <strong>partner</strong>, and keeps a copy of its state, or as a <strong>guest</strong>, who uses it through a partner's node and keeps no copy.</li>
           <li>Partners agree on each write with <strong>Cordial Miners</strong>, a Byzantine fault-tolerant consensus protocol. It runs separately for each contract, among that contract's partners. <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/consensus.md">Consensus design</a>.</li>
           <li>You sign with a <strong>passkey</strong>: a key kept in the security hardware of your phone or computer. The node never holds it. Other nodes accept a write only if your passkey signed it, or if your node signed it under a permission your passkey signed.</li>
           <li>Apps act through your node. It does without asking only what you allowed, function by function. Everything else goes to an approval page, where you sign.</li>
@@ -169,7 +169,7 @@ go build -o ibc ./cmd/ibc
         <p class="up"><a href="#contents">Back to the contents</a></p>
         <h2 id="gaps">Known gaps</h2>
         <ul>
-          <li><strong>Whoever hosts your agent can read its data.</strong> Nothing stored on a node is encrypted yet. The host's node can also make, in your name, the calls you allowed an app to make without asking. It can sign nothing else as you.</li>
+          <li><strong>Whoever hosts your agent can read its data.</strong> Nothing stored on a node is encrypted yet. The host's node can also do, in your name, what you allowed an app to do without asking. It can sign nothing else as you.</li>
           <li><strong>No way back from a lost passkey</strong> yet. The plan is recovery through people you trust.</li>
           <li><strong>Your passkey belongs to your node's web address.</strong> There is no separate app for the key yet, so that address must not change.</li>
           <li><strong>You cannot show your history yet.</strong> What you sign is linked to what you signed before, across contracts. Nothing lets you show that record to others, or lets them check it.</li>
@@ -277,7 +277,7 @@ go build -o ibc ./cmd/ibc
           <div><dt>A server</dt><dd>Linux, on an x86 or Arm processor. The guide says 2 processor cores, 4 GB of memory and 40 GB of disk are plenty for testing and for modest use.</dd></div>
           <div><dt>An address you keep</dt><dd>A domain name with HTTPS, and ports 80 and 443 open. People's passkeys belong to that address. If the node moves to another address, they cannot use their identity there.</dd></div>
           <div><dt>Staying online</dt><dd>People act through their node, and other nodes must be able to reach it. A contract stops making progress while too few of its partners are online.</dd></div>
-          <div><dt>Care</dt><dd>A correct clock, backups and updates. Backups hold the node's key and people's data, so you keep them private. All partners of a contract must run the same version.</dd></div>
+          <div><dt>Care</dt><dd>A correct clock, backups and updates. Backups hold the node's key and people's data, so you keep them private. Every partner's node must be able to run the contract's protocol version. They do not all need the same release.</dd></div>
         </dl>
 
         <h3>What a host can see today</h3>
