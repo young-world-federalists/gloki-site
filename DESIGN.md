@@ -375,7 +375,7 @@ Plain, dark and certain: an ink slab with white type.
 The page ends its own words with a sign-off under "What you can do now": both co-leads and the date they agreed the text, in Jost 500 over a hairline. It is the only signed text on the site. Change the date only when both agree a new text.
 
 ### Cards / Containers
-- **Rule box** (the one promise the project keeps, `id="audit-rule"`): Paper ground, 2px Ink border, 6px radius, 1.25rem padding, 44rem max, sitting on the status board's field under "Live".
+- **Rule box** (not on any page since 1 January 2027, when the audit rule came off at Eston's ask; the site says nothing about an audit): Paper ground, 2px Ink border, 6px radius, 1.25rem padding, 44rem max.
 - **Warning note:** Warning Wash ground, a 1px vermilion rule on the left, 1rem by 1.1rem padding, bold Not-Yet Words opener, 38rem measure.
 - **Status board:** a full-width section on Chart Field; a key that explains the four figures once (below 30rem "Key:" takes its own line, so the four states stand together), then groups, each under a 1px ink rule and a 1.5rem Jost title. Every row carries its own figure, so a row keeps its status when it is read or quoted alone, and the figures down the left edge are the count. Rows are separated by hairlines.
 - **History** ("Where this comes from"): three dated entries in a row (2021, 2024, 2026), each under a 1px ink rule with the year as its title, a short Small text and one bold link; the research is a fourth entry of its own. There is no toggle. The two old PDFs are linked here and nowhere else.
