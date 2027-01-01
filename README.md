@@ -11,7 +11,7 @@ which publishes the site.
 
 | File | What it is |
 |---|---|
-| `index.html` | The home page: the hero with the door to the app and the waitlist form (`#join`), the problem story, the aim (`#aim`: one ink band, then the road in four steps), what we're building, three ways to take part, "Use it today" (`#beta`; the id stays, other pages and emails link to it), the status board (`#works`, with the audit rule `#audit-rule`), who we are (`#who`, advisors, history `#history`), a closing line. |
+| `index.html` | The home page: the hero with the door to the app and the waitlist form (`#join`), the problem story, the aim (`#aim`: one ink band, then the road in four steps), what we're building, three ways to take part, "Use it today" (`#beta`; the id stays, other pages and emails link to it), the status board (`#works`), who we are (`#who`, advisors, history `#history`), a closing line. |
 | `vision.html` | The aim in full, and what is not solved. Linked from the road, the footer and the sitemap. |
 | `build.html` | For builders: run a node, how the node works, known gaps, where to help, the vouching rule, planned protections, hosting a node (`#host`), other tools (`#who-counts`), the research. |
 | `confirmed.html` | Where Brevo sends people after they click the confirm link (`/confirmed`). Not indexed. |

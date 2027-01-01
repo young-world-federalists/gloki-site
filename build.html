@@ -95,7 +95,7 @@
         <dl class="spec">
           <div><dt>Code</dt><dd class="repos"><a href="https://github.com/ouripoupko/ibc-go">ibc-go, the node</a> <a href="https://github.com/young-world-federalists/gloki-engage">gloki-engage, the app</a></dd></div>
           <div><dt>Try it</dt><dd><a href="https://app.globaldemocracyinitiative.org/">Open Gloki</a>, an early version. You join a community through an invitation.</dd></div>
-          <div><dt>Status</dt><dd>Early software. No independent security audit. <a href="#gaps">Known gaps</a></dd></div>
+          <div><dt>Status</dt><dd>Early software. <a href="#gaps">Known gaps</a></dd></div>
           <div><dt>Licence</dt><dd>MIT, node and app</dd></div>
           <div><dt>Built with</dt><dd>Go for the node. Solidity on the EVM for contracts. TypeScript and React for the app.</dd></div>
           <div class="spec-stack"><dt>Contact</dt><dd><a href="mailto:hello@globaldemocracyinitiative.org">hello@<wbr>globaldemocracyinitiative.org</a></dd></div>
@@ -118,7 +118,7 @@ go build -o ibc ./cmd/ibc
         <p>To check the node from another terminal:</p>
         <pre class="code" tabindex="0" role="region" aria-label="Command to check that the node answers"><code>curl 'http://localhost:2611/ibc/app?action=node_info'</code></pre>
         <p>To put a node on a Linux server with HTTPS, follow the <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/deploy.md">deploy guide</a>. It installs a released package for x86 or Arm, so the server needs no Go.</p>
-        <p class="note">These steps come from <a href="https://github.com/ouripoupko/ibc-go#run-a-node-locally">the node's README</a> as it stood on 25 December 2026. This is early software and has not had a security audit. Use it for building and testing.</p>
+        <p class="note">These steps come from <a href="https://github.com/ouripoupko/ibc-go#run-a-node-locally">the node's README</a> as it stood on 25 December 2026. This is early software. Use it for building and testing.</p>
         <ul class="links" role="list">
           <li><a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/usage.md">Usage guide</a><span>Write a contract, compile it and call it</span></li>
           <li><a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/api.md">API reference</a><span>Every HTTP call</span></li>
@@ -175,27 +175,12 @@ go build -o ibc ./cmd/ibc
           <li><strong>You cannot show your history yet.</strong> What you sign is linked to what you signed before, across contracts. Nothing lets you show that record to others, or lets them check it.</li>
           <li><strong>Guests trust their hosts.</strong> A guest uses a contract through a partner's node, and takes that node's answers as they are.</li>
           <li><strong>Consensus is unfinished.</strong> There is no timeout for slow networks, and how long to wait before a result is final is an open question.</li>
-          <li><strong>No independent security audit.</strong></li>
         </ul>
         <p>The node keeps its own full list: <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/open-issues.md#not-implemented-yet">what is not implemented yet</a>.</p>
 
         <p class="up"><a href="#contents">Back to the contents</a></p>
         <h2 id="open">Where you can help</h2>
-        <p>Closing these gaps is the core of the work, and it needs more builders than we have. This is where we would start:</p>
-        <ul>
-          <li>Encryption, so that a host stores data without reading it.</li>
-          <li>Recovery of a lost passkey.</li>
-          <li>The <a href="#vouching">vouching rule from the research</a>, with vouchers picked at random.</li>
-          <li>The secret ballot. It is built, and nobody outside the project has checked it.</li>
-          <li>An independent audit.</li>
-        </ul>
-        <p>There are smaller places to start in the node's <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/open-issues.md">own list of open issues</a>. Three of them:</p>
-        <ul>
-          <li><strong>Packaging.</strong> There is no Dockerfile or compose file yet.</li>
-          <li><strong>A lost welcome.</strong> If a joining node is down when its welcome is sent, a new partner is stuck. A skipped test, <code>TestJoinSurvivesLostWelcome</code>, reproduces it.</li>
-          <li><strong>The steps on this page.</strong> Run them, and tell us where they fail.</li>
-        </ul>
-        <p>The node's tests run with <code>go test ./...</code>. Neither repository has a guide for contributors yet, so write to us first: <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</p>
+        <p>We welcome builders. The node keeps its own <a href="https://github.com/ouripoupko/ibc-go/blob/main/docs/open-issues.md">list of open issues</a>, and its tests run with <code>go test ./...</code>. Write to us first: <a href="mailto:hello@globaldemocracyinitiative.org">hello@globaldemocracyinitiative.org</a>.</p>
         <p id="licence">The node and the Gloki app are open source under the MIT licence. For now Ouri and Eston make the decisions. Contributors are welcome in that discussion.</p>
 
         <p class="up"><a href="#contents">Back to the contents</a></p>
@@ -243,8 +228,8 @@ go build -o ibc ./cmd/ibc
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><strong>Lose your phone, and people you trust can let you back in.</strong><span class="how">They confirm you again, after a waiting period.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-record"/></svg><strong>Nobody can change records quietly.</strong><span class="how">Signed records copied across the nodes of everyone in a contract.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><strong>Servers store your data without reading it.</strong><span class="how">Encryption, blind servers.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><strong>Prove you may vote without saying who you are.</strong><span class="how">Semaphore. Built and being tested, not audited.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ballot"/></svg><strong>Ballots stay locked until voting closes.</strong><span class="how">A time lock (drand) held by two keepers, who could open it early only together. Built and being tested, not audited.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><strong>Prove you may vote without saying who you are.</strong><span class="how">Semaphore. Built and being tested.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ballot"/></svg><strong>Ballots stay locked until voting closes.</strong><span class="how">A time lock (drand) held by two keepers, who could open it early only together. Built and being tested.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><strong>Check that the app you run is the code we published.</strong><span class="how">Signed releases, CSP and SRI.</span></li>
         </ul>
         <h3 class="plan-h" id="plan-research"><svg class="glyph" viewBox="0 0 20 40" aria-hidden="true"><use href="#s-research"/></svg>Research</h3>
